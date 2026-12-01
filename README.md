@@ -149,12 +149,12 @@ trackEvent('newsletter_signup', { source: 'footer' })
 2. Navigate to **Reports > Engagement > Events**
 3. Your custom events (`cta_click`, `contact_view`, `form_submit`, etc.) will appear alongside standard GA4 events
 
-## Deploying to Vercel
+## Deploying
 
-1. Push this repo to GitHub
-2. Import in Vercel
-3. Add the four environment variables in project settings (use your production Brain URL for `BRAIN_API_URL`)
-4. Deploy
+Production is `https://www.recursive-solutions.com`, served by the Vercel project
+`recursive-solutions/rs-landing` (Cloudflare in front). Vercel deploys every push to `main` on
+`recursive-solutions-ai/rs-landing` to Production, so pushing `main` is a live publish. Environment
+variables are set in that Vercel project's settings.
 
 ## Updating the SDK
 

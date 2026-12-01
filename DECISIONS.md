@@ -1,0 +1,35 @@
+# Decisions
+
+Settled calls for this site. `TEAM_DECISIONS.md` is the July 4, 2026 open-call list these came out of;
+it stays as history. Entries below are recorded outcomes (sources: the `[[RS-Website]]` vault page and the
+commits named), not new decisions. New decisions go here.
+
+## 2026-07-06: "System" nav label retired (TEAM_DECISIONS #9)
+Nav reordered to match scroll order; the header no longer labels `/lucy` "System", matching `GLOSSARY.md`. Commit `3af4727`.
+
+## 2026-07-06: Lead magnet is the Friction Audit
+"Website Analysis Report" renamed to Friction Audit. Commit `3af4727`.
+
+## 2026-07-10: Production home is Vercel `recursive-solutions/rs-landing`, deployed from GitHub (TEAM_DECISIONS #1, #2)
+Local `main` pushed to `recursive-solutions-ai/rs-landing`; the org Vercel project auto-deploys `main` to production. The `rs-landing-kyle` Vercel project was a review sandbox only. Domain is `www.recursive-solutions.com` (TEAM_DECISIONS #3); the apex redirects to `www` (checked December 1, 2026).
+
+## 2026-07-10: English only at launch (TEAM_DECISIONS #6)
+The `fr` dictionary is not wired; real French is a project, not a flag.
+
+## 2026-07-10: Google Analytics stays on in production (TEAM_DECISIONS #4, Kyle)
+The cookie-policy consent wording still does not match GA loading immediately; open as a copy fix.
+
+## 2026-07-10: ROI calculator concept routes deleted (TEAM_DECISIONS #11)
+`/test-bot` and all seven ROI concept routes removed. Commit `263499f`.
+
+## 2026-07-10: Privacy policy form-processor line corrected (TEAM_DECISIONS #10)
+"Resend" replaced with "Business platform and CRM providers". Commit `e432c2d`.
+
+## 2026-07-18: npm, not Bun
+The repo is npm-managed (`package-lock.json`, no Bun lockfile), overriding the Bun default.
+
+## 2026-09-30: Single git remote (Kyle)
+`origin` = `recursive-solutions-ai/rs-landing` for fetch and push; the personal fork and dual-push setup are retired.
+
+## Not recorded
+TEAM_DECISIONS #5 (blog at launch), #7 (client logo approval), #8 (consult promise at volume), and #12 (/contact page shape) have no recorded outcome.

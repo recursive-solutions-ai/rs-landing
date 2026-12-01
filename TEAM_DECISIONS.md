@@ -4,14 +4,15 @@
 team-review link). Everything code-level from that review is already fixed — what's left is
 either a decision or post-decision wiring. Nothing here blocks reviewing the current site.*
 
+*Status 2026-12-01: historical. The site is live; recorded outcomes are in `DECISIONS.md`.*
+
 ## Launch decisions
 
 1. **Production home & deploy path.** `rs-landing-kyle` on Vercel is a review sandbox, not the
    prod home. Decide: which Vercel team/project hosts production, and whether deploys stay
    CLI-only or move to a git remote + CI.
-2. **Git remote.** The repo is local-only on Kyle's machine (100+ commits, no backup). Decide the
-   remote: Kyle's GitHub vs the `recursive-solutions-ai` org (note: this repo was deliberately
-   detached from the org's original `rs-landing`). Push before launch regardless.
+2. **Git remote.** *Resolved 2026-07-10:* the repo is on GitHub at `recursive-solutions-ai/rs-landing`
+   (single `origin` since 2026-09-30). See `DECISIONS.md`.
 3. **Domain form: `www` vs apex.** `public/llms.txt` hardcodes `www.recursive-solutions.com`.
    Whatever is chosen, three things must agree: the `SITE_URL` env var, the Vercel domain
    attachment, and llms.txt.
