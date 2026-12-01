@@ -18,7 +18,7 @@ DaisyUI 5, GSAP, Zod, FontAwesome, Growth Engine SDKs (`@growth-engine/sdk-clien
 `sdk-server`), Vitest.
 
 **npm, not Bun:** the lockfile is `package-lock.json`. Use `npm` / `npx`; never `bun install` here.
-🔴 **Install with `npm ci --allow-git=all`.** The Growth Engine SDKs are GitHub dependencies, and npm 12
+🔴 **Install with `npm ci --allow-git=root`** (only git deps this package.json names; `all` would also admit ones pulled in deeper). The Growth Engine SDKs are GitHub dependencies, and npm 12
 defaults `allow-git` to `none`, so a plain `npm ci` refuses them, after it has already deleted
 `node_modules` (found 2026-12-01).
 
