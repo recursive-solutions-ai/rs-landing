@@ -35,8 +35,16 @@ export default async function LocaleLayout({
 	return (
 		<DictionaryProvider dict={dict} locale={locale} supportedLocales={supportedLocales}>
 			<JsonLd data={[organizationLd(), websiteLd()]} />
+			<a
+				href="#main-content"
+				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050816] focus:outline-2 focus:outline-offset-2 focus:outline-sky-400"
+			>
+				Skip to content
+			</a>
 			<LucyV2TopBar locale={locale} />
-			<main className="flex-1">{children}</main>
+			<main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+				{children}
+			</main>
 			<LucyV2Footer locale={locale} />
 		</DictionaryProvider>
 	)

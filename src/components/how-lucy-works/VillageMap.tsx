@@ -65,7 +65,7 @@ export type VillageMapProps = {
   dimOthers?: boolean
   litAll?: boolean
   /** When set, picking a district calls this instead of opening the detail panel. */
-  onPick?: (id: DistrictId) => void
+  onPick?: (id: DistrictId, viaKeyboard: boolean) => void
   hideDetail?: boolean
 }
 
@@ -80,8 +80,8 @@ function VillageMapImpl({ focusId = null, dimOthers = false, litAll = false, onP
   const sel: DistrictId | null = onPick ? null : selected
   const isOn = useCallback((id: DistrictId): boolean => sel === id || hover === id, [sel, hover])
   const pick = useCallback(
-    (id: DistrictId) => {
-      if (onPick) onPick(id)
+    (id: DistrictId, viaKeyboard = false) => {
+      if (onPick) onPick(id, viaKeyboard)
       else setSelected(id)
     },
     [onPick],
@@ -185,7 +185,7 @@ function VillageMapImpl({ focusId = null, dimOthers = false, litAll = false, onP
                     data-on={isOn(c.id) ? '1' : undefined}
                     aria-pressed={sel === c.id}
                     style={cardStyle(c)}
-                    onClick={() => pick(c.id)}
+                    onClick={(e) => pick(c.id, e.detail === 0)}
                     {...hoverProps(c.id)}
                   >
                     <span className="vm-card-tag">
@@ -213,7 +213,7 @@ function VillageMapImpl({ focusId = null, dimOthers = false, litAll = false, onP
                   aria-pressed={sel === d.id}
                   aria-label={label(d.id)}
                   style={{ left: `${(bx / W) * 100}%`, top: `${(by / H) * 100}%`, '--c': COLOUR[d.id], '--t': STAGE_TINT[d.stage] } as CSSProperties}
-                  onClick={() => pick(d.id)}
+                  onClick={(e) => pick(d.id, e.detail === 0)}
                 >
                   <span className="vm-badge-dot">
                     <StepGlyph id={d.id} size={12} />
@@ -234,7 +234,7 @@ function VillageMapImpl({ focusId = null, dimOthers = false, litAll = false, onP
               className="vm-chip"
               aria-pressed={sel === d.id}
               style={{ '--c': COLOUR[d.id], '--t': STAGE_TINT[d.stage] } as CSSProperties}
-              onClick={() => pick(d.id)}
+              onClick={(e) => pick(d.id, e.detail === 0)}
             >
               <span className="vm-chip-n">
                 <StepGlyph id={d.id} size={12} />

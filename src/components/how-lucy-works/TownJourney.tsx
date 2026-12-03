@@ -129,7 +129,26 @@ export default function TownJourney(): ReactNode {
     window.scrollTo({ top: y, behavior: 'instant' })
   }, [afterY, killTween])
 
-  const pick = useCallback((id: DistrictId): void => goTo(id, true), [goTo])
+  const pick = useCallback(
+    (id: DistrictId, viaKeyboard: boolean): void => {
+      goTo(id, true)
+      if (!viaKeyboard) return
+      // The map card the keyboard user pressed leaves the screen as the journey scrolls in, which
+      // would drop focus to <body>. Once the scroll settles, move focus to the matching step control.
+      const t0 = performance.now()
+      const settle = (): void => {
+        if (destRef.current !== null && performance.now() - t0 < 4000) {
+          requestAnimationFrame(settle)
+          return
+        }
+        const building = districts.find((x) => x.id === id)?.building ?? ''
+        const dots = Array.from(document.querySelectorAll<HTMLElement>('.tj-rail .tj-dot'))
+        dots.find((b) => (b.getAttribute('aria-label') ?? '').endsWith(building))?.focus({ preventScroll: true })
+      }
+      requestAnimationFrame(settle)
+    },
+    [goTo],
+  )
 
   useLayoutEffect(() => {
     if (!journey) return

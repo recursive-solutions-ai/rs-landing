@@ -27,11 +27,23 @@ export function SeoGeoReviewForm() {
 	const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
 	const [errorMsg, setErrorMsg] = useState("")
 	const [submittedSite, setSubmittedSite] = useState("")
+	const [invalidField, setInvalidField] = useState<"work_email" | "website" | null>(null)
+
+	// Clears the invalid state (and its message) as soon as the field holds a valid value.
+	function revalidate(field: "work_email" | "website", value: string) {
+		if (invalidField !== field) return
+		const ok = field === "work_email" ? EMAIL_RE.test(value.trim()) : normalizeWebsite(value) !== null
+		if (!ok) return
+		setInvalidField(null)
+		setStatus("idle")
+		setErrorMsg("")
+	}
 
 	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault()
 		setStatus("loading")
 		setErrorMsg("")
+		setInvalidField(null)
 
 		const formEl = e.currentTarget
 		const formData = new FormData(formEl)
@@ -46,17 +58,21 @@ export function SeoGeoReviewForm() {
 		const email = String(formData.get("work_email") ?? "").trim()
 		const website = normalizeWebsite(String(formData.get("website") ?? ""))
 
-		if (!EMAIL_RE.test(email)) {
-			setStatus("error")
-			setErrorMsg("Please enter a valid email address.")
-			return
-		}
 		if (!website) {
 			setStatus("error")
 			setErrorMsg("Please enter a valid website address, for example yourfirm.com.")
+			setInvalidField("website")
+			document.getElementById("seo-website")?.focus()
 			return
 		}
 
+		if (!EMAIL_RE.test(email)) {
+			setStatus("error")
+			setErrorMsg("Please enter a valid email address.")
+			setInvalidField("work_email")
+			document.getElementById("seo-work_email")?.focus()
+			return
+		}
 		try {
 			const result = await submitForm(FORM_SLUG, { work_email: email, website })
 			if (!result.ok) {
@@ -115,6 +131,9 @@ export function SeoGeoReviewForm() {
 					placeholder="yourfirm.com"
 					required
 					aria-required="true"
+					aria-invalid={invalidField === "website" ? true : undefined}
+					aria-describedby={invalidField === "website" ? "seo-error" : undefined}
+					onChange={(e) => revalidate("website", e.target.value)}
 					className={inputClass}
 				/>
 			</div>
@@ -130,12 +149,15 @@ export function SeoGeoReviewForm() {
 					placeholder="you@yourfirm.com"
 					required
 					aria-required="true"
+					aria-invalid={invalidField === "work_email" ? true : undefined}
+					aria-describedby={invalidField === "work_email" ? "seo-error" : undefined}
+					onChange={(e) => revalidate("work_email", e.target.value)}
 					className={inputClass}
 				/>
 			</div>
 
 			{status === "error" && errorMsg && (
-				<p role="alert" className="rounded-lg bg-error px-4 py-2 text-sm text-white">
+				<p id="seo-error" role="alert" className="rounded-lg bg-error px-4 py-2 text-sm text-white">
 					{errorMsg}
 				</p>
 			)}

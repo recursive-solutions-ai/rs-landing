@@ -11,11 +11,14 @@ import { ContactFormDark } from "./ContactFormDark"
 const EMAIL = "team@recursive-solutions.com"
 
 function KV({ title, data }: { title: string; data: Record<string, unknown> }) {
+	// Remote config can hold nested objects (for example bookingCta); String() would print "[object Object]".
+	const rows = Object.entries(data).filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
+	if (rows.length === 0) return null
 	return (
 		<div className="mt-8">
 			<h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">{title}</h2>
 			<dl className="mt-3 space-y-2 text-sm">
-				{Object.entries(data).map(([k, v]) => (
+				{rows.map(([k, v]) => (
 					<div key={k} className="flex justify-between gap-6 border-b border-white/10 pb-2">
 						<dt className="capitalize text-white/60">{k}</dt>
 						<dd className="text-right text-white/90">{String(v)}</dd>

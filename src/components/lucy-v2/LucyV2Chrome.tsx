@@ -65,7 +65,15 @@ function UseCasesMenu({ locale }: { locale: string }) {
 	}
 
 	return (
-		<div ref={wrap} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
+		<div
+			ref={wrap}
+			className="relative"
+			onMouseEnter={enter}
+			onMouseLeave={leave}
+			onBlur={(e) => {
+				if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false)
+			}}
+		>
 			<button
 				type="button"
 				aria-expanded={open}
@@ -114,6 +122,9 @@ function getStarted(e: React.MouseEvent) {
 export function LucyV2TopBar({ locale }: { locale: string }) {
 	const [scrolled, setScrolled] = useState(false)
 	const [mobileOpen, setMobileOpen] = useState(false)
+	const mobileToggle = useRef<HTMLButtonElement>(null)
+	const mobileMenu = useRef<HTMLDivElement>(null)
+	const focusMenuOnOpen = useRef(false)
 	useEffect(() => {
 		const onScroll = () => setScrolled(window.scrollY > 40)
 		onScroll()
@@ -122,7 +133,15 @@ export function LucyV2TopBar({ locale }: { locale: string }) {
 	}, [])
 	useEffect(() => {
 		if (!mobileOpen) return
-		const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false)
+		if (focusMenuOnOpen.current) {
+			focusMenuOnOpen.current = false
+			mobileMenu.current?.querySelector<HTMLElement>("a")?.focus()
+		}
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== "Escape") return
+			setMobileOpen(false)
+			mobileToggle.current?.focus()
+		}
 		document.addEventListener("keydown", onKey)
 		return () => document.removeEventListener("keydown", onKey)
 	}, [mobileOpen])
@@ -181,7 +200,12 @@ export function LucyV2TopBar({ locale }: { locale: string }) {
 						aria-label={mobileOpen ? "Close menu" : "Open menu"}
 						aria-expanded={mobileOpen}
 						aria-controls="lv2-mobile-menu"
-						onClick={() => setMobileOpen((o) => !o)}
+						ref={mobileToggle}
+						onClick={(e) => {
+							// event.detail === 0: opened from the keyboard, so move focus into the menu.
+							if (!mobileOpen && e.detail === 0) focusMenuOnOpen.current = true
+							setMobileOpen((o) => !o)
+						}}
 						className="inline-flex size-10 items-center justify-center rounded-md text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300 md:hidden"
 					>
 						<svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -191,7 +215,16 @@ export function LucyV2TopBar({ locale }: { locale: string }) {
 				</div>
 			</div>
 			{mobileOpen && (
-				<div id="lv2-mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-white/10 bg-[#0b1024]/95 backdrop-blur-xl md:hidden">
+				<div
+					id="lv2-mobile-menu"
+					ref={mobileMenu}
+					onBlur={(e) => {
+						const next = e.relatedTarget as Node | null
+						// Focus left the menu (not onto the toggle, which handles its own click): close it.
+						if (next && !e.currentTarget.contains(next) && next !== mobileToggle.current) setMobileOpen(false)
+					}}
+					className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-white/10 bg-[#0b1024]/95 backdrop-blur-xl md:hidden"
+				>
 					<nav aria-label="Mobile" className="mx-auto max-w-7xl px-5 py-4 sm:px-8">
 						<p className="px-3 pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Use cases</p>
 						{USE_CASES.map((u) => (

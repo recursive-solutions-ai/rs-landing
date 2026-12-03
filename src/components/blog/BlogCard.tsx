@@ -47,7 +47,7 @@ export function BlogCard({
 		<article itemScope itemType="https://schema.org/BlogPosting">
 			<Link
 				href={`${localePrefix}/blog/${slug}`}
-				className="card bg-base-100 shadow-sm border border-base-200 hover:shadow-md transition-shadow group"
+				className="card bg-base-100 shadow-sm border border-base-200 hover:shadow-md transition-shadow group focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[#284b73]"
 			>
 				{heroImageUrl && (
 					<figure className="relative aspect-video overflow-hidden">
