@@ -12,7 +12,7 @@ export default function NotFound() {
 			<h1 className="font-display mt-4 text-3xl font-bold text-base-content sm:text-4xl">
 				This page doesn&rsquo;t exist.
 			</h1>
-			<p className="mt-4 max-w-md text-lg text-base-content/60">
+			<p className="mt-4 max-w-md text-lg text-base-content/65">
 				The link may be outdated, or the page may have moved.
 			</p>
 			<Link href={`/${defaultLocale}`} className="btn btn-primary mt-8">

@@ -150,7 +150,7 @@ export default async function MyLittleParisPage({ params }: { params: Promise<{ 
 				<div className="mt-10 grid gap-6 border-t border-base-300 pt-7 md:grid-cols-3">
 					{[['Understand it faster', 'A short headline explains the benefit for both children and parents.'], ['Picture the visit', 'Café and playground photography shows what families can expect.'], ['Choose the next step', 'Reservations and birthday parties each have a clear call to action.']].map(([heading, body]) => <div key={heading}><h3 className="font-semibold">{heading}</h3><p className="mt-2 text-sm leading-relaxed text-base-content/75">{body}</p></div>)}
 				</div>
-				<p className="mt-6 text-xs leading-relaxed text-base-content/60">Homepage captures from the old Squarespace site and current website, September 9, 2026. The old site is shown as it remains available today.</p>
+				<p className="mt-6 text-xs leading-relaxed text-base-content/65">Homepage captures from the old Squarespace site and current website, September 9, 2026. The old site is shown as it remains available today.</p>
 			</section>
 
 			<section id="seo-loop" className={sectionClass}>

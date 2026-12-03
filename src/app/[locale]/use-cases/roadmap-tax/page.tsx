@@ -132,7 +132,7 @@ export default async function RoadmapTaxPage({ params }: { params: Promise<{ loc
 					<p className={eyebrow}>The operations layer</p>
 					<h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-5xl">The follow-up happens whether<br />anyone remembers or not.</h2>
 					<ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-						{pipeline.map(([stage, body], i) => <li key={stage} className="rounded-lg border border-base-300 bg-base-100 p-6"><p className="text-sm font-semibold text-base-content/50">0{i + 1}</p><h3 className="mt-2 font-display text-2xl">{stage}</h3><p className="mt-3 text-sm leading-relaxed text-base-content/75">{body}</p></li>)}
+						{pipeline.map(([stage, body], i) => <li key={stage} className="rounded-lg border border-base-300 bg-base-100 p-6"><p className="text-sm font-semibold text-base-content/65">0{i + 1}</p><h3 className="mt-2 font-display text-2xl">{stage}</h3><p className="mt-3 text-sm leading-relaxed text-base-content/75">{body}</p></li>)}
 					</ol>
 				</div>
 			</section>

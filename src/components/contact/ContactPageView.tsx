@@ -60,7 +60,7 @@ export function ContactPageView({ form, locale }: { form: FormDefinition | null;
 							Prefer to start with your URL?{" "}
 							<Link
 								href={`${localizedPath("/", locale)}#final-capture`}
-								className="text-sky-300 hover:text-sky-200"
+								className="text-sky-300 underline hover:text-sky-200 hover:no-underline"
 							>
 								Drop it here &rarr;
 							</Link>

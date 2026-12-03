@@ -206,3 +206,10 @@ body {
     linear-gradient(90deg, rgba(245, 247, 250, 0.03) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+/* a11y: the SDK blog components ("Browse by topic", "Filed under") render this
+   label at 50% opacity, which is 3.08:1 on base-100. Scoped to that exact
+   utility combination; 65% is 4.76:1. */
+p.text-xs.uppercase.tracking-wider.text-base-content\/50 {
+  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+}

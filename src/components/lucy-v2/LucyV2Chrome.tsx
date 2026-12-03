@@ -154,7 +154,7 @@ export function LucyV2TopBar({ locale }: { locale: string }) {
 				<Link href={localizedPath("/", locale)} aria-label="Recursive Solutions home" className="flex items-center">
 					<Image
 						src="/logo-horizontal-no-bg-with-text-light.png"
-						alt="Recursive Solutions"
+						alt=""
 						width={Math.round(28 * LOGO_RATIO)}
 						height={28}
 						priority
@@ -193,7 +193,7 @@ export function LucyV2TopBar({ locale }: { locale: string }) {
 			{mobileOpen && (
 				<div id="lv2-mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-white/10 bg-[#0b1024]/95 backdrop-blur-xl md:hidden">
 					<nav aria-label="Mobile" className="mx-auto max-w-7xl px-5 py-4 sm:px-8">
-						<p className="px-3 pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Use cases</p>
+						<p className="px-3 pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Use cases</p>
 						{USE_CASES.map((u) => (
 							<Link key={u.href} href={localizedPath(u.href, locale)} onClick={() => setMobileOpen(false)} className={mobileLink}>
 								{u.label}
@@ -220,14 +220,14 @@ export function LucyV2Footer({ locale }: { locale: string }) {
 			<div className="mx-auto max-w-7xl">
 				<div className="grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8">
 					<div>
-						<h3 className="mb-2 text-lg font-bold text-white">Recursive Solutions</h3>
+						<h2 className="mb-2 text-lg font-bold text-white">Recursive Solutions</h2>
 						{t("footer.powered.by") && <p className="text-sm text-white/55">{t("footer.powered.by")}</p>}
 						<a href="mailto:team@recursive-solutions.com" className={`${link} mt-3 inline-block`}>
 							team@recursive-solutions.com
 						</a>
 					</div>
 					<div>
-						<h4 className={heading}>{t("footer.navigation")}</h4>
+						<h3 className={heading}>{t("footer.navigation")}</h3>
 						<nav className="flex flex-col gap-1.5">
 							<Link href={localizedPath("/blog", locale)} className={link}>Blog</Link>
 							<Link href={localizedPath("/free-seo-geo-review", locale)} className={link}>Free SEO + GEO review</Link>
@@ -235,7 +235,7 @@ export function LucyV2Footer({ locale }: { locale: string }) {
 						</nav>
 					</div>
 					<div>
-						<h4 className={heading}>Use cases</h4>
+						<h3 className={heading}>Use cases</h3>
 						<nav aria-label="Use cases" className="flex flex-col gap-1.5">
 							{USE_CASES.map((u) => (
 								<Link key={u.href} href={localizedPath(u.href, locale)} className={link}>{u.label}</Link>
@@ -243,7 +243,7 @@ export function LucyV2Footer({ locale }: { locale: string }) {
 						</nav>
 					</div>
 					<div>
-						<h4 className={heading}>{t("footer.legal")}</h4>
+						<h3 className={heading}>{t("footer.legal")}</h3>
 						<nav className="flex flex-col gap-1.5">
 							<Link href={localizedPath("/legal", locale)} className={link}>{t("footer.legal.notice")}</Link>
 							<Link href={localizedPath("/privacy", locale)} className={link}>{t("footer.privacy.policy")}</Link>
@@ -252,7 +252,7 @@ export function LucyV2Footer({ locale }: { locale: string }) {
 					</div>
 				</div>
 				<div className="mt-10 border-t border-white/10 pt-6">
-					<p className="text-sm text-white/45">{t("footer.copyright", { year: String(year) })}</p>
+					<p className="text-sm text-white/50">{t("footer.copyright", { year: String(year) })}</p>
 				</div>
 			</div>
 		</footer>

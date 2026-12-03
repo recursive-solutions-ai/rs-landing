@@ -53,7 +53,7 @@ export function BlogCard({
 					<figure className="relative aspect-video overflow-hidden">
 						<ContentImage
 							src={heroImageUrl}
-							alt={title}
+							alt=""
 							fill
 							sizes={imageSizes}
 							loading={eager ? 'eager' : 'lazy'}
@@ -63,7 +63,7 @@ export function BlogCard({
 					</figure>
 				)}
 				<div className="card-body">
-					<time className="text-xs text-base-content/50" dateTime={isoDate}>
+					<time className="text-xs text-base-content/65" dateTime={isoDate}>
 						{date}
 					</time>
 					<h2 className="card-title text-lg group-hover:text-primary transition-colors">{title}</h2>

@@ -128,7 +128,7 @@ export default async function BlogPostPage({
 						{/* LCP image: article is max-w-3xl (768px) inside container px-4 */}
 						<ContentImage
 							src={post.heroImageUrl}
-							alt={post.title}
+							alt=""
 							fill
 							sizes="(max-width: 800px) 100vw, 768px"
 							loading="eager"
@@ -138,7 +138,7 @@ export default async function BlogPostPage({
 					</figure>
 				)}
 
-				<time className="text-sm text-base-content/50">{date}</time>
+				<time className="text-sm text-base-content/65">{date}</time>
 				<h1 className="text-4xl font-bold mt-2 mb-8">{post.title}</h1>
 
 				{/* html carries the next/image-optimized body; post.content stays

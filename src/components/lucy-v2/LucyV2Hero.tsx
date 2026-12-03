@@ -114,7 +114,7 @@ export function LucyV2Hero() {
 				</div>
 
 				<div className="lv2-rest mx-auto mt-5 max-w-3xl sm:mt-7">
-					<p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">Trusted by</p>
+					<p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Trusted by</p>
 					<ul className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-x-7">
 						{LOGOS.map((l) => (
 							<li key={l.name} className="flex items-center">

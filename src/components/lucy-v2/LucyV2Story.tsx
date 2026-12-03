@@ -356,7 +356,7 @@ export function LucyDashboard({ className = "" }: { className?: string }) {
 					<span className="size-2 rounded-full bg-emerald-400" />
 					Lucy &middot; this week
 				</p>
-				<span className="text-[10px] text-white/45">Mon &ndash; Sun</span>
+				<span className="text-[10px] text-white/50">Mon &ndash; Sun</span>
 			</div>
 			<div className="mt-3 grid grid-cols-3 gap-2">
 				{stat("d-pages", 12, "pages live")}
@@ -375,7 +375,7 @@ export function LucyDashboard({ className = "" }: { className?: string }) {
 				<span>3 items waiting for your OK</span>
 				<span className="rounded-full bg-sky-400 px-3 py-1 font-semibold text-[#03060f]">Approve all</span>
 			</div>
-			<p className="mt-2 text-right text-[9px] uppercase tracking-widest text-white/35">Illustrative example</p>
+			<p className="mt-2 text-right text-[9px] uppercase tracking-widest text-white/50">Illustrative example</p>
 		</div>
 	)
 }

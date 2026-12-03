@@ -10,7 +10,7 @@ export default function CookiesPage() {
 		<main className="container mx-auto px-4 py-16 max-w-3xl">
 			<header className="mb-12 border-b border-base-300 pb-8">
 				<h1 className="text-4xl font-bold mb-2">{t('page.cookie.policy')}</h1>
-				<p className="text-base-content/40 text-sm">Last updated: March 2026</p>
+				<p className="text-base-content/65 text-sm">Last updated: March 2026</p>
 			</header>
 
 			<div className="space-y-10 text-base-content/80 leading-relaxed">
@@ -18,7 +18,7 @@ export default function CookiesPage() {
 					This Cookie Policy explains what cookies are, how we use them on our
 					website, and how you can manage your preferences. This policy should be
 					read alongside our{' '}
-					<a href={localizedPath('/privacy', locale)} className="text-primary hover:underline">Privacy Policy</a>.
+					<a href={localizedPath('/privacy', locale)} className="text-primary underline hover:no-underline">Privacy Policy</a>.
 				</p>
 
 				<section>
@@ -114,7 +114,7 @@ export default function CookiesPage() {
 								href="https://policies.google.com/privacy"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-primary hover:underline"
+								className="text-primary underline hover:no-underline"
 							>
 								Google&apos;s Privacy Policy
 							</a>
@@ -138,7 +138,7 @@ export default function CookiesPage() {
 								href="https://tools.google.com/dlpage/gaoptout"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-primary hover:underline"
+								className="text-primary underline hover:no-underline"
 							>
 								Google Analytics opt-out browser add-on
 							</a>{' '}
@@ -169,7 +169,7 @@ export default function CookiesPage() {
 					<h2 className="text-xl font-semibold text-base-content mb-3">7. Contact</h2>
 					<p>
 						If you have any questions about our use of cookies, please reach out
-						through our <a href={localizedPath('/contact', locale)} className="text-primary hover:underline">contact page</a>.
+						through our <a href={localizedPath('/contact', locale)} className="text-primary underline hover:no-underline">contact page</a>.
 					</p>
 				</section>
 			</div>

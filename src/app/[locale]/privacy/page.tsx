@@ -10,7 +10,7 @@ export default function PrivacyPage() {
 		<main className="container mx-auto px-4 py-16 max-w-3xl">
 			<header className="mb-12 border-b border-base-300 pb-8">
 				<h1 className="text-4xl font-bold mb-2">{t('page.privacy.policy')}</h1>
-				<p className="text-base-content/40 text-sm">Last updated: November 4, 2026</p>
+				<p className="text-base-content/65 text-sm">Last updated: November 4, 2026</p>
 			</header>
 
 			<div className="space-y-10 text-base-content/80 leading-relaxed">
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
 					<p className="mb-3">
 						Recursive Solutions&apos; use and transfer to any other app of information received from
 						Google APIs will adhere to the{' '}
-						<a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-primary hover:underline">Google API Services User Data Policy</a>,
+						<a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-primary underline hover:no-underline">Google API Services User Data Policy</a>,
 						including the Limited Use requirements. Google user data is used to provide the
 						user-facing features described here. We do not sell it or use it for advertising targeting,
 						credit decisions or generalized AI training. Transfers are limited to providing these
@@ -91,14 +91,14 @@ export default function PrivacyPage() {
 					<p className="mb-3">
 						Disconnecting a service in Connections removes that stored connection and stops future
 						access through it. You can also revoke authorization in{' '}
-						<a href="https://myaccount.google.com/connections" className="text-primary hover:underline">your Google Account&apos;s third-party connections</a>.
+						<a href="https://myaccount.google.com/connections" className="text-primary underline hover:no-underline">your Google Account&apos;s third-party connections</a>.
 						Disconnection does not automatically erase previously stored messages, drafts, reports,
 						logs or derived records. We retain these only as needed to provide the service and meet
 						security or legal obligations; copies held by service providers follow their retention terms.
 					</p>
 					<p>
 						To request access, export or deletion of retained Google-derived data, email{' '}
-						<a href="mailto:hello@recursive-solutions.com" className="text-primary hover:underline">hello@recursive-solutions.com</a>
+						<a href="mailto:hello@recursive-solutions.com" className="text-primary underline hover:no-underline">hello@recursive-solutions.com</a>
 						{' '}and identify your account and business. We respond within 30 days. We will explain
 						any records that must be retained and any applicable legal exception rather than treating
 						disconnection as a promise of immediate deletion.
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
 						</li>
 						<li>
 							<strong className="text-base-content">Cookies and similar technologies:</strong> as described in
-							our <a href={localizedPath('/cookies', locale)} className="text-primary hover:underline">Cookie Policy</a>
+							our <a href={localizedPath('/cookies', locale)} className="text-primary underline hover:no-underline">Cookie Policy</a>
 						</li>
 					</ul>
 				</section>
@@ -233,7 +233,7 @@ export default function PrivacyPage() {
 					</ul>
 					<p className="mt-3">
 						To exercise any of these rights, please contact us through our{' '}
-						<a href={localizedPath('/contact', locale)} className="text-primary hover:underline">contact page</a>. We will respond to
+						<a href={localizedPath('/contact', locale)} className="text-primary underline hover:no-underline">contact page</a>. We will respond to
 						your request within 30 days.
 					</p>
 				</section>
@@ -271,7 +271,7 @@ export default function PrivacyPage() {
 					<p>
 						If you have any questions or concerns about this Privacy Policy or our
 						data practices, please reach out through our{' '}
-						<a href={localizedPath('/contact', locale)} className="text-primary hover:underline">contact page</a>.
+						<a href={localizedPath('/contact', locale)} className="text-primary underline hover:no-underline">contact page</a>.
 					</p>
 				</section>
 			</div>

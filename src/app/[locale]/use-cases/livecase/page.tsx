@@ -116,7 +116,7 @@ export default async function LiveCasePage({ params }: { params: Promise<{ local
 					<p className={eyebrow}>The Growth Engine</p>
 					<h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-5xl">One loop that keeps the blog<br />moving without anyone chasing it.</h2>
 					<ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-						{engine.map(([stage, body], i) => <li key={stage} className="rounded-lg border border-base-300 bg-base-100 p-6"><p className="text-sm font-semibold text-base-content/50">0{i + 1}</p><h3 className="mt-2 font-display text-2xl">{stage}</h3><p className="mt-3 text-sm leading-relaxed text-base-content/75">{body}</p></li>)}
+						{engine.map(([stage, body], i) => <li key={stage} className="rounded-lg border border-base-300 bg-base-100 p-6"><p className="text-sm font-semibold text-base-content/65">0{i + 1}</p><h3 className="mt-2 font-display text-2xl">{stage}</h3><p className="mt-3 text-sm leading-relaxed text-base-content/75">{body}</p></li>)}
 					</ol>
 					<aside className="mt-10 max-w-md rounded-lg bg-base-100 p-7 md:p-9"><p className={eyebrow}>Powered by Lucy</p><h3 className="mt-4 font-display text-3xl">The same engine<br />runs on any site.</h3><Link href={localizedPath('/', locale)} className="mt-6 inline-block py-2 font-semibold text-primary underline underline-offset-4">Explore Lucy →</Link></aside>
 					<div className="mt-12">

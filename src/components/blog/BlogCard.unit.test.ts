@@ -28,7 +28,7 @@ describe('BlogCard (local)', () => {
 		expect(html).toContain('srcSet="/_next/image?url=')
 		expect(html).toContain('sizes="100vw"')
 		expect(html).toContain('class="object-cover group-hover:scale-105 transition-transform duration-300"')
-		expect(html).toContain('<time class="text-xs text-base-content/50" dateTime="2026-03-05T12:00:00.000Z">')
+		expect(html).toContain('<time class="text-xs text-base-content/65" dateTime="2026-03-05T12:00:00.000Z">')
 		// no seoDesc: preview falls back to tag-stripped content + "..."
 		expect(html).toContain('Body text...')
 		// no raw bucket URL used as an <img src>

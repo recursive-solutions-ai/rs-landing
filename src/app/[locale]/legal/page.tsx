@@ -10,7 +10,7 @@ export default function LegalPage() {
 		<main className="container mx-auto px-4 py-16 max-w-3xl">
 			<header className="mb-12 border-b border-base-300 pb-8">
 				<h1 className="text-4xl font-bold mb-2">{t('page.terms.of.service')}</h1>
-				<p className="text-base-content/40 text-sm">Last updated: March 2026</p>
+				<p className="text-base-content/65 text-sm">Last updated: March 2026</p>
 			</header>
 
 			<div className="space-y-10 text-base-content/80 leading-relaxed">
@@ -26,8 +26,8 @@ export default function LegalPage() {
 						By accessing this website, you confirm that you are at least 18 years
 						old and that you agree to comply with and be bound by these Terms of
 						Service, as well as our{' '}
-						<a href={localizedPath('/privacy', locale)} className="text-primary hover:underline">Privacy Policy</a> and{' '}
-						<a href={localizedPath('/cookies', locale)} className="text-primary hover:underline">Cookie Policy</a>, which are
+						<a href={localizedPath('/privacy', locale)} className="text-primary underline hover:no-underline">Privacy Policy</a> and{' '}
+						<a href={localizedPath('/cookies', locale)} className="text-primary underline hover:no-underline">Cookie Policy</a>, which are
 						incorporated by reference.
 					</p>
 				</section>
@@ -135,7 +135,7 @@ export default function LegalPage() {
 					<h2 className="text-xl font-semibold text-base-content mb-3">11. Contact</h2>
 					<p>
 						If you have any questions about these terms, please reach out through
-						our <a href={localizedPath('/contact', locale)} className="text-primary hover:underline">contact page</a>.
+						our <a href={localizedPath('/contact', locale)} className="text-primary underline hover:no-underline">contact page</a>.
 					</p>
 				</section>
 			</div>

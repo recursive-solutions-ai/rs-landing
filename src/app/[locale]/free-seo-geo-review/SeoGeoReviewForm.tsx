@@ -135,7 +135,7 @@ export function SeoGeoReviewForm() {
 			</div>
 
 			{status === "error" && errorMsg && (
-				<p role="alert" className="rounded-lg bg-error px-4 py-2 text-sm text-error-content">
+				<p role="alert" className="rounded-lg bg-error px-4 py-2 text-sm text-white">
 					{errorMsg}
 				</p>
 			)}

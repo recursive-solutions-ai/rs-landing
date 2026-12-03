@@ -80,7 +80,7 @@ export default async function BlogTopicPage({
 			</nav>
 
 			<h1 className="text-4xl font-bold text-center mb-2">{title}</h1>
-			<p className="text-center text-base-content/60 mb-10">
+			<p className="text-center text-base-content/65 mb-10">
 				{t(dict, 'blog.topic.subtitle', {
 					topic: page.topic.label,
 					count: String(page.topic.postCount),

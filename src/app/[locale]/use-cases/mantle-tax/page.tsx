@@ -165,7 +165,7 @@ export default async function MantleTaxPage({ params }: { params: Promise<{ loca
 				<div className="mt-10 grid gap-6 border-t border-base-300 pt-7 md:grid-cols-3">
 					{principles.map(([heading, body]) => <div key={heading}><h3 className="font-semibold">{heading}</h3><p className="mt-2 text-sm leading-relaxed text-base-content/75">{body}</p></div>)}
 				</div>
-				<p className="mt-6 text-xs leading-relaxed text-base-content/60">Before: captures of the old WordPress site, September 15, 2026. The old site is no longer live; its addresses redirect to the new pages. After: live site, September 24, 2026.</p>
+				<p className="mt-6 text-xs leading-relaxed text-base-content/65">Before: captures of the old WordPress site, September 15, 2026. The old site is no longer live; its addresses redirect to the new pages. After: live site, September 24, 2026.</p>
 			</section>
 
 			<section id="machine-view" className={sectionClass}>
@@ -178,7 +178,7 @@ export default async function MantleTaxPage({ params }: { params: Promise<{ loca
 						<div className="mt-9 border-t border-base-300 pt-6">
 							<h3 className="font-display text-2xl">What an AI reads on every page</h3>
 							<p className="mt-3 leading-relaxed text-base-content/75">An excerpt of the structured data behind every page on mantletax.com. Visitors never see it; AI engines read it first.</p>
-							<pre className="mt-4 overflow-x-auto rounded-lg border border-base-300 bg-base-200 p-5 font-mono text-sm leading-relaxed"><code>{schemaExcerpt}</code></pre>
+							<pre tabIndex={0} role="region" aria-label="Structured data excerpt" className="mt-4 overflow-x-auto rounded-lg border border-base-300 bg-base-200 p-5 font-mono text-sm leading-relaxed"><code>{schemaExcerpt}</code></pre>
 							<details className="mt-4"><summary className="cursor-pointer py-2 font-semibold text-primary">See the Blueprint questions AI can now answer</summary><ul className="mt-3 space-y-4">{blueprintQuestions.map(q => <li key={q} className="text-sm leading-relaxed">{q}</li>)}</ul></details>
 						</div>
 					</div>

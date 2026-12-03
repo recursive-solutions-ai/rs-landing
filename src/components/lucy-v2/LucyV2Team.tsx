@@ -25,7 +25,7 @@ function Photo({ member, size }: { member: TeamMember; size: number }) {
 	const box = { width: size, height: size }
 	return member.image ? (
 		<div style={box} className="shrink-0 overflow-hidden rounded-full ring-2 ring-white/10">
-			<Image src={member.image} alt={member.name} width={size} height={size} sizes={`${size}px`} className="size-full object-cover" />
+			<Image src={member.image} alt="" width={size} height={size} sizes={`${size}px`} className="size-full object-cover" />
 		</div>
 	) : (
 		<div style={box} className="flex shrink-0 items-center justify-center rounded-full bg-white/10 font-display text-3xl font-semibold text-white ring-2 ring-white/10">

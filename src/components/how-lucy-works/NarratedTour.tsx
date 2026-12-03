@@ -98,10 +98,10 @@ export function HeroListen(): ReactNode {
       <TourButton />
       <details className="nt-transcript">
         <summary>Read the transcript</summary>
-        <ol className="nt-tr-list" role="list">
+        <ol className="nt-tr-list" role="list" tabIndex={0} aria-label="Narration transcript">
           {narration.map((c, i) => (
             <li key={c.id}>
-              <h3 className="nt-tr-title">{clipTitle(i)}</h3>
+              <h2 className="nt-tr-title">{clipTitle(i)}</h2>
               <p>{c.text}</p>
             </li>
           ))}
