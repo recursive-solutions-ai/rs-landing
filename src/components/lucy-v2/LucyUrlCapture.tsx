@@ -98,7 +98,7 @@ export function LucyUrlCapture({ id = "hero", showChips = true }: LucyUrlCapture
 	const inputClass =
 		"w-full min-w-0 rounded-xl border border-white/15 bg-white/5 py-4 pl-12 pr-4 text-base text-white placeholder:text-white/40 focus:border-sky-400 focus:outline-2 focus:outline-offset-2 focus:outline-sky-400"
 	const buttonClass =
-		"inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-sky-500 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:opacity-60 sm:w-auto"
+		"inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-sky-500 px-6 py-4 text-base font-semibold text-[#050816] shadow-lg shadow-sky-500/30 transition hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:opacity-60 sm:w-auto"
 
 	return (
 		<div className="mx-auto w-full max-w-xl">

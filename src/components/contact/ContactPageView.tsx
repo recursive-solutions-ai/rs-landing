@@ -7,12 +7,12 @@ import { trackEvent } from "@/components/analytics/GoogleAnalytics"
 import { localizedPath } from "@/lib/i18n-utils"
 import type { FormDefinition } from "@/lib/forms-server"
 import { ContactFormDark } from "./ContactFormDark"
+import { visibleContactRows } from "./contact-details"
 
 const EMAIL = "team@recursive-solutions.com"
 
 function KV({ title, data }: { title: string; data: Record<string, unknown> }) {
-	// Remote config can hold nested objects (for example bookingCta); String() would print "[object Object]".
-	const rows = Object.entries(data).filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
+	const rows = visibleContactRows(data)
 	if (rows.length === 0) return null
 	return (
 		<div className="mt-8">
