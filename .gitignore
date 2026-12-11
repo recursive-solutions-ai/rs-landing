@@ -33,3 +33,6 @@ next-env.d.ts
 
 # Superpowers brainstorm/visual-companion scratch
 .superpowers/
+
+# Tool state, never committed (repo sweep 2026-12-11)
+.impeccable/
