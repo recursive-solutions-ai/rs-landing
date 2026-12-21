@@ -22,6 +22,9 @@ DaisyUI 5, GSAP, Zod, FontAwesome, Growth Engine SDKs (`@growth-engine/sdk-clien
 defaults `allow-git` to `none`, so a plain `npm ci` refuses them, after it has already deleted
 `node_modules` (found 2026-12-01).
 
+**Fresh checkout** (a new clone or worktree): `npm ci --allow-git=root`, then copy `.env.local` from
+the main checkout (Growth Engine/Turso keys).
+
 ## Scripts
 
 - `npm run dev`: local dev (`.claude/launch.json` runs it on port 3100)
