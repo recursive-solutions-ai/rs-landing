@@ -68,4 +68,9 @@ describe('buildStaticEntries', () => {
 		expect(urls.some((u) => u.includes('/industries'))).toBe(false)
 		expect(urls.some((u) => u.endsWith('/estimate-follow-up'))).toBe(false)
 	})
+
+	it('leaves out the 2027 referral review until the cutover (it is noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.endsWith('/referral-review'))).toBe(false)
+	})
 })
