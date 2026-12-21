@@ -12,7 +12,7 @@ Links to `/referral-review` and `/industries/tax` may 404 until tickets 07 and 0
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Switcher works with mouse, Space and Enter; focus stays on the pressed button
 - [ ] Selected button shows a checkmark and `aria-pressed="true"`; panel changes are announced politely

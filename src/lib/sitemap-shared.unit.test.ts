@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { buildTopicEntries, SITE_URL } from './sitemap-shared'
+import { buildStaticEntries, buildTopicEntries, SITE_URL } from './sitemap-shared'
 
 afterEach(() => {
 	vi.unstubAllGlobals()
@@ -47,5 +47,30 @@ describe('buildTopicEntries', () => {
 			throw new Error('network down')
 		})
 		expect(await buildTopicEntries()).toEqual([])
+	})
+})
+
+describe('buildStaticEntries', () => {
+	it('leaves out the 2027 homepage until the cutover (it is noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls).not.toContain(SITE_URL)
+		expect(urls).not.toContain(`${SITE_URL}/`)
+		expect(urls).not.toContain(`${SITE_URL}/fr`)
+	})
+
+	it('leaves out the 2027 /contact until the cutover (it is noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.endsWith('/contact'))).toBe(false)
+	})
+
+	it('leaves out the 2027 industries and estimate follow-up routes until the cutover (they are noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.includes('/industries'))).toBe(false)
+		expect(urls.some((u) => u.endsWith('/estimate-follow-up'))).toBe(false)
+	})
+
+	it('leaves out the 2027 referral review until the cutover (it is noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.endsWith('/referral-review'))).toBe(false)
 	})
 })

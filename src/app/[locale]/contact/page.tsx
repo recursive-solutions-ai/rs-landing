@@ -1,16 +1,37 @@
-import { getForm } from "@/lib/forms-server"
-import { ContactPageView } from "@/components/contact/ContactPageView"
-import "@/components/lucy-v2/lucy-v2.css"
+import { ContactInquiryForm } from "@/components/contact/ContactInquiryForm"
+import { InquiryPageFrame } from "@/components/inquiry/InquiryPageFrame"
+import { contactContextFromParams } from "@/lib/inquiry"
+
+// 2027 Contact (V5.4 prototype copy). The form runs in the inquiry module's
+// mode (preview unless switched): nothing here calls Lucy or the Growth Engine.
 
 export default async function ContactPage({
-	params,
+	searchParams,
 }: {
-	params: Promise<{ locale: string }>
+	searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-	const { locale } = await params
-	const form = await getForm("free-growth-audit")
-	if (!form) {
-		console.error("[contact] form_unavailable", { slug: "free-growth-audit", locale })
-	}
-	return <ContactPageView form={form} locale={locale} />
+	// Read on the server from the URL, so the preselection renders without
+	// JavaScript and survives reload, back and forward.
+	const context = contactContextFromParams(await searchParams)
+	return (
+		<InquiryPageFrame
+			eyebrow="Contact"
+			heading="What would you take off your plate?"
+			// Keyed by the preselection so a client navigation to new params re-renders the default.
+			form={<ContactInquiryForm key={context.selected} context={context} />}
+		>
+			<p className="mt-6 max-w-[52ch] text-lg">
+				Tell us about one task that keeps landing back on your desk. You can start without a website.
+			</p>
+			<p className="mt-4 max-w-[52ch] text-lg">
+				Use this form so we can route your request. If you have trouble with it, email us.
+			</p>
+			<a
+				href="mailto:team@recursive-solutions.com"
+				className="mt-2 inline-flex min-h-11 items-center rounded-sm border-b border-current font-bold [overflow-wrap:anywhere] hover:border-transparent focus-ring-light"
+			>
+				team@recursive-solutions.com
+			</a>
+		</InquiryPageFrame>
+	)
 }

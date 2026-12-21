@@ -1,28 +1,19 @@
 import type { Metadata } from "next"
 import { socialImageMetadata } from "@/lib/social-image"
 import { buildUrl } from "@/lib/sitemap-shared"
-import { LucyV2Hero } from "@/components/lucy-v2/LucyV2Hero"
-import { LucyV2Story } from "@/components/lucy-v2/LucyV2Story"
-import { LucyV2Video } from "@/components/lucy-v2/LucyV2Video"
-import {
-	LucyV2WhatYouGet,
-	LucyV2Custom,
-	LucyV2Proof,
-	LucyV2FinalCta,
-	LucyV2Faq,
-} from "@/components/lucy-v2/LucyV2After"
-import { LucyV2Team } from "@/components/lucy-v2/LucyV2Team"
-import "@/components/lucy-v2/lucy-v2.css"
+import { HomeSections } from "@/components/home/HomeSections"
+import { LegacyHashRedirect } from "@/components/home/LegacyHashRedirect"
 
+// 2027 redesign homepage: noindex and out of STATIC_PAGES (sitemap) until the cutover.
 export async function generateMetadata({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	const title = "Recursive Solutions | Drop Your URL, Get Booked Calls"
+	const title = "Small Business Growth and Operations | Recursive Solutions"
 	const description =
-		"Lucy reads your site, then runs your SEO, social, email nurture and outreach every day. Drop your URL and we'll show what we'd redesign and automate."
+		"Management is time-consuming and costly. Outsource it. Our operators and engineers use AI to reach new prospects, follow up on quotes and onboard clients."
 	const social = socialImageMetadata(title)
 	return {
 		...social,
@@ -37,29 +28,20 @@ export async function generateMetadata({
 			type: "website",
 			...social.openGraph,
 		},
+		robots: { index: false, follow: true },
 	}
 }
 
-export default async function LandingPage({
+export default async function HomePage({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }) {
 	const { locale } = await params
 	return (
-		<div className="lv2-root">
-			<noscript>
-				<style>{`.lv2-pre{visibility:visible!important}`}</style>
-			</noscript>
-			<LucyV2Hero />
-			<LucyV2Story />
-			<LucyV2Video />
-			<LucyV2WhatYouGet />
-			<LucyV2Custom locale={locale} />
-			<LucyV2Proof locale={locale} />
-			<LucyV2Team />
-			<LucyV2FinalCta />
-			<LucyV2Faq />
-		</div>
+		<>
+			<LegacyHashRedirect locale={locale} />
+			<HomeSections locale={locale} />
+		</>
 	)
 }

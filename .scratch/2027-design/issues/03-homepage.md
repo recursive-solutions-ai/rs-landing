@@ -14,7 +14,7 @@
 
 **Blocked by:** 01 (`legacyHashTarget`), 02 (theme and chrome)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Sections render in the order above with the copy above
 - [ ] `/#contact?utm_source=x` style links (and `/?utm_source=x#contact`) land on `/contact` with the query intact, on load and on hash change

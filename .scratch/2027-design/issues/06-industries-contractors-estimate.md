@@ -9,7 +9,7 @@
 
 **Blocked by:** 02, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Hub shows five cards with the links above
 - [ ] Contractors page has one situation, three tasks, the AI-urgency line, and every CTA targets `/estimate-follow-up`

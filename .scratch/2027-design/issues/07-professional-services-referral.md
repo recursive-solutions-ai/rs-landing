@@ -8,7 +8,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Professional services page has one situation, three tasks, the AI-urgency line, and every CTA targets `/referral-review`
 - [ ] Referral form rejects a bad URL and missing fields inline; success; `@fail.test` failure with entries kept; nothing sent

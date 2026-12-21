@@ -12,7 +12,7 @@
 
 **Blocked by:** None - can start immediately
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Every page on the branch renders the new header and footer; no Lucy V2 top bar or footer remains
 - [ ] Legacy pages listed above load without errors under the new chrome

@@ -12,7 +12,7 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/contact?service=<each pillar>` and `/contact?industry=tax` preselect the right option; unknown values show "Help me choose"
 - [ ] Preselection survives reload and back/forward

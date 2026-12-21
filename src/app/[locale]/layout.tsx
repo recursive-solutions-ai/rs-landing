@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import { getDictionary } from '@/i18n'
 import { DictionaryProvider } from '@/i18n/client'
 import { supportedLocales, isSupportedLocale } from '@/i18n/config'
-import { LucyV2TopBar, LucyV2Footer } from '@/components/lucy-v2/LucyV2Chrome'
+import { SiteHeader } from '@/components/chrome/SiteHeader'
+import { SiteFooter } from '@/components/chrome/SiteFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { organizationLd, websiteLd } from '@/lib/seo-config'
 
@@ -35,17 +36,20 @@ export default async function LocaleLayout({
 	return (
 		<DictionaryProvider dict={dict} locale={locale} supportedLocales={supportedLocales}>
 			<JsonLd data={[organizationLd(), websiteLd()]} />
+			{/* Target of the footer's "Back to top". */}
+			<div id="top" />
 			<a
 				href="#main-content"
-				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050816] focus:outline-2 focus:outline-offset-2 focus:outline-sky-400"
+				data-theme="rs-2027"
+				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-[5px] focus:bg-base-100 focus:px-4 focus:text-sm focus:font-bold focus:text-base-content focus-ring-skip"
 			>
 				Skip to content
 			</a>
-			<LucyV2TopBar locale={locale} />
+			<SiteHeader locale={locale} />
 			<main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
 				{children}
 			</main>
-			<LucyV2Footer locale={locale} />
+			<SiteFooter locale={locale} />
 		</DictionaryProvider>
 	)
 }
