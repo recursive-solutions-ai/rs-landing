@@ -6,7 +6,7 @@ Run in BrowserOS neo against the local dev server (wrapped in `memcap`), on all 
 
 **Blocked by:** 03, 04, 05, 06, 07, 08
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] axe scan: no violations on any route at any width
 - [ ] Keyboard pass: skip link, visible focus everywhere, reading order matches visual order

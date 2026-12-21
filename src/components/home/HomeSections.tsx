@@ -224,7 +224,7 @@ function Hero({ locale }: { locale: string }) {
 
 function Pillars({ locale }: { locale: string }) {
 	return (
-		<section id="services" aria-labelledby="home-services-h" className={`${SECTION} scroll-mt-16`}>
+		<section id="services" aria-labelledby="home-services-h" className={SECTION}>
 			<Tag>Three ways to work with us</Tag>
 			<h2 id="home-services-h" className={H2}>
 				What do you need <em className={EM}>right now?</em>
@@ -431,7 +431,7 @@ function ClosingBand({ locale }: { locale: string }) {
 					</a>
 				</div>
 				{/* Target for old `/#final-capture` links (the Lucy V2 home's review form). */}
-				<p id="final-capture" className="mt-10 scroll-mt-20 border-t border-neutral-content/25 pt-5 text-sm">
+				<p id="final-capture" className="mt-10 border-t border-neutral-content/25 pt-5 text-sm">
 					Looking for the free SEO + GEO review?{" "}
 					<Link
 						href={localizedPath("/free-seo-geo-review", locale)}

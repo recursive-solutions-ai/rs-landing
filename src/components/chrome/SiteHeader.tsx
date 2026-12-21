@@ -10,19 +10,21 @@ import { NAV_LINKS, currentNavKey } from "./chrome-links"
 const LOGO_RATIO = 539 / 103
 const NAV_ID = "site-nav"
 const MENU_ID = "site-menu-button"
+const HEADER_ID = "site-header"
 
 // Focus ring on navy uses light turquoise (secondary); blue would not show.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
 
 /**
- * 2027 site header (V5.4). Sticky and 64px tall at rest, matching the offset
- * legacy pages (how-lucy-works) reserve for a fixed header. Below 1050px the
+ * 2027 site header (V5.4). Sticky, 65px tall at rest (64px plus its border); the
+ * page's scroll padding keeps anchors and focus clear of it. Below 1050px the
  * nav collapses behind a "Menu" button and wraps onto its own row when open.
  */
 export function SiteHeader({ locale }: { locale: string }) {
 	const [open, setOpen] = useState(false)
 	const menuButton = useRef<HTMLButtonElement>(null)
 	const nav = useRef<HTMLElement>(null)
+	const header = useRef<HTMLElement>(null)
 	const current = currentNavKey(usePathname() ?? "/", locale)
 
 	useEffect(() => {
@@ -37,11 +39,32 @@ export function SiteHeader({ locale }: { locale: string }) {
 		return () => document.removeEventListener("keydown", onKey)
 	}, [open])
 
+	// The header is sticky, so keyboard focus scrolled to the top edge (Shift+Tab)
+	// would land underneath it (WCAG 2.4.11). The root layout sets a static 65px
+	// scroll padding for its resting height; this keeps it equal to the real height
+	// when the header wraps or the menu opens. Clearing the inline value on unmount
+	// falls back to that static baseline.
+	useEffect(() => {
+		const el = header.current
+		if (!el) return
+		const root = document.documentElement
+		const observer = new ResizeObserver(() => {
+			root.style.scrollPaddingTop = `${el.offsetHeight}px`
+		})
+		observer.observe(el)
+		return () => {
+			observer.disconnect()
+			root.style.scrollPaddingTop = ""
+		}
+	}, [])
+
 	return (
-		<header data-theme="rs-2027" className="sticky top-0 z-50 border-b border-neutral-content/15 bg-neutral text-neutral-content">
-			{/* Without JS the Menu button cannot open the nav, so show the nav instead. */}
+		<header id={HEADER_ID} ref={header} data-theme="rs-2027" className="sticky top-0 z-50 border-b border-neutral-content/15 bg-neutral text-neutral-content">
+			{/* Without JS the Menu button cannot open the nav, so show the nav instead. That makes
+			    the header 113-157px tall, so it stops being sticky and the 65px scroll padding
+			    (sized for the sticky header) is dropped: nothing can then sit under it. */}
 			<noscript>
-				<style>{`@media (max-width:1049.98px){#${NAV_ID}{display:flex;order:9;flex-basis:100%}#${MENU_ID}{display:none}}`}</style>
+				<style>{`@media (max-width:1049.98px){#${NAV_ID}{display:flex;order:9;flex-basis:100%}#${MENU_ID}{display:none}#${HEADER_ID}{position:static}html{scroll-padding-top:0}}`}</style>
 			</noscript>
 			<div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center gap-x-1.5 px-[max(1rem,6vw)] py-2.5 min-[1050px]:py-0 min-[400px]:gap-x-3 min-[1050px]:flex-nowrap min-[1050px]:gap-x-8">
 				<Link

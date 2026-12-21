@@ -46,7 +46,7 @@ export default async function LocaleLayout({
 				Skip to content
 			</a>
 			<SiteHeader locale={locale} />
-			<main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-16 focus:outline-none">
+			<main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
 				{children}
 			</main>
 			<SiteFooter locale={locale} />
