@@ -8,7 +8,7 @@
 
 **Blocked by:** 05, 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Tax page has one situation, three tasks, the portal statement and the AI-urgency line
 - [ ] "Discuss client intake" lands on Contact with tax intake selected and changeable

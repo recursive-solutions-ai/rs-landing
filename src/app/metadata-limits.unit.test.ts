@@ -33,6 +33,7 @@ const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
 	['estimate-follow-up', () => import('./[locale]/estimate-follow-up/page')],
 	['industries professional-services', () => import('./[locale]/industries/professional-services/page')],
 	['referral-review', () => import('./[locale]/referral-review/page')],
+	['industries tax', () => import('./[locale]/industries/tax/page')],
 ]
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {
