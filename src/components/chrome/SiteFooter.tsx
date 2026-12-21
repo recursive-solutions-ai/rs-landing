@@ -3,7 +3,7 @@ import { localizedPath } from "@/lib/i18n-utils"
 import { FOOTER_LINKS } from "./chrome-links"
 
 const LINK =
-	"inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+	"inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline focus-ring-dark"
 
 /** 2027 site footer (V5.4): one wrapping row on navy. "Back to top" targets #top in the locale layout. */
 export function SiteFooter({ locale }: { locale: string }) {

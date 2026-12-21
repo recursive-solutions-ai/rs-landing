@@ -11,11 +11,9 @@ import { useInquiryForm } from "./useInquiryForm"
 // rules live here: the inquiry module decides what is valid and what a submit
 // returns; this only renders it.
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+const CONTROL = `mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content aria-invalid:border-2 aria-invalid:border-error focus-ring-light`
 
-const CONTROL = `mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content aria-invalid:border-2 aria-invalid:border-error ${FOCUS}`
-
-const BUTTON = `mt-8 inline-flex min-h-11 max-w-full items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline disabled:opacity-70 ${FOCUS}`
+const BUTTON = `mt-8 inline-flex min-h-11 max-w-full items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline disabled:opacity-70 focus-ring-light`
 
 const FieldContext = createContext<{ formId: string; errors: Partial<Record<string, string>> } | null>(null)
 
@@ -139,7 +137,7 @@ function InquiryStatus({ outcome }: { outcome: InquiryOutcome | null }) {
 						We couldn&rsquo;t send your request. Your entries are still here. Try again, or email{" "}
 						<a
 							href="mailto:team@recursive-solutions.com"
-							className={`rounded-sm text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline ${FOCUS}`}
+							className="rounded-sm text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline focus-ring-light"
 						>
 							team@recursive-solutions.com
 						</a>

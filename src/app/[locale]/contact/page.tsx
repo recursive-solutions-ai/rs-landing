@@ -5,8 +5,6 @@ import { contactContextFromParams } from "@/lib/inquiry"
 // 2027 Contact (V5.4 prototype copy). The form runs in the inquiry module's
 // mode (preview unless switched): nothing here calls Lucy or the Growth Engine.
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-
 export default async function ContactPage({
 	searchParams,
 }: {
@@ -30,7 +28,7 @@ export default async function ContactPage({
 			</p>
 			<a
 				href="mailto:team@recursive-solutions.com"
-				className={`mt-2 inline-flex min-h-11 items-center rounded-sm border-b border-current font-bold [overflow-wrap:anywhere] hover:border-transparent ${FOCUS}`}
+				className="mt-2 inline-flex min-h-11 items-center rounded-sm border-b border-current font-bold [overflow-wrap:anywhere] hover:border-transparent focus-ring-light"
 			>
 				team@recursive-solutions.com
 			</a>

@@ -13,10 +13,7 @@ import florist from "./images/florist-shop.jpg"
 
 const SHELL = "mx-auto w-full max-w-[1360px] px-[max(1rem,6vw)]"
 const SECTION = `${SHELL} py-[clamp(3.5rem,7vw,7.75rem)]`
-// Blue focus ring on light surfaces, light turquoise on navy (blue would not show).
-const FOCUS_LIGHT = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-const FOCUS_DARK = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-const BUTTON = `inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline ${FOCUS_DARK}`
+const BUTTON = `inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline focus-ring-dark`
 const MORE = "inline-flex min-h-11 items-center gap-1.5 self-start border-b border-current font-bold hover:border-transparent"
 const H2 = "mt-5 mb-9 text-[clamp(2.25rem,4.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance"
 const EM = "font-display font-normal italic"
@@ -197,7 +194,7 @@ function Hero({ locale }: { locale: string }) {
 							Talk to our team
 							<Arrow />
 						</Link>
-						<a href="#services" className={`inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline-offset-[5px] hover:underline ${FOCUS_DARK}`}>
+						<a href="#services" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline-offset-[5px] hover:underline focus-ring-dark">
 							Explore services
 							<Arrow>{"\u2193"}</Arrow>
 						</a>
@@ -211,7 +208,7 @@ function Hero({ locale }: { locale: string }) {
 						<Link
 							key={p.id}
 							href={localizedPath(PLACEHOLDER_PATH, locale)}
-							className={`inline-flex min-h-11 items-center gap-2.5 rounded-sm font-bold underline-offset-[5px] before:size-1.5 before:rounded-full before:bg-accent hover:underline min-[850px]:text-base ${FOCUS_DARK}`}
+							className="inline-flex min-h-11 items-center gap-2.5 rounded-sm font-bold underline-offset-[5px] before:size-1.5 before:rounded-full before:bg-accent hover:underline min-[850px]:text-base focus-ring-dark"
 						>
 							{p.title}
 						</Link>
@@ -243,7 +240,7 @@ function Pillars({ locale }: { locale: string }) {
 						</div>
 						<h3 className="text-[clamp(1.75rem,2.7vw,2.875rem)] font-semibold leading-tight tracking-[-0.04em]">{p.title}</h3>
 						<p className="my-4">{p.body}</p>
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-auto ${FOCUS_LIGHT}`}>
+						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-auto focus-ring-light`}>
 							{p.link} <Arrow />
 						</Link>
 					</article>
@@ -271,7 +268,7 @@ function AiExamples({ locale }: { locale: string }) {
 						</li>
 					))}
 				</ol>
-				<Link href={localizedPath(example.href, locale)} className={`${MORE} mt-2 ${FOCUS_DARK}`}>
+				<Link href={localizedPath(example.href, locale)} className={`${MORE} mt-2 focus-ring-dark`}>
 					{example.link} <Arrow />
 				</Link>
 			</article>
@@ -282,7 +279,7 @@ function AiExamples({ locale }: { locale: string }) {
 			<div className={`${SECTION} grid gap-8 min-[850px]:grid-cols-2 min-[850px]:gap-[7vw]`}>
 				<AiExampleSwitcher
 					examples={examples}
-					buttonClassName={`inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold hover:underline aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content ${FOCUS_DARK}`}
+					buttonClassName={`inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold hover:underline aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content focus-ring-dark`}
 					intro={
 						<>
 							<Tag dark>AI and automation &middot; Examples</Tag>
@@ -295,7 +292,7 @@ function AiExamples({ locale }: { locale: string }) {
 						</>
 					}
 					after={
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-6 ${FOCUS_DARK}`}>
+						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-6 focus-ring-dark`}>
 							Explore AI and automation <Arrow />
 						</Link>
 					}
@@ -321,7 +318,7 @@ function Results({ locale }: { locale: string }) {
 							<span className="mt-3 block text-lg font-bold tracking-normal text-base-content md:text-[19px]">{r.label}</span>
 						</h3>
 						<p className="mb-4">{r.body}</p>
-						<Link href={localizedPath(r.href, locale)} className={`${MORE} mt-auto ${FOCUS_LIGHT}`}>
+						<Link href={localizedPath(r.href, locale)} className={`${MORE} mt-auto focus-ring-light`}>
 							{r.link} <Arrow />
 						</Link>
 					</article>
@@ -347,7 +344,7 @@ function Offers({ locale }: { locale: string }) {
 						<article key={o.href} className="flex flex-col border-t border-base-content/40 pt-5">
 							<h3 className="text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-tight tracking-[-0.03em]">{o.title}</h3>
 							<p className="my-4">{o.body}</p>
-							<Link href={localizedPath(o.href, locale)} className={`${MORE} ${FOCUS_LIGHT}`}>
+							<Link href={localizedPath(o.href, locale)} className={`${MORE} focus-ring-light`}>
 								{o.link} <Arrow />
 							</Link>
 						</article>
@@ -399,7 +396,7 @@ function Team({ locale }: { locale: string }) {
 				<p className="mb-4">
 					You choose what to hand off and which decisions stay with you. We agree on who owns each task and how you&rsquo;ll see progress.
 				</p>
-				<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} ${FOCUS_LIGHT}`}>
+				<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} focus-ring-light`}>
 					See what we can take off your plate <Arrow />
 				</Link>
 			</div>
@@ -425,7 +422,7 @@ function ClosingBand({ locale }: { locale: string }) {
 					</Link>
 					<a
 						href="mailto:team@recursive-solutions.com"
-						className={`inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline ${FOCUS_DARK}`}
+						className="inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline focus-ring-dark"
 					>
 						team@recursive-solutions.com
 					</a>
@@ -435,7 +432,7 @@ function ClosingBand({ locale }: { locale: string }) {
 					Looking for the free SEO + GEO review?{" "}
 					<Link
 						href={localizedPath("/free-seo-geo-review", locale)}
-						className={`inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline underline-offset-4 hover:no-underline ${FOCUS_DARK}`}
+						className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline underline-offset-4 hover:no-underline focus-ring-dark"
 					>
 						Request your free review <Arrow />
 					</Link>

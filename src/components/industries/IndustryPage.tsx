@@ -9,11 +9,8 @@ import { localizedPath } from "@/lib/i18n-utils"
 
 const SHELL = "mx-auto w-full max-w-[1360px] px-[max(1rem,6vw)]"
 const SECTION = `${SHELL} py-[clamp(3.5rem,7vw,7.75rem)]`
-// Blue focus ring on light surfaces, light turquoise on navy (blue would not show).
-const FOCUS_LIGHT = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-const FOCUS_DARK = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-const BUTTON = `inline-flex min-h-11 max-w-full items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline ${FOCUS_DARK}`
-const MORE = `inline-flex min-h-11 items-center gap-1.5 border-b border-current font-bold hover:border-transparent ${FOCUS_LIGHT}`
+const BUTTON = `inline-flex min-h-11 max-w-full items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline focus-ring-dark`
+const MORE = `inline-flex min-h-11 items-center gap-1.5 border-b border-current font-bold hover:border-transparent focus-ring-light`
 const H2 = "mt-5 mb-9 max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance"
 
 export interface IndustryLink {

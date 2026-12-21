@@ -22,8 +22,6 @@ export async function generateMetadata({
 	}
 }
 
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-
 export default async function ComingSoonPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
 	return (
@@ -40,14 +38,14 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ loc
 				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
 					<Link
 						href={localizedPath('/contact', locale)}
-						className={`inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline ${FOCUS}`}
+						className="inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline focus-ring-light"
 					>
 						Talk to our team
 						<span aria-hidden="true">&rarr;</span>
 					</Link>
 					<Link
 						href={localizedPath('/', locale)}
-						className={`inline-flex min-h-11 items-center rounded-sm font-bold text-primary underline underline-offset-4 hover:no-underline ${FOCUS}`}
+						className="inline-flex min-h-11 items-center rounded-sm font-bold text-primary underline underline-offset-4 hover:no-underline focus-ring-light"
 					>
 						Back to the homepage
 					</Link>

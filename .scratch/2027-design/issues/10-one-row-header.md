@@ -8,7 +8,7 @@ Verify in BrowserOS neo through its `mcp__browseros-neo__*` tools only (the run'
 
 **Blocked by:** 09
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Header is one row at its resting height at 305, 320, 390, 400, 768 and 1440px, and at 400% zoom (emulated as in ticket 09)
 - [ ] Every nav link and the CTA stay reachable at every width (in the bar or the Menu); no truncated label, no horizontal scroll

@@ -93,6 +93,31 @@
   font-family: var(--font-sans-2027);
 }
 
+/* 2027 focus rings, one definition per variant: blue (primary) on light surfaces,
+   light turquoise (secondary) on navy, where blue would not show. 3px, not 2px:
+   Chrome rounds outline widths down to whole device pixels, so 2px computes to
+   1.6px on a 1.25x display (under WCAG 2.4.13); 3px stays at 2px or more at any
+   scale of 1x or above. */
+@utility focus-ring-light {
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+@utility focus-ring-dark {
+  &:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
+/* The skip link only shows while focused, so its ring follows :focus. */
+@utility focus-ring-skip {
+  &:focus {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
 @custom-variant dark (&:where([data-theme='rs-dark'], [data-theme='rs-dark'] *));
 
 body {

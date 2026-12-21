@@ -26,7 +26,7 @@ export async function generateMetadata({
 }
 
 const MORE =
-	'mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-sm border-b border-current font-bold hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+	'mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-sm border-b border-current font-bold hover:border-transparent focus-ring-light'
 
 export default async function ReferralReviewPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
