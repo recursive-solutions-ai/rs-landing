@@ -147,7 +147,7 @@ const PEOPLE: ReadonlyArray<{ name: string; role: string; photo?: string; initia
 	{ name: "Jake", role: "Strategy", photo: "/jake.jpg" },
 	{ name: "Luc", role: "Operations", photo: "/luc.jpg" },
 	{ name: "Denis", role: "Technology", photo: "/denis.jpg" },
-	{ name: "Kyle Storm", role: "Engineer", initials: "KS" },
+	{ name: "Kyle", role: "Engineer", initials: "KS" },
 ]
 
 function Hero({ locale }: { locale: string }) {
