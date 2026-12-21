@@ -1,11 +1,20 @@
 import { socialImageMetadata } from '@/lib/social-image'
 import type { Metadata } from 'next'
-import { Source_Serif_4 } from 'next/font/google'
+import { DM_Sans, Source_Serif_4 } from 'next/font/google'
 
+// Italic is for the emphasized words in 2027 headings ("Our team.").
 const display = Source_Serif_4({
   subsets: ['latin'],
   weight: ['400', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-source-serif',
+  display: 'swap',
+})
+
+// 2027 design system: headings and body (see [data-theme='rs-2027'] in globals.css).
+const sans2027 = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
   display: 'swap',
 })
 
@@ -41,7 +50,7 @@ export default function RootLayout({
 	children: React.ReactNode
 }) {
 	return (
-		<html lang="en" data-theme="rs" className={display.variable} suppressHydrationWarning>
+		<html lang="en" data-theme="rs" className={`${display.variable} ${sans2027.variable}`} suppressHydrationWarning>
 			<head>
 				{/* Without JS the IntersectionObserver never fires — force reveal
 				    elements visible so content is never stuck hidden (SEO/no-JS). */}

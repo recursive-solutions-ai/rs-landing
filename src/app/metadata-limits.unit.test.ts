@@ -7,6 +7,7 @@ type MetaModule = {
 	generateMetadata: (args: { params: Promise<{ locale: string }> }) => Promise<{
 		title?: unknown
 		description?: unknown
+		robots?: unknown
 	}>
 }
 
@@ -24,8 +25,13 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 	['use-case roadmap-tax', () => import('./[locale]/use-cases/roadmap-tax/page')],
 ]
 
+// 2027 redesign pages stay out of search until the cutover.
+const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
+	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
+]
+
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {
-	for (const [name, load] of pages) {
+	for (const [name, load] of [...pages, ...noindexPages]) {
 		for (const locale of ['en', 'fr']) {
 			it(`${name} (${locale})`, async () => {
 				const mod = await load()
@@ -38,6 +44,18 @@ describe('page metadata stays within audit limits (title 10-60, description 50-1
 				expect(title.length).toBeLessThanOrEqual(60)
 				expect(description.length).toBeGreaterThanOrEqual(50)
 				expect(description.length).toBeLessThanOrEqual(160)
+			})
+		}
+	}
+})
+
+describe('2027 redesign pages are noindex', () => {
+	for (const [name, load] of noindexPages) {
+		for (const locale of ['en', 'fr']) {
+			it(`${name} (${locale})`, async () => {
+				const mod = await load()
+				const meta = await mod.generateMetadata({ params: Promise.resolve({ locale }) })
+				expect(meta.robots).toMatchObject({ index: false })
 			})
 		}
 	}

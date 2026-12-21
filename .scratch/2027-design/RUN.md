@@ -21,8 +21,8 @@
 
 | # | Title | Blocked by | Lenses | Outcome |
 |---|---|---|---|---|
-| 01 | Inquiry module (preview mode) | none | security | done. 1 repair (Direction fix-now: honeypot moved into `validateInquiry`; typed error keys). Security PASS x2. 4 backlog lines to design-debt.md. Nits let through: duplicated preprocess lambda (may be fixed), `group` restates value prefix, `HELP_ME_CHOOSE=''` sentinel, wide input types. Note for 03: `legacyHashTarget` needs an absolute URL (`window.location.href`). Note for later: GLOSSARY "Pillar" means the old five; 2027 calls Grow/Operate/Launch pillars. Captured to RS-Website. |
-| 02 | 2027 theme, new chrome, placeholder page | none | pages | |
+| 01 | Inquiry module (preview mode) | none | security | done `1f98051`. 1 repair (Direction fix-now: honeypot moved into `validateInquiry`; typed error keys). Security PASS x2. 4 backlog lines to design-debt.md. Nits let through: duplicated preprocess lambda (may be fixed), `group` restates value prefix, `HELP_ME_CHOOSE=''` sentinel, wide input types. Note for 03: `legacyHashTarget` needs an absolute URL (`window.location.href`). Note for later: GLOSSARY "Pillar" means the old five; 2027 calls Grow/Operate/Launch pillars. Captured to RS-Website. |
+| 02 | 2027 theme, new chrome, placeholder page | none | pages | done. No repair. All five lenses PASS round 1 (ui/ux could not drive an interactive browser: ux read code + curl, ui used Playwright screenshots). 5 backlog lines to design-debt.md. **Decision for the owner (pre-cutover):** footer per V5.4 drops Legal notice, Cookie policy, team email; `/legal` and `/cookies` unlinked from chrome. Nits let through: `aria-current` also on `/use-cases/*` and `/blog/*`; sticky header changes legacy layouts; `/fr` chrome is English; mobile menu not reset on resize; "About" wraps at 390px; empty `#top` div; extra theme status colors. Temporary until 03/06: `/industries` 404, doubled top gap on legacy home. Captured to RS-Website. |
 | 03 | Homepage (all sections except AI examples) | 01, 02 | pages | |
 | 04 | AI examples section | 03 | pages | |
 | 05 | Contact page and form | 01, 02 | security, pages | |

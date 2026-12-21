@@ -47,10 +47,50 @@
   --radius-box: 0.5rem;
   --radius-field: 0.375rem;
 }
+/* 2027 redesign (V5.4 brief). One token set from the brief's six colors:
+   navy #081624 (neutral: header, hero, closing bands), blue #284B73
+   (primary: metrics, links, focus on light surfaces), turquoise #65DADD
+   (accent: buttons with dark text, selected controls), light turquoise
+   #75DADD (secondary: highlights and focus on navy), warm white #F9F8F4
+   (base-100: reading surfaces), slate #EDF1F4 (base-200: offer background).
+   base-300 is mixed from slate and blue so borders stay inside the palette.
+   Applied with data-theme="rs-2027" to the new chrome and the new routes;
+   rs / rs-dark stay for legacy page content. */
+@plugin "daisyui/theme" {
+  name: "rs-2027";
+  default: false;
+  color-scheme: light;
+  --color-base-100: #f9f8f4;
+  --color-base-200: #edf1f4;
+  --color-base-300: color-mix(in oklab, #edf1f4 80%, #284b73);
+  --color-base-content: #081624;
+  --color-primary: #284b73;
+  --color-primary-content: #f9f8f4;
+  --color-secondary: #75dadd;
+  --color-secondary-content: #081624;
+  --color-accent: #65dadd;
+  --color-accent-content: #081624;
+  --color-neutral: #081624;
+  --color-neutral-content: #f9f8f4;
+  --color-info: #284b73;
+  --color-info-content: #f9f8f4;
+  --color-success: #2f7d52;
+  --color-warning: #b8842a;
+  --color-error: #b23b3b;
+  --radius-box: 0.375rem;
+  --radius-field: 0.3125rem;
+}
 @plugin '@tailwindcss/typography/src/index.js';
 
 @theme {
   --font-display: var(--font-source-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  /* DM Sans, loaded in the root layout; used inside data-theme="rs-2027". */
+  --font-sans-2027: var(--font-dm-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+/* The 2027 design system reads in DM Sans; legacy content keeps its fonts. */
+[data-theme='rs-2027'] {
+  font-family: var(--font-sans-2027);
 }
 
 @custom-variant dark (&:where([data-theme='rs-dark'], [data-theme='rs-dark'] *));
