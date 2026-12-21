@@ -21,7 +21,7 @@
 
 | # | Title | Blocked by | Lenses | Outcome |
 |---|---|---|---|---|
-| 01 | Inquiry module (preview mode) | none | security | |
+| 01 | Inquiry module (preview mode) | none | security | done. 1 repair (Direction fix-now: honeypot moved into `validateInquiry`; typed error keys). Security PASS x2. 4 backlog lines to design-debt.md. Nits let through: duplicated preprocess lambda (may be fixed), `group` restates value prefix, `HELP_ME_CHOOSE=''` sentinel, wide input types. Note for 03: `legacyHashTarget` needs an absolute URL (`window.location.href`). Note for later: GLOSSARY "Pillar" means the old five; 2027 calls Grow/Operate/Launch pillars. Captured to RS-Website. |
 | 02 | 2027 theme, new chrome, placeholder page | none | pages | |
 | 03 | Homepage (all sections except AI examples) | 01, 02 | pages | |
 | 04 | AI examples section | 03 | pages | |

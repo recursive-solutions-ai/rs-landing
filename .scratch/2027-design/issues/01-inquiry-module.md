@@ -11,7 +11,7 @@ No code path reaches Lucy or the Growth Engine SDK. No UI in this ticket. Option
 
 **Blocked by:** None - can start immediately
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Each kind: valid input passes; each missing required field yields an error for that field; bad email and bad URL rejected; optional fields may be omitted
 - [ ] Honeypot filled yields success with nothing sent
