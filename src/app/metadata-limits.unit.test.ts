@@ -14,7 +14,6 @@ type MetaModule = {
 const pages: Array<[string, () => Promise<MetaModule>]> = [
 	['blog index', () => import('./[locale]/blog/page')],
 	['free-seo-geo-review', () => import('./[locale]/free-seo-geo-review/page')],
-	['contact', () => import('./[locale]/contact/layout')],
 	['privacy', () => import('./[locale]/privacy/layout')],
 	['legal', () => import('./[locale]/legal/layout')],
 	['cookies', () => import('./[locale]/cookies/layout')],
@@ -28,6 +27,7 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
 	['home', () => import('./[locale]/page')],
 	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
+	['contact', () => import('./[locale]/contact/layout')],
 ]
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {

@@ -19,11 +19,14 @@ export const HONEYPOT_FIELD = 'company_website'
 /** Value of the Contact dropdown's default "Help me choose" option. */
 export const HELP_ME_CHOOSE = ''
 
+/** The Contact dropdown's groups, in display order. */
+export const CONTACT_SERVICE_GROUPS = ['Grow', 'Operate', 'Launch'] as const
+
 export interface ContactServiceOption {
 	value: string
 	label: string
 	/** Dropdown group; absent for "Help me choose" and the added industry options. */
-	group?: 'Grow' | 'Operate' | 'Launch'
+	group?: (typeof CONTACT_SERVICE_GROUPS)[number]
 }
 
 /** The Contact dropdown: "Help me choose", then the prototype's 15 options grouped Grow, Operate, Launch. */

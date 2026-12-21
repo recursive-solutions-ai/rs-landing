@@ -57,4 +57,9 @@ describe('buildStaticEntries', () => {
 		expect(urls).not.toContain(`${SITE_URL}/`)
 		expect(urls).not.toContain(`${SITE_URL}/fr`)
 	})
+
+	it('leaves out the 2027 /contact until the cutover (it is noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.endsWith('/contact'))).toBe(false)
+	})
 })
