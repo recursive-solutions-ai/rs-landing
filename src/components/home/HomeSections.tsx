@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { PLACEHOLDER_PATH } from "@/components/chrome/chrome-links"
 import { localizedPath } from "@/lib/i18n-utils"
+import { AiExampleSwitcher } from "./AiExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
 import meeting from "./images/office-meeting.jpg"
 import plans from "./images/architect-plans.jpg"
@@ -101,6 +102,48 @@ const OFFERS = [
 		href: "/estimate-follow-up",
 	},
 ] as const
+
+// Prototype copy. Each day has four timed steps; the AI step always leaves the decision to a person.
+const AI_EXAMPLES: ReadonlyArray<{
+	label: string
+	steps: ReadonlyArray<readonly [time: string, title: string, body: string]>
+	link: string
+	href: string
+}> = [
+	{
+		label: "Contractors & trades",
+		steps: [
+			["8 AM", "Capture a quote request", "Record the job type and service area while you\u2019re on site."],
+			["11 AM", "Prepare the follow-up", "AI drafts a reminder for the estimator to review against the agreed date."],
+			["2 PM", "Catch the exceptions", "Route a scope change to the estimator and pause reminders."],
+			["5 PM", "Close the day", "Send a list of quotes waiting on a decision."],
+		],
+		link: "Get two quote follow-ups",
+		href: "/estimate-follow-up",
+	},
+	{
+		label: "Professional firms",
+		steps: [
+			["8 AM", "Receive a referral", "Acknowledge the introduction and log the service requested."],
+			["11 AM", "Route the inquiry", "Send it to the right consultant or their backup."],
+			["2 PM", "Prepare the meeting", "AI groups the prospect\u2019s questions into a draft agenda for the consultant."],
+			["5 PM", "Review open conversations", "Flag introductions still waiting for a personal reply."],
+		],
+		link: "See the referral review",
+		href: "/referral-review",
+	},
+	{
+		label: "Tax firms",
+		steps: [
+			["8 AM", "Start intake", "Send a new client their secure portal invitation."],
+			["11 AM", "Check the file", "Identify outstanding items in the intake checklist."],
+			["2 PM", "Coordinate reminders", "Skip completed items and send questions to staff."],
+			["5 PM", "Prepare the report", "AI summarizes counts by status. Staff decide which files are ready for review."],
+		],
+		link: "Explore tax firm intake",
+		href: "/industries/tax",
+	},
+]
 
 // Roles from the prototype's About page ("Jake · Strategy" ...); Kyle shows initials until his photo arrives.
 const PEOPLE: ReadonlyArray<{ name: string; role: string; photo?: string; initials?: string }> = [
@@ -205,6 +248,58 @@ function Pillars({ locale }: { locale: string }) {
 						</Link>
 					</article>
 				))}
+			</div>
+		</section>
+	)
+}
+
+function AiExamples({ locale }: { locale: string }) {
+	const examples = AI_EXAMPLES.map((example) => ({
+		label: example.label,
+		panel: (
+			<article>
+				<p className="text-[11px] font-bold uppercase tracking-[1.5px] text-secondary md:text-xs">Illustrative example</p>
+				<h3 className="mt-2 mb-4 text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-tight tracking-[-0.03em]">{example.label}</h3>
+				<ol>
+					{example.steps.map(([time, title, body]) => (
+						<li key={title} className="grid grid-cols-[85px_1fr] gap-1.5 border-t border-neutral-content/40 py-5">
+							<span className="text-sm font-bold text-secondary">{time}</span>
+							<span className="min-w-0 text-neutral-content/85">
+								<strong className="mb-1 block text-[19px] text-neutral-content">{title}</strong>
+								{body}
+							</span>
+						</li>
+					))}
+				</ol>
+				<Link href={localizedPath(example.href, locale)} className={`${MORE} mt-2 ${FOCUS_DARK}`}>
+					{example.link} <Arrow />
+				</Link>
+			</article>
+		),
+	}))
+	return (
+		<section id="industries" aria-labelledby="home-ai-h" className="bg-neutral text-neutral-content">
+			<div className={`${SECTION} grid gap-8 min-[850px]:grid-cols-2 min-[850px]:gap-[7vw]`}>
+				<AiExampleSwitcher
+					examples={examples}
+					buttonClassName={`inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold hover:underline aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content ${FOCUS_DARK}`}
+					intro={
+						<>
+							<Tag dark>AI and automation &middot; Examples</Tag>
+							<h2 id="home-ai-h" className={H2}>
+								Are you ready for <em className={`${EM} text-secondary`}>the age of AI?</em>
+							</h2>
+							<p className="max-w-[48ch]">
+								AI can draft replies and summarize open work. We connect the tools, check the results and flag decisions for your team. Choose an example to see how it works.
+							</p>
+						</>
+					}
+					after={
+						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-6 ${FOCUS_DARK}`}>
+							Explore AI and automation <Arrow />
+						</Link>
+					}
+				/>
 			</div>
 		</section>
 	)
@@ -355,7 +450,7 @@ export function HomeSections({ locale }: { locale: string }) {
 		<div data-theme="rs-2027" className="bg-base-100 text-base-content">
 			<Hero locale={locale} />
 			<Pillars locale={locale} />
-			{/* SLOT: ticket 04, AI examples ("Are you ready for the age of AI?"), goes here, between the cards and Results. */}
+			<AiExamples locale={locale} />
 			<Results locale={locale} />
 			<Offers locale={locale} />
 			<Team locale={locale} />
