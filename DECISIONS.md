@@ -31,5 +31,8 @@ The repo is npm-managed (`package-lock.json`, no Bun lockfile), overriding the B
 ## 2026-09-30: Single git remote (Kyle)
 `origin` = `recursive-solutions-ai/rs-landing` for fetch and push; the personal fork and dual-push setup are retired.
 
+## 2026-12-21: 2027 redesign stays on `2027-design` until team review and full changeover (Kyle)
+V5.4 package (Jake, `Incoming/2026-12-17 Jake/`) reorganizes the site as Grow, Operate, Launch. Work lands only on branch `2027-design`; nothing merges to `main` (every push to `main` is a live publish) until the team reviews the staging preview and the full build and changeover are approved. First deliverable is an 8-route preview; forms run in preview mode and send nothing. Denis's copy suggestions are included (management line as hero subhead, "Are you ready for the age of AI?" over the AI examples). Spec: `.scratch/2027-design/spec.md`.
+
 ## Not recorded
 TEAM_DECISIONS #5 (blog at launch), #7 (client logo approval), #8 (consult promise at volume), and #12 (/contact page shape) have no recorded outcome.
