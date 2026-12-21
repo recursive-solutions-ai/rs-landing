@@ -28,6 +28,9 @@ const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
 	['home', () => import('./[locale]/page')],
 	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
 	['contact', () => import('./[locale]/contact/layout')],
+	['industries hub', () => import('./[locale]/industries/page')],
+	['industries contractors', () => import('./[locale]/industries/contractors/page')],
+	['estimate-follow-up', () => import('./[locale]/estimate-follow-up/page')],
 ]
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {

@@ -62,4 +62,10 @@ describe('buildStaticEntries', () => {
 		const urls = buildStaticEntries().map((e) => e.url)
 		expect(urls.some((u) => u.endsWith('/contact'))).toBe(false)
 	})
+
+	it('leaves out the 2027 industries and estimate follow-up routes until the cutover (they are noindex)', () => {
+		const urls = buildStaticEntries().map((e) => e.url)
+		expect(urls.some((u) => u.includes('/industries'))).toBe(false)
+		expect(urls.some((u) => u.endsWith('/estimate-follow-up'))).toBe(false)
+	})
 })
