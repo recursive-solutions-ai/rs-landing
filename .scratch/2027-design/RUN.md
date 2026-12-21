@@ -1,0 +1,34 @@
+# Run ledger: 2027-design
+
+- **Goal:** build the 2027 redesign preview (spec `.scratch/2027-design/spec.md`), tickets 01-09.
+- **Run branch:** `ticket-loop/2027-design`
+- **Base branch:** `2027-design` (from the spec's Branch line). Never `main`.
+- **Stop condition:** frontier empty.
+- **Checks:** `npm run typecheck`, `npm test` (via `stop-gate.py --gate`). No `lint`, no `check` script. `npm run build` is the repo's authoritative gate; implementers run it too.
+- **Setup:** `npm ci --allow-git=root`. Copying `.env.local` was refused by the permission layer; the intake gate was green without it.
+- **Vault:** Recursive Solutions, `[[RS-Website]]`.
+
+## Approved at intake (the owner, 2026-12-21)
+
+1. Ticket 01: new env flag and a new `.env.example` (default `preview`, `live` throws).
+2. Ticket 02: replace the Lucy V2 top bar and footer site-wide, on this branch only.
+3. Tickets 03/06/07/08: copy taken from the V5.4 prototype in `Incoming/2026-12-17 Jake/`; where ambiguous, use the prototype's rendered text and note the choice in the report.
+4. Ticket 03: hero contrast measured (axe or computed); 4.5:1 or better passes; below that, add an overlay or scrim and note it.
+5. Ticket 09: fix axe violations that need no design change; ones needing a color change are listed as design questions in the report and do not block the ticket.
+6. Ticket 09: launch BrowserOS neo when reached; `memcap` is not installed on this machine, so the dev server runs uncapped.
+
+## Tickets
+
+| # | Title | Blocked by | Lenses | Outcome |
+|---|---|---|---|---|
+| 01 | Inquiry module (preview mode) | none | security | |
+| 02 | 2027 theme, new chrome, placeholder page | none | pages | |
+| 03 | Homepage (all sections except AI examples) | 01, 02 | pages | |
+| 04 | AI examples section | 03 | pages | |
+| 05 | Contact page and form | 01, 02 | security, pages | |
+| 06 | Industries hub, Contractors page, Estimate follow-up offer | 02, 05 | security, pages | |
+| 07 | Professional services page, Referral review offer | 06 | security, pages | |
+| 08 | Tax and accounting page | 05, 06 | pages | |
+| 09 | Browser verification of the full preview | 03-08 | pages | |
+
+## Run log
