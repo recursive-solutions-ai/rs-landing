@@ -8,8 +8,8 @@ export const SITE_URL =
 
 export const BLOG_BATCH_SIZE = 1000
 
+// The homepage ('') is out until the 2027 cutover: the redesigned `/` is noindex.
 export const STATIC_PAGES = [
-	'',
 	'/use-cases/my-little-paris',
 	'/use-cases/roadmap-tax',
 	'/use-cases/mantle-tax',

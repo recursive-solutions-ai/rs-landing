@@ -12,7 +12,6 @@ type MetaModule = {
 }
 
 const pages: Array<[string, () => Promise<MetaModule>]> = [
-	['home', () => import('./[locale]/page')],
 	['blog index', () => import('./[locale]/blog/page')],
 	['free-seo-geo-review', () => import('./[locale]/free-seo-geo-review/page')],
 	['contact', () => import('./[locale]/contact/layout')],
@@ -27,6 +26,7 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 
 // 2027 redesign pages stay out of search until the cutover.
 const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
+	['home', () => import('./[locale]/page')],
 	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
 ]
 

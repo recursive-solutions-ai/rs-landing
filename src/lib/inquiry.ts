@@ -228,8 +228,16 @@ export function contactContextFromParams(searchParams: SearchParamsInput): Conta
 	return { options: [...CONTACT_SERVICE_OPTIONS, industry], selected: industry.value }
 }
 
-/** Where an old `/#contact` link should go: `/contact` plus the original query string; `null` for any other hash. */
+/**
+ * Where an old `/#contact` link should go: `/contact` plus the original query
+ * string; `null` for any other hash. A query written after the hash
+ * (`/#contact?utm_source=x`) is kept too, appended after any real query.
+ */
 export function legacyHashTarget(url: string | URL): string | null {
 	const parsed = new URL(url)
-	return parsed.hash === '#contact' ? `/contact${parsed.search}` : null
+	const [hash, hashQuery = ''] = parsed.hash.split(/\?(.*)/s)
+	if (hash !== '#contact') return null
+	// Joined as raw strings so the parameters reach /contact byte for byte.
+	const query = [parsed.search.slice(1), hashQuery].filter(Boolean).join('&')
+	return query ? `/contact?${query}` : '/contact'
 }
