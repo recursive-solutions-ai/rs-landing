@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** in-progress
+**Status:** done
 
 - [ ] Header items, order and nesting match brief section 3; the button reads "Talk to our team"
 - [ ] Drop-downs are buttons with `aria-expanded`; open on click, Enter and Space; close on Escape with focus back on the button, on outside click and on navigation

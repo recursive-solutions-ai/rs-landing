@@ -51,7 +51,7 @@ export default function RootLayout({
 }) {
 	// scroll-pt-[65px]: clears the sticky 2027 header (64px + 1px border) for anchors, the
 	// skip link and keyboard focus, with or without JS. SiteHeader overrides it with the
-	// measured height when the header wraps or the menu opens (WCAG 2.4.11).
+	// measured height when larger text makes it taller (WCAG 2.4.11).
 	return (
 		<html lang="en" data-theme="rs" className={`${display.variable} ${sans2027.variable} scroll-pt-[65px]`} suppressHydrationWarning>
 			<head>

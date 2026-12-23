@@ -41,9 +41,10 @@ export const TEXT_LINK: Record<Surface, string> = {
 /** The site's one call to action. */
 export const CTA = { label: "Talk to our team", href: "/contact" } as const
 
-export function CtaButton({ locale, surface }: { locale: string; surface: Surface }) {
+/** `className` is for placement and responsive sizing, not a different look. */
+export function CtaButton({ locale, surface, className = "" }: { locale: string; surface: Surface; className?: string }) {
 	return (
-		<Link href={localizedPath(CTA.href, locale)} className={BUTTON[surface]}>
+		<Link href={localizedPath(CTA.href, locale)} className={`${BUTTON[surface]} ${className}`}>
 			{CTA.label}
 		</Link>
 	)

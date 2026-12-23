@@ -36,8 +36,6 @@ export default async function LocaleLayout({
 	return (
 		<DictionaryProvider dict={dict} locale={locale} supportedLocales={supportedLocales}>
 			<JsonLd data={[organizationLd(), websiteLd()]} />
-			{/* Target of the footer's "Back to top". */}
-			<div id="top" />
 			<a
 				href="#main-content"
 				data-theme="rs-2027"

@@ -1,46 +1,98 @@
+import { CTA } from '@/components/site/blocks'
+import { LINKEDIN_URL, TEAM_EMAIL } from '@/data/company'
+
 /**
- * The one "coming in the next pass" page. Every 2027 link whose page is not
- * built yet (Services, Grow, Operate, Launch and their service pages, Our
- * work, Resources, About, Technology, Blog, Advisors, Startups) points here.
+ * The "coming in the next pass" page. Pages not rebuilt yet still link to it;
+ * the header and footer never do.
  */
 export const PLACEHOLDER_PATH = '/coming-soon'
 
-export type ChromeLink = { label: string; href: string }
+export type NavLink = { label: string; href: string; links?: readonly NavLink[] }
 
 /**
- * Header nav. `sections` are the path prefixes that make an item the current
- * section (`aria-current="page"`). Items whose page is the placeholder still
- * claim the legacy pages that belong to them (case studies, the blog).
+ * A header item: a plain link, or a group of links behind a drop-down button.
+ * `sections` are the path prefixes that make it the current section.
  */
-export const NAV_LINKS: ReadonlyArray<ChromeLink & { key: string; sections: string[] }> = [
-	{ key: 'services', label: 'Services', href: PLACEHOLDER_PATH, sections: [] },
-	{ key: 'industries', label: 'Industries', href: '/industries', sections: ['/industries'] },
-	{ key: 'work', label: 'Our work', href: PLACEHOLDER_PATH, sections: ['/use-cases'] },
-	{ key: 'resources', label: 'Resources', href: PLACEHOLDER_PATH, sections: ['/blog'] },
-	{ key: 'about', label: 'About', href: PLACEHOLDER_PATH, sections: [] },
+export type NavItem = { key: string; label: string; sections: readonly string[] } & (
+	| { href: string }
+	| { links: readonly NavLink[] }
+)
+
+const SERVICES: readonly NavLink[] = [
+	{ label: 'Launch', href: '/services/launch' },
+	{ label: 'Grow', href: '/services/grow' },
+	{ label: 'Operate', href: '/services/operate' },
 ]
 
-/** Footer links, after the "Recursive Solutions" name and before "Back to top". */
-export const FOOTER_LINKS: ReadonlyArray<ChromeLink> = [
-	{ label: 'Services', href: PLACEHOLDER_PATH },
-	{ label: 'Technology', href: PLACEHOLDER_PATH },
-	{ label: 'Resources', href: PLACEHOLDER_PATH },
-	{ label: 'Blog', href: PLACEHOLDER_PATH },
-	{ label: 'Contact', href: '/contact' },
-	{ label: 'Privacy', href: '/privacy' },
+const PROFESSIONAL: NavLink = { label: 'Professional services', href: '/industries/professional-services' }
+const CONTRACTORS: NavLink = { label: 'Contractors and trades', href: '/industries/contractors' }
+const STARTUPS: NavLink = { label: 'Entrepreneurs and startups', href: '/industries/startups' }
+
+export const NAV_ITEMS: readonly NavItem[] = [
+	{ key: 'services', label: 'Services', sections: ['/services'], links: SERVICES },
+	{
+		key: 'industries',
+		label: 'Industries',
+		sections: ['/industries'],
+		links: [
+			{ label: 'All industries', href: '/industries' },
+			{
+				...PROFESSIONAL,
+				links: [
+					{ label: 'Tax and accounting', href: '/industries/tax' },
+					{ label: 'Financial services', href: '/industries/financial-services' },
+					{ label: 'Consultants', href: '/industries/consultants' },
+				],
+			},
+			CONTRACTORS,
+			STARTUPS,
+		],
+	},
+	{ key: 'work', label: 'Our work', sections: ['/our-work', '/use-cases'], href: '/our-work' },
+	{ key: 'blog', label: 'Blog', sections: ['/blog'], href: '/blog' },
+	{ key: 'about', label: 'About', sections: ['/about'], href: '/about' },
+]
+
+export const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: readonly NavLink[] }> = [
+	{ heading: 'Services', links: SERVICES },
+	{ heading: 'Industries', links: [PROFESSIONAL, CONTRACTORS, STARTUPS] },
+	{
+		heading: 'Company',
+		links: [
+			{ label: 'Our work', href: '/our-work' },
+			{ label: 'Blog', href: '/blog' },
+			{ label: 'About', href: '/about' },
+		],
+	},
+	{
+		heading: 'Contact',
+		links: [
+			{ label: TEAM_EMAIL, href: `mailto:${TEAM_EMAIL}` },
+			CTA,
+			{ label: 'LinkedIn', href: LINKEDIN_URL },
+		],
+	},
+]
+
+export const LEGAL_LINKS: readonly NavLink[] = [
+	{ label: 'Legal notice', href: '/legal' },
+	{ label: 'Privacy policy', href: '/privacy' },
+	{ label: 'Cookie policy', href: '/cookies' },
 ]
 
 /**
- * The key of the nav item whose section contains `pathname`, or null.
- * Strips the locale segment whether or not it is the default: statically
- * rendered pages report the proxy's rewritten path (`/en/use-cases/...`).
+ * `pathname` without its locale segment. Strips it whether or not the locale is
+ * the default: statically rendered pages report the proxy's rewritten path
+ * (`/en/use-cases/...`).
  */
-export function currentNavKey(pathname: string, locale: string): string | null {
+export function sitePath(pathname: string, locale: string): string {
 	const prefix = '/' + locale
-	let path = pathname === prefix || pathname.startsWith(prefix + '/') ? pathname.slice(prefix.length) : pathname
-	path = path.replace(/\/+$/, '') || '/'
-	for (const link of NAV_LINKS) {
-		if (link.sections.some((s) => path === s || path.startsWith(`${s}/`))) return link.key
-	}
-	return null
+	return pathname === prefix || pathname.startsWith(prefix + '/') ? pathname.slice(prefix.length) || '/' : pathname
+}
+
+/** The key of the nav item whose section contains `pathname`, or null. */
+export function currentNavKey(pathname: string, locale: string): string | null {
+	const path = sitePath(pathname, locale)
+	const inSection = (section: string) => path === section || path.startsWith(section + '/')
+	return NAV_ITEMS.find((item) => item.sections.some(inSection))?.key ?? null
 }

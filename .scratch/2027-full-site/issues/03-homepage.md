@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] Sections in order: hero, services, results, a day with our team, how we work, team, closing section; wording matches the brief exactly
 - [ ] Hero has one button; "Explore services" and the Grow / Operate / Launch row are gone
