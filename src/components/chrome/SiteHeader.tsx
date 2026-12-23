@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
+import { CTA, SHELL } from "@/components/site/blocks"
 import { localizedPath } from "@/lib/i18n-utils"
 import { NAV_LINKS, currentNavKey } from "./chrome-links"
 
@@ -18,8 +19,7 @@ const HEADER_ID = "site-header"
  * nav collapses behind a "Menu" button and wraps onto its own row when open.
  * Closed, the bar is one row down to a 275px layout width (a 290px viewport with
  * a scrollbar; 400% zoom of a 1280px window is 305px): the larger logo and button
- * sizes wait until 480px, the CTA's decorative arrow is dropped below 360px, and
- * the logo steps down to 16px high below 320px.
+ * sizes wait until 480px, and the logo steps down to 16px high below 320px.
  */
 export function SiteHeader({ locale }: { locale: string }) {
 	const [open, setOpen] = useState(false)
@@ -67,7 +67,7 @@ export function SiteHeader({ locale }: { locale: string }) {
 			<noscript>
 				<style>{`@media (max-width:1049.98px){#${NAV_ID}{display:flex;order:9;flex-basis:100%}#${MENU_ID}{display:none}#${HEADER_ID}{position:static}html{scroll-padding-top:0}}`}</style>
 			</noscript>
-			<div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center gap-x-1.5 px-[max(1rem,6vw)] py-2.5 min-[1050px]:py-0 min-[480px]:gap-x-3 min-[1050px]:flex-nowrap min-[1050px]:gap-x-8">
+			<div className={`${SHELL} flex min-h-16 flex-wrap items-center gap-x-1.5 py-2.5 min-[1050px]:py-0 min-[480px]:gap-x-3 min-[1050px]:flex-nowrap min-[1050px]:gap-x-8`}>
 				<Link
 					href={localizedPath("/", locale)}
 					aria-label="Recursive Solutions home"
@@ -98,18 +98,17 @@ export function SiteHeader({ locale }: { locale: string }) {
 							key={l.key}
 							href={localizedPath(l.href, locale)}
 							aria-current={current === l.key ? "page" : undefined}
-							className="inline-flex min-h-11 items-center rounded-sm text-[15px] font-bold underline-offset-[7px] hover:underline aria-[current=page]:underline focus-ring-dark"
+							className="inline-flex min-h-11 items-center rounded-sm text-[15px] font-bold underline-offset-[7px] hover:text-secondary aria-[current=page]:underline focus-ring-dark"
 						>
 							{l.label}
 						</Link>
 					))}
 				</nav>
 				<Link
-					href={localizedPath("/contact", locale)}
-					className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[5px] bg-accent px-2.5 text-sm font-bold text-accent-content hover:underline min-[480px]:gap-2 min-[480px]:px-5 min-[480px]:text-[15px] min-[1050px]:ml-0 focus-ring-dark"
+					href={localizedPath(CTA.href, locale)}
+					className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-[5px] bg-accent px-2.5 text-sm font-bold text-accent-content hover:bg-neutral-content hover:text-neutral min-[480px]:px-5 min-[480px]:text-[15px] min-[1050px]:ml-0 focus-ring-dark"
 				>
 					Let&rsquo;s talk
-					<span aria-hidden="true" className="hidden min-[360px]:inline">&rarr;</span>
 				</Link>
 				<button
 					type="button"
@@ -118,7 +117,7 @@ export function SiteHeader({ locale }: { locale: string }) {
 					aria-expanded={open}
 					aria-controls={NAV_ID}
 					onClick={() => setOpen((o) => !o)}
-					className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[5px] border border-neutral-content/40 px-2.5 text-sm min-[480px]:px-3 font-bold hover:border-neutral-content min-[1050px]:hidden focus-ring-dark"
+					className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[5px] border border-neutral-content/40 px-2.5 text-sm min-[480px]:px-3 font-bold hover:border-secondary hover:text-secondary min-[1050px]:hidden focus-ring-dark"
 				>
 					Menu
 				</button>

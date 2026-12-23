@@ -1,4 +1,13 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { PAGES_2027 } from '@/lib/sitemap-shared'
+
+// The launch switch, flipped per test to cover both positions.
+const indexing = vi.hoisted(() => ({ on: false }))
+vi.mock('@/lib/indexing-switch', () => ({
+	get INDEX_2027_PAGES() {
+		return indexing.on
+	},
+}))
 
 // The blog index loads posts from the DB; no DB in tests, so it must render with none.
 vi.mock('@/lib/db', () => ({ getDbOrNull: () => null }))
@@ -23,23 +32,27 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 	['use-case roadmap-tax', () => import('./[locale]/use-cases/roadmap-tax/page')],
 ]
 
-// 2027 redesign pages stay out of search until the cutover.
-const noindexPages: Array<[string, () => Promise<MetaModule>]> = [
-	['home', () => import('./[locale]/page')],
+// Finished 2027 pages by path: the indexing switch decides whether they are indexable.
+const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
+	['', () => import('./[locale]/page')],
+	['/contact', () => import('./[locale]/contact/layout')],
+	['/industries', () => import('./[locale]/industries/page')],
+	['/industries/professional-services', () => import('./[locale]/industries/professional-services/page')],
+	['/industries/tax', () => import('./[locale]/industries/tax/page')],
+	['/industries/contractors', () => import('./[locale]/industries/contractors/page')],
+]
+
+// Preview-only pages that are deleted before launch: noindex whatever the switch says.
+const neverIndexedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
-	['contact', () => import('./[locale]/contact/layout')],
-	['industries hub', () => import('./[locale]/industries/page')],
-	['industries contractors', () => import('./[locale]/industries/contractors/page')],
 	['estimate-follow-up', () => import('./[locale]/estimate-follow-up/page')],
-	['industries professional-services', () => import('./[locale]/industries/professional-services/page')],
 	['referral-review', () => import('./[locale]/referral-review/page')],
-	['industries tax', () => import('./[locale]/industries/tax/page')],
 ]
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {
-	for (const [name, load] of [...pages, ...noindexPages]) {
+	for (const [name, load] of [...pages, ...switchedPages, ...neverIndexedPages]) {
 		for (const locale of ['en', 'fr']) {
-			it(`${name} (${locale})`, async () => {
+			it(`${name || 'home'} (${locale})`, async () => {
 				const mod = await load()
 				const meta = await mod.generateMetadata({ params: Promise.resolve({ locale }) })
 				expect(typeof meta.title).toBe('string')
@@ -55,14 +68,38 @@ describe('page metadata stays within audit limits (title 10-60, description 50-1
 	}
 })
 
-describe('2027 redesign pages are noindex', () => {
-	for (const [name, load] of noindexPages) {
-		for (const locale of ['en', 'fr']) {
-			it(`${name} (${locale})`, async () => {
-				const mod = await load()
-				const meta = await mod.generateMetadata({ params: Promise.resolve({ locale }) })
-				expect(meta.robots).toMatchObject({ index: false })
+describe('the indexing switch', () => {
+	afterEach(() => {
+		indexing.on = false
+	})
+
+	async function robotsOf(load: () => Promise<MetaModule>, locale: string) {
+		const mod = await load()
+		return (await mod.generateMetadata({ params: Promise.resolve({ locale }) })).robots
+	}
+
+	it('covers every page the switch controls', () => {
+		expect(switchedPages.map(([path]) => path).sort()).toEqual([...PAGES_2027].sort())
+	})
+
+	for (const locale of ['en', 'fr']) {
+		for (const [path, load] of switchedPages) {
+			it(`${path || 'home'} (${locale}) is noindex when off and indexable when on`, async () => {
+				expect(await robotsOf(load, locale)).toEqual({ index: false, follow: true })
+				indexing.on = true
+				expect(await robotsOf(load, locale)).toEqual({ index: true, follow: true })
 			})
 		}
+
+		for (const [name, load] of neverIndexedPages) {
+			it(`${name} (${locale}) stays noindex when on`, async () => {
+				indexing.on = true
+				expect(await robotsOf(load, locale)).toMatchObject({ index: false })
+			})
+		}
+
+		it(`leaves pages outside the redesign alone (${locale})`, async () => {
+			for (const [, load] of pages) expect(await robotsOf(load, locale)).toBeUndefined()
+		})
 	}
 })

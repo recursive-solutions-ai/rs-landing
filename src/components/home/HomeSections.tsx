@@ -1,6 +1,10 @@
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { PLACEHOLDER_PATH } from "@/components/chrome/chrome-links"
+import { ClosingSection } from "@/components/site/ClosingSection"
+import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
+import { CASE_STUDIES } from "@/data/case-studies"
+import { TEAM } from "@/data/team"
 import { localizedPath } from "@/lib/i18n-utils"
 import { AiExampleSwitcher } from "./AiExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
@@ -10,29 +14,6 @@ import florist from "./images/florist-shop.jpg"
 
 // 2027 homepage (V5.4 prototype copy, hero per the 2027 spec). Server-rendered,
 // no motion: hover and focus states only.
-
-const SHELL = "mx-auto w-full max-w-[1360px] px-[max(1rem,6vw)]"
-const SECTION = `${SHELL} py-[clamp(3.5rem,7vw,7.75rem)]`
-const BUTTON = `inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline focus-ring-dark`
-const MORE = "inline-flex min-h-11 items-center gap-1.5 self-start border-b border-current font-bold hover:border-transparent"
-const H2 = "mt-5 mb-9 text-[clamp(2.25rem,4.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance"
-const EM = "font-display font-normal italic"
-
-function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-	return (
-		<p
-			className={`flex items-center gap-3 text-[11px] font-bold uppercase tracking-[1.5px] before:h-0.5 before:w-[30px] before:shrink-0 before:bg-current md:text-xs ${
-				dark ? "text-secondary" : "text-primary"
-			}`}
-		>
-			{children}
-		</p>
-	)
-}
-
-function Arrow({ children = "\u2192" }: { children?: string }) {
-	return <span aria-hidden="true">{children}</span>
-}
 
 const PILLARS: ReadonlyArray<{ id: string; title: string; body: string; link: string; image: StaticImageData; alt: string }> = [
 	{
@@ -63,25 +44,19 @@ const PILLARS: ReadonlyArray<{ id: string; title: string; body: string; link: st
 
 const RESULTS = [
 	{
-		figure: "2.7\u00d7",
-		label: "Google search impressions",
+		study: CASE_STUDIES.myLittleParis,
 		body: "A family caf\u00e9 went from about 7,980 to 21,700 impressions across two 19-day periods.",
 		link: "See the caf\u00e9 project",
-		href: "/use-cases/my-little-paris",
 	},
 	{
-		figure: "2.3\u00d7",
-		label: "Daily blog clicks from Google",
+		study: CASE_STUDIES.liveCase,
 		body: "An education platform went from 5.0 to 11.4 clicks per day, comparing two 90-day periods.",
 		link: "See the publishing project",
-		href: "/use-cases/livecase",
 	},
 	{
-		figure: "31 of 31",
-		label: "Pages with structured firm details",
+		study: CASE_STUDIES.mantleTax,
 		body: "We added machine-readable information about an advisory firm to every page, up from zero.",
 		link: "See the site rebuild",
-		href: "/use-cases/mantle-tax",
 	},
 ] as const
 
@@ -142,14 +117,6 @@ const AI_EXAMPLES: ReadonlyArray<{
 	},
 ]
 
-// Roles from the prototype's About page ("Jake · Strategy" ...); Kyle shows initials until his photo arrives.
-const PEOPLE: ReadonlyArray<{ name: string; role: string; photo?: string; initials?: string }> = [
-	{ name: "Jake", role: "Strategy", photo: "/jake.jpg" },
-	{ name: "Luc", role: "Operations", photo: "/luc.jpg" },
-	{ name: "Denis", role: "Technology", photo: "/denis.jpg" },
-	{ name: "Kyle", role: "Engineer", initials: "KS" },
-]
-
 function Hero({ locale }: { locale: string }) {
 	return (
 		<section aria-labelledby="home-hero-h" className="relative isolate overflow-hidden bg-neutral text-neutral-content">
@@ -175,7 +142,6 @@ function Hero({ locale }: { locale: string }) {
 			/>
 			<div className={`${SHELL} pt-8 pb-4 min-[850px]:pt-[clamp(4.375rem,7vw,7.375rem)] min-[850px]:pb-[3vw]`}>
 				<div className="min-[850px]:max-w-[48vw]">
-					<Tag dark>Growth &amp; operations for small businesses</Tag>
 					<h1
 						id="home-hero-h"
 						className="my-6 text-[clamp(2.6rem,11.5vw,4.625rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-balance min-[850px]:text-[clamp(3.875rem,7.25vw,7.25rem)]"
@@ -190,13 +156,9 @@ function Hero({ locale }: { locale: string }) {
 						Our operators and engineers use AI to help you reach new prospects, follow up on quotes and manage client onboarding.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-						<Link href={localizedPath("/contact", locale)} className={BUTTON}>
-							Talk to our team
-							<Arrow />
-						</Link>
-						<a href="#services" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline-offset-[5px] hover:underline focus-ring-dark">
+						<CtaButton locale={locale} surface="dark" />
+						<a href="#services" className={TEXT_LINK.dark}>
 							Explore services
-							<Arrow>{"\u2193"}</Arrow>
 						</a>
 					</div>
 				</div>
@@ -208,7 +170,7 @@ function Hero({ locale }: { locale: string }) {
 						<Link
 							key={p.id}
 							href={localizedPath(PLACEHOLDER_PATH, locale)}
-							className="inline-flex min-h-11 items-center gap-2.5 rounded-sm font-bold underline-offset-[5px] before:size-1.5 before:rounded-full before:bg-accent hover:underline min-[850px]:text-base focus-ring-dark"
+							className="inline-flex min-h-11 items-center gap-2.5 rounded-sm font-bold before:size-1.5 before:rounded-full before:bg-accent hover:text-secondary min-[850px]:text-base focus-ring-dark"
 						>
 							{p.title}
 						</Link>
@@ -222,13 +184,12 @@ function Hero({ locale }: { locale: string }) {
 function Pillars({ locale }: { locale: string }) {
 	return (
 		<section id="services" aria-labelledby="home-services-h" className={SECTION}>
-			<Tag>Three ways to work with us</Tag>
-			<h2 id="home-services-h" className={H2}>
+			<h2 id="home-services-h" className={`${H2} mb-9`}>
 				What do you need <em className={EM}>right now?</em>
 			</h2>
-			<div className="grid gap-8 min-[850px]:grid-cols-3 min-[850px]:gap-[22px]">
+			<div className={CARD_GRID}>
 				{PILLARS.map((p) => (
-					<article key={p.id} id={p.id} className="flex min-w-0 flex-col border-t border-base-300 pt-4">
+					<article key={p.id} id={p.id} className={CARD}>
 						<div className="relative mb-5 h-60 overflow-hidden bg-neutral min-[850px]:h-[clamp(170px,16vw,275px)]">
 							<Image
 								src={p.image}
@@ -238,10 +199,10 @@ function Pillars({ locale }: { locale: string }) {
 								className="object-cover"
 							/>
 						</div>
-						<h3 className="text-[clamp(1.75rem,2.7vw,2.875rem)] font-semibold leading-tight tracking-[-0.04em]">{p.title}</h3>
+						<h3 className={H3}>{p.title}</h3>
 						<p className="my-4">{p.body}</p>
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-auto focus-ring-light`}>
-							{p.link} <Arrow />
+						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
+							{p.link}
 						</Link>
 					</article>
 				))}
@@ -255,8 +216,7 @@ function AiExamples({ locale }: { locale: string }) {
 		label: example.label,
 		panel: (
 			<article>
-				<p className="text-[11px] font-bold uppercase tracking-[1.5px] text-secondary md:text-xs">Illustrative example</p>
-				<h3 className="mt-2 mb-4 text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-tight tracking-[-0.03em]">{example.label}</h3>
+				<h3 className={`${H3_SMALL} mb-4`}>{example.label}</h3>
 				<ol>
 					{example.steps.map(([time, title, body]) => (
 						<li key={title} className="grid grid-cols-[85px_1fr] gap-1.5 border-t border-neutral-content/40 py-5">
@@ -268,22 +228,21 @@ function AiExamples({ locale }: { locale: string }) {
 						</li>
 					))}
 				</ol>
-				<Link href={localizedPath(example.href, locale)} className={`${MORE} mt-2 focus-ring-dark`}>
-					{example.link} <Arrow />
+				<Link href={localizedPath(example.href, locale)} className={`${TEXT_LINK.dark} mt-2`}>
+					{example.link}
 				</Link>
 			</article>
 		),
 	}))
 	return (
 		<section id="industries" aria-labelledby="home-ai-h" className="bg-neutral text-neutral-content">
-			<div className={`${SECTION} grid gap-8 min-[850px]:grid-cols-2 min-[850px]:gap-[7vw]`}>
+			<div className={`${SECTION} ${SPLIT}`}>
 				<AiExampleSwitcher
 					examples={examples}
-					buttonClassName={`inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold hover:underline aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content focus-ring-dark`}
+					buttonClassName="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold not-aria-pressed:hover:border-secondary not-aria-pressed:hover:text-secondary aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content focus-ring-dark"
 					intro={
 						<>
-							<Tag dark>AI and automation &middot; Examples</Tag>
-							<h2 id="home-ai-h" className={H2}>
+							<h2 id="home-ai-h" className={`${H2} mb-9`}>
 								Are you ready for <em className={`${EM} text-secondary`}>the age of AI?</em>
 							</h2>
 							<p className="max-w-[48ch]">
@@ -292,8 +251,8 @@ function AiExamples({ locale }: { locale: string }) {
 						</>
 					}
 					after={
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} mt-6 focus-ring-dark`}>
-							Explore AI and automation <Arrow />
+						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${TEXT_LINK.dark} mt-6`}>
+							Explore AI and automation
 						</Link>
 					}
 				/>
@@ -305,21 +264,20 @@ function AiExamples({ locale }: { locale: string }) {
 function Results({ locale }: { locale: string }) {
 	return (
 		<section id="work" aria-labelledby="home-work-h" className={SECTION}>
-			<Tag>From client projects</Tag>
-			<h2 id="home-work-h" className={H2}>
+			<h2 id="home-work-h" className={`${H2} mb-9`}>
 				What changed <em className={EM}>after launch?</em>
 			</h2>
-			<div className="grid gap-8 min-[850px]:grid-cols-3 min-[850px]:gap-[22px]">
-				{RESULTS.map((r) => (
-					<article key={r.href} className="flex min-w-0 flex-col border-t border-base-300 pt-4">
+			<div className={CARD_GRID}>
+				{RESULTS.map(({ study, body, link }) => (
+					<article key={study.href} className={CARD}>
 						{/* Number and label stay together, also on mobile. */}
 						<h3 className="my-4 text-[clamp(2.625rem,4.5vw,5.125rem)] font-semibold leading-none tracking-[-0.05em] text-primary">
-							{r.figure}
-							<span className="mt-3 block text-lg font-bold tracking-normal text-base-content md:text-[19px]">{r.label}</span>
+							{study.figure}
+							<span className="mt-3 block text-lg font-bold tracking-normal text-base-content md:text-[19px]">{study.label}</span>
 						</h3>
-						<p className="mb-4">{r.body}</p>
-						<Link href={localizedPath(r.href, locale)} className={`${MORE} mt-auto focus-ring-light`}>
-							{r.link} <Arrow />
+						<p className="mb-4">{body}</p>
+						<Link href={localizedPath(study.href, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
+							{link}
 						</Link>
 					</article>
 				))}
@@ -331,10 +289,9 @@ function Results({ locale }: { locale: string }) {
 function Offers({ locale }: { locale: string }) {
 	return (
 		<section id="offers" aria-labelledby="home-offers-h" className="bg-base-200">
-			<div className={`${SECTION} grid gap-8 min-[850px]:grid-cols-2 min-[850px]:gap-[7vw]`}>
+			<div className={`${SECTION} ${SPLIT}`}>
 				<div className="min-w-0">
-					<Tag>Two free ways to start</Tag>
-					<h2 id="home-offers-h" className={`${H2} mb-0`}>
+					<h2 id="home-offers-h" className={H2}>
 						Bring us one <em className={EM}>real problem.</em>
 					</h2>
 					<p className="mt-5 max-w-[48ch]">We&rsquo;ll send something you can put to work yourself. No customer names or records needed.</p>
@@ -342,10 +299,10 @@ function Offers({ locale }: { locale: string }) {
 				<div className="grid min-w-0 gap-8">
 					{OFFERS.map((o) => (
 						<article key={o.href} className="flex flex-col border-t border-base-content/40 pt-5">
-							<h3 className="text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-tight tracking-[-0.03em]">{o.title}</h3>
+							<h3 className={H3_SMALL}>{o.title}</h3>
 							<p className="my-4">{o.body}</p>
-							<Link href={localizedPath(o.href, locale)} className={`${MORE} focus-ring-light`}>
-								{o.link} <Arrow />
+							<Link href={localizedPath(o.href, locale)} className={`${TEXT_LINK.light} self-start`}>
+								{o.link}
 							</Link>
 						</article>
 					))}
@@ -357,14 +314,13 @@ function Offers({ locale }: { locale: string }) {
 
 function Team({ locale }: { locale: string }) {
 	return (
-		<section id="about" aria-labelledby="home-team-h" className={`${SECTION} grid gap-8 min-[850px]:grid-cols-2 min-[850px]:gap-[7vw]`}>
+		<section id="about" aria-labelledby="home-team-h" className={`${SECTION} ${SPLIT}`}>
 			<div className="min-w-0">
-				<Tag>Your operations team</Tag>
-				<h2 id="home-team-h" className={H2}>
+				<h2 id="home-team-h" className={`${H2} mb-9`}>
 					More capacity. <em className={EM}>Less overhead.</em>
 				</h2>
 				<ul className="flex flex-wrap gap-x-5 gap-y-6 text-center">
-					{PEOPLE.map((person) => (
+					{TEAM.map((person) => (
 						<li key={person.name} className="flex w-[clamp(66px,7vw,118px)] min-w-[84px] flex-col items-center">
 							{person.photo ? (
 								<Image
@@ -389,54 +345,16 @@ function Team({ locale }: { locale: string }) {
 					))}
 				</ul>
 			</div>
-			<div className="min-w-0 min-[850px]:pt-[4.5rem]">
+			<div className="min-w-0 min-[850px]:pt-8">
 				<p className="mb-4">
 					Hiring takes time. Managing new staff takes more. Our team can run your marketing, client onboarding and day-to-day operations without adding another person for you to manage.
 				</p>
 				<p className="mb-4">
 					You choose what to hand off and which decisions stay with you. We agree on who owns each task and how you&rsquo;ll see progress.
 				</p>
-				<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${MORE} focus-ring-light`}>
-					See what we can take off your plate <Arrow />
+				<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={TEXT_LINK.light}>
+					See what we can take off your plate
 				</Link>
-			</div>
-		</section>
-	)
-}
-
-function ClosingBand({ locale }: { locale: string }) {
-	return (
-		<section id="talk" aria-labelledby="home-talk-h" className="bg-neutral text-neutral-content">
-			<div className={SECTION}>
-				<Tag dark>Start a conversation</Tag>
-				<h2 id="home-talk-h" className={H2}>
-					What would you take <em className={`${EM} text-secondary`}>off your plate?</em>
-				</h2>
-				<p className="max-w-[52ch]">
-					Tell us where you&rsquo;re getting stuck. We&rsquo;ll talk through what to tackle first and what our team could take on.
-				</p>
-				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-					<Link href={localizedPath("/contact", locale)} className={BUTTON}>
-						Talk to our team
-						<Arrow />
-					</Link>
-					<a
-						href="mailto:team@recursive-solutions.com"
-						className="inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline focus-ring-dark"
-					>
-						team@recursive-solutions.com
-					</a>
-				</div>
-				{/* Target for old `/#final-capture` links (the Lucy V2 home's review form). */}
-				<p id="final-capture" className="mt-10 border-t border-neutral-content/25 pt-5 text-sm">
-					Looking for the free SEO + GEO review?{" "}
-					<Link
-						href={localizedPath("/free-seo-geo-review", locale)}
-						className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bold underline underline-offset-4 hover:no-underline focus-ring-dark"
-					>
-						Request your free review <Arrow />
-					</Link>
-				</p>
 			</div>
 		</section>
 	)
@@ -444,14 +362,14 @@ function ClosingBand({ locale }: { locale: string }) {
 
 export function HomeSections({ locale }: { locale: string }) {
 	return (
-		<div data-theme="rs-2027" className="bg-base-100 text-base-content">
+		<PageFrame>
 			<Hero locale={locale} />
 			<Pillars locale={locale} />
 			<AiExamples locale={locale} />
 			<Results locale={locale} />
 			<Offers locale={locale} />
 			<Team locale={locale} />
-			<ClosingBand locale={locale} />
-		</div>
+			<ClosingSection id="talk" locale={locale} />
+		</PageFrame>
 	)
 }

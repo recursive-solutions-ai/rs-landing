@@ -27,7 +27,7 @@
 
 | # | Title | Blocked by | Lenses | Outcome |
 |---|---|---|---|---|
-| 01 | Shared building blocks and site rules | none | pages | |
+| 01 | Shared building blocks and site rules | none | pages | done (SHA in the next commit). No repair. Standards, Spec, Direction, Correctness, UX, UI all PASS round 1 (UX and UI by code and curl, no browser). 5 backlog lines to design-debt.md. **Decision for the owner:** `ORG_PEOPLE` in `src/lib/seo-config.ts` publishes a second people list (CEO/COO/CTO founder titles, Kyle absent) in structured data on every page; keep those titles, or use the team roles (Strategy, Operations, Technology, Engineering)? Nits let through: disabled submit button still shifts color on hover; text-link hover underline is faint on off-white; `#final-capture` removed here rather than in 03. |
 | 02 | Header and footer | 01 | pages, browser | |
 | 03 | Homepage rebuild | 01 | pages, browser | |
 | 04 | Contact page with the Lucy contact-us form | 01, 03 | security, pages | |
@@ -40,6 +40,13 @@
 | 11 | About and legal | 01 | pages | |
 | 12 | Retire old pages, redirects, guard | 02-11 | security, pages | |
 | 13 | Browser verification | 12 | pages, browser | |
+
+## Notes for later tickets (from reviews)
+
+- **02:** the footer must carry the team email; the closing section no longer does. The header button should take the shared button style and label.
+- **03:** rename `PILLARS` / `Pillars` in `HomeSections.tsx` (the glossary retires the term); the closing section's `id="talk"` becomes `contact`; extract the large result figure plus label into `src/components/site/` so 05, 06 and 09 reuse it.
+- **08:** topic pages (`/blog/topic/*`) must follow the indexing switch in both robots and sitemap; `PAGES_2027` matches exact static paths only.
+- **12:** GLOSSARY "Lucy" entry still says customer-facing labels always say Lucy; qualify it as the old site.
 
 ## Run log
 

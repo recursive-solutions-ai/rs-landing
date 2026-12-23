@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { EstimateFollowUpForm } from '@/components/estimate/EstimateFollowUpForm'
 import { InquiryPageFrame } from '@/components/inquiry/InquiryPageFrame'
+import { H3, LEAD } from '@/components/site/blocks'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
 // 2027 estimate follow-up offer (V5.4 prototype copy): the worked example comes
 // before the form. The form runs in the inquiry module's mode (preview unless
 // switched): nothing here calls Lucy or the Growth Engine, and we never
-// contact the contractor's customer. noindex and kept out of STATIC_PAGES
-// (sitemap) until the cutover.
+// contact the contractor's customer. Never indexed: the page
+// is deleted before launch, so the indexing switch skips it.
 export async function generateMetadata({
 	params,
 }: {
@@ -37,12 +38,12 @@ const MESSAGES = [
 
 export default function EstimateFollowUpPage() {
 	return (
-		<InquiryPageFrame eyebrow="Free for contractors and trades" heading="Sent a quote and heard nothing?" form={<EstimateFollowUpForm />}>
-			<p className="mt-6 max-w-[52ch] text-lg">
+		<InquiryPageFrame heading="Sent a quote and heard nothing?" form={<EstimateFollowUpForm />}>
+			<p className={`${LEAD} mt-6`}>
 				Get two messages you can copy, a day to send each one and a clear point to stop.{' '}
 				<strong>We never contact your customer.</strong>
 			</p>
-			<h2 className="mt-10 text-[clamp(1.75rem,2.7vw,2.875rem)] font-semibold leading-tight tracking-tight">
+			<h2 className={`${H3} mt-10`}>
 				Example &middot; Fence installation
 			</h2>
 			<p className="mt-4 max-w-[52ch]">You sent a quote Monday. The homeowner asked for a week to decide.</p>

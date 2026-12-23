@@ -4,26 +4,19 @@ import { IndustryPage } from '@/components/industries/IndustryPage'
 import meeting from '@/components/home/images/office-meeting.jpg'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
-// 2027 Professional services page (V5.4 prototype copy, AI-urgency line per the
-// 2027 spec). Every call to action goes to the referral review offer.
-// noindex and kept out of STATIC_PAGES (sitemap) until the cutover.
+// 2027 Professional services page (V5.4 prototype copy).
 export async function generateMetadata({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	return {
-		...canonicalMetadata('/industries/professional-services', locale, {
-			title: 'Professional Services Referrals | Recursive Solutions',
-			description:
-				'Make the first conversation easy. When a referral lands while you\u2019re with a client, we help your team acknowledge it and set up the next call.',
-		}),
-		robots: { index: false, follow: true },
-	}
+	return canonicalMetadata('/industries/professional-services', locale, {
+		title: 'Professional Services Referrals | Recursive Solutions',
+		description:
+			'Make the first conversation easy. When a referral lands while you\u2019re with a client, we help your team acknowledge it and set up the next call.',
+	})
 }
-
-const CTA = { label: 'Get a free referral review', href: '/referral-review' }
 
 export default async function ProfessionalServicesPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
@@ -31,14 +24,11 @@ export default async function ProfessionalServicesPage({ params }: { params: Pro
 		<IndustryPage
 			locale={locale}
 			intro={{
-				tag: 'Professional services',
 				heading: 'Make the first conversation easy.',
 				body: 'A referral lands while you\u2019re with a client. We help your team acknowledge it, identify the service and arrange the next conversation.',
-				cta: CTA,
 				image: { src: meeting, alt: 'A business owner listening across a desk during a client meeting' },
 			}}
 			situation={{
-				tag: 'How we help \u00b7 Example',
 				heading: 'A new introduction arrives during a client meeting.',
 				// Related service pages are not built in this pass: the task links reach the placeholder.
 				tasks: [
@@ -58,13 +48,6 @@ export default async function ProfessionalServicesPage({ params }: { params: Pro
 						link: { label: 'Content & publishing', href: PLACEHOLDER_PATH },
 					},
 				],
-			}}
-			band={{
-				heading: 'What does a referral see first?',
-				urgency:
-					'Referred prospects expect a personal reply the same day. AI can prepare it so you can send it between meetings.',
-				body: 'Send your website and the service people ask about. We\u2019ll email three changes, a sample reply and a backup plan.',
-				cta: CTA,
 			}}
 		/>
 	)

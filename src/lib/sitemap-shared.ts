@@ -1,4 +1,5 @@
 import { defaultLocale, supportedLocales, isMultiLang } from '@/i18n/config'
+import { INDEX_2027_PAGES } from './indexing-switch'
 
 export const SITE_URL =
 	process.env.SITE_URL ??
@@ -8,7 +9,21 @@ export const SITE_URL =
 
 export const BLOG_BATCH_SIZE = 1000
 
-// The homepage ('') and /contact are out until the 2027 cutover: their redesigns are noindex.
+/**
+ * Finished pages in the 2027 design. `INDEX_2027_PAGES` decides for all of them
+ * at once whether they are in the sitemap and indexable (`robotsFor`). When a
+ * page takes the 2027 design, move it here from `STATIC_PAGES`.
+ */
+export const PAGES_2027: readonly string[] = [
+	'',
+	'/industries',
+	'/industries/professional-services',
+	'/industries/tax',
+	'/industries/contractors',
+	'/contact',
+]
+
+/** Pages still in the old design: always indexable and listed. */
 export const STATIC_PAGES = [
 	'/use-cases/my-little-paris',
 	'/use-cases/roadmap-tax',
@@ -139,7 +154,7 @@ export async function buildTopicEntries(): Promise<SitemapEntry[]> {
 
 export function buildStaticEntries(): SitemapEntry[] {
 	const entries: SitemapEntry[] = []
-	for (const page of STATIC_PAGES) {
+	for (const page of [...(INDEX_2027_PAGES ? PAGES_2027 : []), ...STATIC_PAGES]) {
 		const alternates = buildAlternates(page)
 		entries.push({
 			url: buildUrl(page, defaultLocale),

@@ -1,5 +1,6 @@
 import { ContactInquiryForm } from "@/components/contact/ContactInquiryForm"
 import { InquiryPageFrame } from "@/components/inquiry/InquiryPageFrame"
+import { LEAD, TEXT_LINK } from "@/components/site/blocks"
 import { contactContextFromParams } from "@/lib/inquiry"
 
 // 2027 Contact (V5.4 prototype copy). The form runs in the inquiry module's
@@ -15,20 +16,19 @@ export default async function ContactPage({
 	const context = contactContextFromParams(await searchParams)
 	return (
 		<InquiryPageFrame
-			eyebrow="Contact"
 			heading="What would you take off your plate?"
 			// Keyed by the preselection so a client navigation to new params re-renders the default.
 			form={<ContactInquiryForm key={context.selected} context={context} />}
 		>
-			<p className="mt-6 max-w-[52ch] text-lg">
+			<p className={`${LEAD} mt-6`}>
 				Tell us about one task that keeps landing back on your desk. You can start without a website.
 			</p>
-			<p className="mt-4 max-w-[52ch] text-lg">
+			<p className={`${LEAD} mt-4`}>
 				Use this form so we can route your request. If you have trouble with it, email us.
 			</p>
 			<a
 				href="mailto:team@recursive-solutions.com"
-				className="mt-2 inline-flex min-h-11 items-center rounded-sm border-b border-current font-bold [overflow-wrap:anywhere] hover:border-transparent focus-ring-light"
+				className={`${TEXT_LINK.light} mt-2 [overflow-wrap:anywhere]`}
 			>
 				team@recursive-solutions.com
 			</a>

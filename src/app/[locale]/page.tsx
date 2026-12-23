@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import { socialImageMetadata } from "@/lib/social-image"
+import { robotsFor } from "@/lib/page-metadata"
 import { buildUrl } from "@/lib/sitemap-shared"
 import { HomeSections } from "@/components/home/HomeSections"
 import { LegacyHashRedirect } from "@/components/home/LegacyHashRedirect"
 
-// 2027 redesign homepage: noindex and out of STATIC_PAGES (sitemap) until the cutover.
 export async function generateMetadata({
 	params,
 }: {
@@ -28,7 +28,7 @@ export async function generateMetadata({
 			type: "website",
 			...social.openGraph,
 		},
-		robots: { index: false, follow: true },
+		robots: robotsFor(""),
 	}
 }
 

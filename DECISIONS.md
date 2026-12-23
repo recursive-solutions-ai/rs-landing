@@ -34,5 +34,8 @@ The repo is npm-managed (`package-lock.json`, no Bun lockfile), overriding the B
 ## 2026-12-21: 2027 redesign stays on `2027-design` until team review and full changeover (Kyle)
 V5.4 package (Jake, `Incoming/2026-12-17 Jake/`) reorganizes the site as Grow, Operate, Launch. Work lands only on branch `2027-design`; nothing merges to `main` (every push to `main` is a live publish) until the team reviews the staging preview and the full build and changeover are approved. First deliverable is an 8-route preview; forms run in preview mode and send nothing. Denis's copy suggestions are included (management line as hero subhead, "Are you ready for the age of AI?" over the AI examples). Spec: `.scratch/2027-design/spec.md`.
 
+## 2026-12-23: Jake's brief replaces V5.4 and Denis's copy choices; service order is Launch, Grow, Operate
+Jake's December 23 brief (`Incoming/2026-12-23 Jake/recursive-2027-site-changes.md`) supersedes the V5.4 copy and structure and the Denis copy choices recorded on 2026-12-21: "Are you ready for the age of AI?", the AI line on each industry page and the "Management is time-consuming" subhead all go. The services now read Launch, Grow, Operate everywhere, not Grow, Operate, Launch. The V5.4 design system stays, and so does the rule that nothing merges to `main` before the team approves. Where the brief and `.scratch/2027-full-site/spec.md` disagree, the spec wins and lists the difference.
+
 ## Not recorded
 TEAM_DECISIONS #5 (blog at launch), #7 (client logo approval), #8 (consult promise at volume), and #12 (/contact page shape) have no recorded outcome.

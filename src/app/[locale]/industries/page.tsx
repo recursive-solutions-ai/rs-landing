@@ -1,24 +1,21 @@
 import type { Metadata } from 'next'
 import { PLACEHOLDER_PATH } from '@/components/chrome/chrome-links'
 import { IndustryIntro, IndustryList, type IndustryListItem } from '@/components/industries/IndustryPage'
+import { PageFrame } from '@/components/site/blocks'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
-// 2027 Industries hub (V5.4 prototype copy, in its order). noindex and kept
-// out of STATIC_PAGES (sitemap) until the cutover.
+// 2027 Industries hub (V5.4 prototype copy, in its order).
 export async function generateMetadata({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	return {
-		...canonicalMetadata('/industries', locale, {
-			title: 'Industries | Recursive Solutions',
-			description:
-				'How we work with small businesses: contractors and trades, professional services, tax and accounting firms, financial advisors and startups.',
-		}),
-		robots: { index: false, follow: true },
-	}
+	return canonicalMetadata('/industries', locale, {
+		title: 'Industries | Recursive Solutions',
+		description:
+			'How we work with small businesses: contractors and trades, professional services, tax and accounting firms, financial advisors and startups.',
+	})
 }
 
 // Financial advisors and Startups have no page in this pass: they reach the placeholder.
@@ -53,14 +50,12 @@ const INDUSTRIES: ReadonlyArray<IndustryListItem> = [
 export default async function IndustriesPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
 	return (
-		<div data-theme="rs-2027" className="bg-base-100 text-base-content">
+		<PageFrame>
 			<IndustryIntro
-				tag="Industries"
 				heading="How we work with small businesses."
 				body="Choose your industry to see the work we can take on, from following up on estimates to coordinating tax season intake."
-				locale={locale}
 			/>
-			<IndustryList id="industries-list" tag="Who we help" heading="Choose your business" items={INDUSTRIES} locale={locale} />
-		</div>
+			<IndustryList id="industries-list" heading="Choose your business" items={INDUSTRIES} locale={locale} />
+		</PageFrame>
 	)
 }

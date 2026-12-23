@@ -1,8 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { buildStaticEntries, buildTopicEntries, SITE_URL } from './sitemap-shared'
 
+// The launch switch, flipped per test to cover both positions.
+const indexing = vi.hoisted(() => ({ on: false }))
+vi.mock('./indexing-switch', () => ({
+	get INDEX_2027_PAGES() {
+		return indexing.on
+	},
+}))
+
 afterEach(() => {
 	vi.unstubAllGlobals()
+	indexing.on = false
 })
 
 function stubFetch(response: () => Promise<Response>) {
@@ -51,26 +60,36 @@ describe('buildTopicEntries', () => {
 })
 
 describe('buildStaticEntries', () => {
-	it('leaves out the 2027 homepage until the cutover (it is noindex)', () => {
-		const urls = buildStaticEntries().map((e) => e.url)
-		expect(urls).not.toContain(SITE_URL)
-		expect(urls).not.toContain(`${SITE_URL}/`)
-		expect(urls).not.toContain(`${SITE_URL}/fr`)
+	const paths = () => buildStaticEntries().map((e) => e.url.slice(SITE_URL.length))
+
+	it('leaves the 2027 pages out while the indexing switch is off (they are noindex)', () => {
+		expect(paths()).not.toContain('/')
+		expect(paths()).not.toContain('/contact')
+		expect(paths().some((p) => p.startsWith('/industries'))).toBe(false)
+		expect(paths()).toContain('/blog')
 	})
 
-	it('leaves out the 2027 /contact until the cutover (it is noindex)', () => {
-		const urls = buildStaticEntries().map((e) => e.url)
-		expect(urls.some((u) => u.endsWith('/contact'))).toBe(false)
+	it('lists the 2027 pages, homepage first, when the switch is on', () => {
+		const before = paths()
+		indexing.on = true
+		const entries = buildStaticEntries()
+		expect(entries[0]).toMatchObject({ url: `${SITE_URL}/`, priority: 1 })
+		expect(paths()).toEqual(
+			expect.arrayContaining([
+				'/contact',
+				'/industries',
+				'/industries/professional-services',
+				'/industries/tax',
+				'/industries/contractors',
+				...before,
+			]),
+		)
 	})
 
-	it('leaves out the 2027 industries and estimate follow-up routes until the cutover (they are noindex)', () => {
-		const urls = buildStaticEntries().map((e) => e.url)
-		expect(urls.some((u) => u.includes('/industries'))).toBe(false)
-		expect(urls.some((u) => u.endsWith('/estimate-follow-up'))).toBe(false)
-	})
-
-	it('leaves out the 2027 referral review until the cutover (it is noindex)', () => {
-		const urls = buildStaticEntries().map((e) => e.url)
-		expect(urls.some((u) => u.endsWith('/referral-review'))).toBe(false)
+	it('never lists the preview-only pages', () => {
+		for (const on of [false, true]) {
+			indexing.on = on
+			for (const path of ['/coming-soon', '/referral-review', '/estimate-follow-up']) expect(paths()).not.toContain(path)
+		}
 	})
 })

@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext } from "react"
+import { BUTTON, H3 } from "@/components/site/blocks"
 import { HONEYPOT_FIELD, type InquiryData, type InquiryKind, type InquiryOutcome } from "@/lib/inquiry"
 import { useInquiryForm } from "./useInquiryForm"
 
@@ -12,8 +13,6 @@ import { useInquiryForm } from "./useInquiryForm"
 // returns; this only renders it.
 
 const CONTROL = `mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content aria-invalid:border-2 aria-invalid:border-error focus-ring-light`
-
-const BUTTON = `mt-8 inline-flex min-h-11 max-w-full items-center gap-2 rounded-[5px] bg-accent px-5 font-bold text-accent-content hover:underline disabled:opacity-70 focus-ring-light`
 
 const FieldContext = createContext<{ formId: string; errors: Partial<Record<string, string>> } | null>(null)
 
@@ -42,7 +41,7 @@ export function InquiryForm<K extends InquiryKind>({
 			aria-labelledby={headingId}
 			className="relative min-w-0 border-t-4 border-primary bg-white p-[clamp(1.125rem,3vw,3.125rem)]"
 		>
-			<h2 id={headingId} className="text-[clamp(1.75rem,2.7vw,2.875rem)] font-semibold leading-tight tracking-tight">
+			<h2 id={headingId} className={H3}>
 				{heading}
 			</h2>
 			<p className="mt-4">
@@ -57,7 +56,7 @@ export function InquiryForm<K extends InquiryKind>({
 
 			<FieldContext.Provider value={{ formId, errors }}>{children}</FieldContext.Provider>
 
-			<button type="submit" disabled={pending} className={BUTTON}>
+			<button type="submit" disabled={pending} className={`${BUTTON.light} mt-8 disabled:opacity-70`}>
 				{submitLabel}
 			</button>
 			<InquiryStatus outcome={outcome} />
@@ -137,7 +136,7 @@ function InquiryStatus({ outcome }: { outcome: InquiryOutcome | null }) {
 						We couldn&rsquo;t send your request. Your entries are still here. Try again, or email{" "}
 						<a
 							href="mailto:team@recursive-solutions.com"
-							className="rounded-sm text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:no-underline focus-ring-light"
+							className="rounded-sm text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:text-base-content focus-ring-light"
 						>
 							team@recursive-solutions.com
 						</a>
