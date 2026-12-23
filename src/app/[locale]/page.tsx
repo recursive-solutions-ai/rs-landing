@@ -3,7 +3,6 @@ import { socialImageMetadata } from "@/lib/social-image"
 import { robotsFor } from "@/lib/page-metadata"
 import { buildUrl } from "@/lib/sitemap-shared"
 import { HomeSections } from "@/components/home/HomeSections"
-import { LegacyHashRedirect } from "@/components/home/LegacyHashRedirect"
 
 export async function generateMetadata({
 	params,
@@ -11,9 +10,8 @@ export async function generateMetadata({
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	const title = "Small Business Growth and Operations | Recursive Solutions"
-	const description =
-		"Management is time-consuming and costly. Outsource it. Our operators and engineers use AI to reach new prospects, follow up on quotes and onboard clients."
+	const title = "Recursive Solutions: Launch, Grow and Operate Your Small Business"
+	const description = "We help owners launch, grow and set up the systems that keep work moving."
 	const social = socialImageMetadata(title)
 	return {
 		...social,
@@ -38,10 +36,5 @@ export default async function HomePage({
 	params: Promise<{ locale: string }>
 }) {
 	const { locale } = await params
-	return (
-		<>
-			<LegacyHashRedirect locale={locale} />
-			<HomeSections locale={locale} />
-		</>
-	)
+	return <HomeSections locale={locale} />
 }

@@ -6,7 +6,6 @@ import {
 	INQUIRY_MODE_ENV,
 	contactContextFromParams,
 	inquiryModeFromEnv,
-	legacyHashTarget,
 	submitInquiry,
 	validateInquiry,
 	type InquiryKind,
@@ -313,47 +312,5 @@ describe('contactContextFromParams', () => {
 
 	it.each(fallbacks)('falls back to Help me choose for %s', (_, params) => {
 		expect(contactContextFromParams(params)).toEqual({ options: helpOnly, selected: HELP_ME_CHOOSE })
-	})
-})
-
-describe('legacyHashTarget', () => {
-	it('sends #contact to /contact', () => {
-		expect(legacyHashTarget('https://www.recursive-solutions.com/#contact')).toBe('/contact')
-	})
-
-	it('keeps UTM and other attribution parameters', () => {
-		const url = 'https://www.recursive-solutions.com/?utm_source=lucy&utm_medium=email&utm_campaign=jan&ref=x#contact'
-		expect(legacyHashTarget(url)).toBe('/contact?utm_source=lucy&utm_medium=email&utm_campaign=jan&ref=x')
-	})
-
-	it('accepts a URL object', () => {
-		expect(legacyHashTarget(new URL('https://example.com/?utm_source=a#contact'))).toBe('/contact?utm_source=a')
-	})
-
-	it('keeps a query string written after the hash (/#contact?utm_source=x)', () => {
-		expect(legacyHashTarget('https://example.com/#contact?utm_source=x&utm_medium=email')).toBe(
-			'/contact?utm_source=x&utm_medium=email',
-		)
-	})
-
-	it('merges a query before the hash with one after it', () => {
-		expect(legacyHashTarget('https://example.com/?utm_source=x#contact?utm_campaign=jan')).toBe(
-			'/contact?utm_source=x&utm_campaign=jan',
-		)
-	})
-
-	it('treats an empty query after the hash as none', () => {
-		expect(legacyHashTarget('https://example.com/#contact?')).toBe('/contact')
-	})
-
-	it.each([
-		['another hash', 'https://example.com/#final-capture'],
-		['another hash with a query', 'https://example.com/#contact-us?utm_source=x'],
-		['a hash that only starts with contact', 'https://example.com/#contact-us'],
-		['a differently cased hash', 'https://example.com/#Contact'],
-		['no hash', 'https://example.com/?utm_source=a'],
-		['an empty hash', 'https://example.com/#'],
-	])('returns nothing for %s', (_, url) => {
-		expect(legacyHashTarget(url)).toBeNull()
 	})
 })

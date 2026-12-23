@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] Page copy, the four team photos and the one-business-day line match brief section 5; the "Jake will review" line and the long service list are gone
 - [ ] The form renders from the `contact-us` definition with no field name, label or choice hard-coded; a test with a changed definition proves it

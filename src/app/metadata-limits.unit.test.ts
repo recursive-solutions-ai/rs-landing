@@ -49,6 +49,12 @@ const neverIndexedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['referral-review', () => import('./[locale]/referral-review/page')],
 ]
 
+// Titles the December 23 brief gives word for word that run past 60 characters. The
+// limit covers only the titles we write, so each of these is pinned to its exact wording.
+const BRIEF_TITLES: Readonly<Record<string, string>> = {
+	'': 'Recursive Solutions: Launch, Grow and Operate Your Small Business',
+}
+
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {
 	for (const [name, load] of [...pages, ...switchedPages, ...neverIndexedPages]) {
 		for (const locale of ['en', 'fr']) {
@@ -59,8 +65,12 @@ describe('page metadata stays within audit limits (title 10-60, description 50-1
 				expect(typeof meta.description).toBe('string')
 				const title = meta.title as string
 				const description = meta.description as string
-				expect(title.length).toBeGreaterThanOrEqual(10)
-				expect(title.length).toBeLessThanOrEqual(60)
+				if (name in BRIEF_TITLES) {
+					expect(title).toBe(BRIEF_TITLES[name])
+				} else {
+					expect(title.length).toBeGreaterThanOrEqual(10)
+					expect(title.length).toBeLessThanOrEqual(60)
+				}
 				expect(description.length).toBeGreaterThanOrEqual(50)
 				expect(description.length).toBeLessThanOrEqual(160)
 			})

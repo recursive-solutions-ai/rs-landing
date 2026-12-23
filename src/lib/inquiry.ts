@@ -193,7 +193,7 @@ export async function submitInquiry<K extends InquiryKind>(
 	return data.email.toLowerCase().endsWith(PREVIEW_FAILURE_DOMAIN) ? 'failure' : 'success'
 }
 
-// --- Contact context and legacy links ---------------------------------------
+// --- Contact context --------------------------------------------------------
 
 export interface ContactContext {
 	/** Dropdown options, including an added industry option when one applies. */
@@ -229,18 +229,4 @@ export function contactContextFromParams(searchParams: SearchParamsInput): Conta
 	const industry = INDUSTRY_OPTIONS.get(industries[0])
 	if (!industry) return fallback
 	return { options: [...CONTACT_SERVICE_OPTIONS, industry], selected: industry.value }
-}
-
-/**
- * Where an old `/#contact` link should go: `/contact` plus the original query
- * string; `null` for any other hash. A query written after the hash
- * (`/#contact?utm_source=x`) is kept too, appended after any real query.
- */
-export function legacyHashTarget(url: string | URL): string | null {
-	const parsed = new URL(url)
-	const [hash, hashQuery = ''] = parsed.hash.split(/\?(.*)/s)
-	if (hash !== '#contact') return null
-	// Joined as raw strings so the parameters reach /contact byte for byte.
-	const query = [parsed.search.slice(1), hashQuery].filter(Boolean).join('&')
-	return query ? `/contact?${query}` : '/contact'
 }

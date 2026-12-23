@@ -1,121 +1,110 @@
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
-import { PLACEHOLDER_PATH } from "@/components/chrome/chrome-links"
 import { ClosingSection } from "@/components/site/ClosingSection"
-import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
+import { ResultFigure } from "@/components/site/ResultFigure"
+import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, LEAD, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
 import { CASE_STUDIES } from "@/data/case-studies"
 import { TEAM } from "@/data/team"
 import { localizedPath } from "@/lib/i18n-utils"
-import { AiExampleSwitcher } from "./AiExampleSwitcher"
+import { DayExampleSwitcher } from "./DayExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
 import meeting from "./images/office-meeting.jpg"
 import plans from "./images/architect-plans.jpg"
 import florist from "./images/florist-shop.jpg"
 
-// 2027 homepage (V5.4 prototype copy, hero per the 2027 spec). Server-rendered,
+// 2027 homepage, worded as section 4 of the December 23 brief. Server-rendered,
 // no motion: hover and focus states only.
 
-const PILLARS: ReadonlyArray<{ id: string; title: string; body: string; link: string; image: StaticImageData; alt: string }> = [
+const SERVICES: ReadonlyArray<{ title: string; body: string; link: string; href: string; image: StaticImageData; alt: string }> = [
 	{
-		id: "grow",
+		title: "Launch",
+		body: "Define your services, build a website that reflects your business and choose the right software. You\u2019ll have a clear path to your first client.",
+		link: "Explore Launch",
+		href: "/services/launch",
+		image: florist,
+		alt: "A florist wrapping a bouquet at the counter of her flower shop",
+	},
+	{
 		title: "Grow",
-		body: "I want to reach more customers and turn more inquiries into paying work.",
-		link: "Explore growth",
+		body: "We handle the blog, social content, keyword research and analytics, so people can find you and you can see what\u2019s working.",
+		link: "Explore Grow",
+		href: "/services/grow",
 		image: meeting,
 		alt: "A business owner listening across a desk during a client meeting",
 	},
 	{
-		id: "operate",
 		title: "Operate",
-		body: "I need help with onboarding, billing and reporting without hiring and managing more staff.",
-		link: "Explore operations",
+		body: "We set up onboarding, scheduling, billing and reporting, and connect your software so everyone works from the same information.",
+		link: "Explore Operate",
+		href: "/services/operate",
 		image: plans,
 		alt: "Hands drafting a floor plan with a ruler on a desk covered in building drawings",
-	},
-	{
-		id: "launch",
-		title: "Launch",
-		body: "I\u2019m starting a business and need a website and a way to book and bill my first client.",
-		link: "Explore Launch",
-		image: florist,
-		alt: "A florist wrapping a bouquet at the counter of her flower shop",
 	},
 ]
 
 const RESULTS = [
 	{
 		study: CASE_STUDIES.myLittleParis,
-		body: "A family caf\u00e9 went from about 7,980 to 21,700 impressions across two 19-day periods.",
+		body: "A family caf\u00e9, after we rebuilt its website.",
 		link: "See the caf\u00e9 project",
 	},
 	{
 		study: CASE_STUDIES.liveCase,
-		body: "An education platform went from 5.0 to 11.4 clicks per day, comparing two 90-day periods.",
-		link: "See the publishing project",
+		body: "An education platform, after moving its blog to us.",
+		link: "See the blog project",
 	},
 	{
-		study: CASE_STUDIES.mantleTax,
-		body: "We added machine-readable information about an advisory firm to every page, up from zero.",
-		link: "See the site rebuild",
+		study: CASE_STUDIES.roadmapTax,
+		body: "A tax strategy firm. New clients now go from booked to signed and paid the same day.",
+		link: "See the Roadmap project",
 	},
 ] as const
 
-const OFFERS = [
-	{
-		title: "Referral review",
-		body: "Send your website and the service people ask about. Get three changes to make inquiries easier, a ready-to-use reply and a backup plan for busy days.",
-		link: "Request my review",
-		href: "/referral-review",
-	},
-	{
-		title: "Two messages for unanswered quotes",
-		body: "Tell us what you quote, how long people usually take to decide and who replies. Get two follow-up messages and guidance on when to stop.",
-		link: "Get both messages",
-		href: "/estimate-follow-up",
-	},
-] as const
-
-// Prototype copy. Each day has four timed steps; the AI step always leaves the decision to a person.
-const AI_EXAMPLES: ReadonlyArray<{
+// Each day has four timed steps; an AI step always leaves the decision to a person.
+// The first example is the one open on arrival.
+const DAY_EXAMPLES: ReadonlyArray<{
 	label: string
 	steps: ReadonlyArray<readonly [time: string, title: string, body: string]>
-	link: string
-	href: string
 }> = [
 	{
-		label: "Contractors & trades",
-		steps: [
-			["8 AM", "Capture a quote request", "Record the job type and service area while you\u2019re on site."],
-			["11 AM", "Prepare the follow-up", "AI drafts a reminder for the estimator to review against the agreed date."],
-			["2 PM", "Catch the exceptions", "Route a scope change to the estimator and pause reminders."],
-			["5 PM", "Close the day", "Send a list of quotes waiting on a decision."],
-		],
-		link: "Get two quote follow-ups",
-		href: "/estimate-follow-up",
-	},
-	{
-		label: "Professional firms",
+		label: "Professional services",
 		steps: [
 			["8 AM", "Receive a referral", "Acknowledge the introduction and log the service requested."],
 			["11 AM", "Route the inquiry", "Send it to the right consultant or their backup."],
 			["2 PM", "Prepare the meeting", "AI groups the prospect\u2019s questions into a draft agenda for the consultant."],
 			["5 PM", "Review open conversations", "Flag introductions still waiting for a personal reply."],
 		],
-		link: "See the referral review",
-		href: "/referral-review",
 	},
 	{
-		label: "Tax firms",
+		label: "Contractors and trades",
 		steps: [
-			["8 AM", "Start intake", "Send a new client their secure portal invitation."],
-			["11 AM", "Check the file", "Identify outstanding items in the intake checklist."],
-			["2 PM", "Coordinate reminders", "Skip completed items and send questions to staff."],
-			["5 PM", "Prepare the report", "AI summarizes counts by status. Staff decide which files are ready for review."],
+			["8 AM", "Capture a quote request", "Record the job type and service area while you\u2019re on site."],
+			["11 AM", "Prepare the follow-up", "AI drafts a reminder for the estimator to review against the agreed date."],
+			["2 PM", "Catch the exceptions", "Route a scope change to the estimator and pause reminders."],
+			["5 PM", "Close the day", "Send a list of quotes waiting on a decision."],
 		],
-		link: "Explore tax firm intake",
-		href: "/industries/tax",
+	},
+	{
+		label: "Entrepreneurs and startups",
+		steps: [
+			["8 AM", "Confirm a booking", "Send a new client the time, the place and what to bring."],
+			["11 AM", "Send the agreement", "AI fills in the name and services. You check it before it goes out."],
+			["2 PM", "Collect the first payment", "Send the invoice as soon as the agreement is signed."],
+			["5 PM", "See what\u2019s next", "Get a short list of every client and their next step."],
+		],
 	},
 ]
+
+const WAYS_TO_WORK = [
+	{
+		title: "By project",
+		body: "One defined job with a clear finish. We agree on scope and price before we start.",
+	},
+	{
+		title: "Ongoing",
+		body: "We stay on to maintain what we built, improve it and help where you need us.",
+	},
+] as const
 
 function Hero({ locale }: { locale: string }) {
 	return (
@@ -140,7 +129,7 @@ function Hero({ locale }: { locale: string }) {
 						"linear-gradient(90deg, var(--color-neutral) 36%, color-mix(in srgb, var(--color-neutral) 88%, transparent) 44%, color-mix(in srgb, var(--color-neutral) 67%, transparent) 55%, color-mix(in srgb, var(--color-neutral) 9%, transparent) 70%), linear-gradient(0deg, color-mix(in srgb, var(--color-neutral) 95%, transparent), transparent 30%)",
 				}}
 			/>
-			<div className={`${SHELL} pt-8 pb-4 min-[850px]:pt-[clamp(4.375rem,7vw,7.375rem)] min-[850px]:pb-[3vw]`}>
+			<div className={`${SHELL} pt-8 pb-14 min-[850px]:py-[clamp(4.375rem,7vw,7.375rem)]`}>
 				<div className="min-[850px]:max-w-[48vw]">
 					<h1
 						id="home-hero-h"
@@ -150,59 +139,42 @@ function Hero({ locale }: { locale: string }) {
 						<br /> <em className={`${EM} text-secondary`}>Our team.</em>
 					</h1>
 					<p className="max-w-[44ch] text-xl font-bold leading-snug md:text-2xl">
-						Management is time-consuming and costly. Outsource it.
+						Behind-the-scenes work is time-consuming and costly. Outsource it.
 					</p>
 					<p className="mt-4 max-w-[48ch] text-lg min-[850px]:max-w-[min(42vw,47ch)]">
-						Our operators and engineers use AI to help you reach new prospects, follow up on quotes and manage client onboarding.
+						We help owners launch, grow and set up the systems that keep work moving.
 					</p>
-					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+					<div className="mt-8">
 						<CtaButton locale={locale} surface="dark" />
-						<a href="#services" className={TEXT_LINK.dark}>
-							Explore services
-						</a>
 					</div>
 				</div>
-				<nav
-					aria-label="Ways to work with us"
-					className="mt-8 flex flex-wrap justify-between gap-x-2 border-t border-neutral-content/25 py-3 min-[850px]:max-w-[48vw] min-[850px]:justify-start min-[850px]:gap-x-10 min-[850px]:border-0"
-				>
-					{PILLARS.map((p) => (
-						<Link
-							key={p.id}
-							href={localizedPath(PLACEHOLDER_PATH, locale)}
-							className="inline-flex min-h-11 items-center gap-2.5 rounded-sm font-bold before:size-1.5 before:rounded-full before:bg-accent hover:text-secondary min-[850px]:text-base focus-ring-dark"
-						>
-							{p.title}
-						</Link>
-					))}
-				</nav>
 			</div>
 		</section>
 	)
 }
 
-function Pillars({ locale }: { locale: string }) {
+function Services({ locale }: { locale: string }) {
 	return (
 		<section id="services" aria-labelledby="home-services-h" className={SECTION}>
 			<h2 id="home-services-h" className={`${H2} mb-9`}>
 				What do you need <em className={EM}>right now?</em>
 			</h2>
 			<div className={CARD_GRID}>
-				{PILLARS.map((p) => (
-					<article key={p.id} id={p.id} className={CARD}>
+				{SERVICES.map((service) => (
+					<article key={service.title} className={CARD}>
 						<div className="relative mb-5 h-60 overflow-hidden bg-neutral min-[850px]:h-[clamp(170px,16vw,275px)]">
 							<Image
-								src={p.image}
-								alt={p.alt}
+								src={service.image}
+								alt={service.alt}
 								fill
 								sizes="(min-width: 850px) 30vw, 100vw"
 								className="object-cover"
 							/>
 						</div>
-						<h3 className={H3}>{p.title}</h3>
-						<p className="my-4">{p.body}</p>
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
-							{p.link}
+						<h3 className={H3}>{service.title}</h3>
+						<p className="my-4">{service.body}</p>
+						<Link href={localizedPath(service.href, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
+							{service.link}
 						</Link>
 					</article>
 				))}
@@ -211,8 +183,29 @@ function Pillars({ locale }: { locale: string }) {
 	)
 }
 
-function AiExamples({ locale }: { locale: string }) {
-	const examples = AI_EXAMPLES.map((example) => ({
+function Results({ locale }: { locale: string }) {
+	return (
+		<section id="work" aria-labelledby="home-work-h" className={SECTION}>
+			<h2 id="home-work-h" className={`${H2} mb-9`}>
+				What changed <em className={EM}>for our clients</em>
+			</h2>
+			<div className={CARD_GRID}>
+				{RESULTS.map(({ study, body, link }) => (
+					<article key={study.href} className={CARD}>
+						<ResultFigure study={study} />
+						<p className="mb-4">{body}</p>
+						<Link href={localizedPath(study.href, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
+							{link}
+						</Link>
+					</article>
+				))}
+			</div>
+		</section>
+	)
+}
+
+function DayWithOurTeam() {
+	const examples = DAY_EXAMPLES.map((example) => ({
 		label: example.label,
 		panel: (
 			<article>
@@ -228,32 +221,24 @@ function AiExamples({ locale }: { locale: string }) {
 						</li>
 					))}
 				</ol>
-				<Link href={localizedPath(example.href, locale)} className={`${TEXT_LINK.dark} mt-2`}>
-					{example.link}
-				</Link>
 			</article>
 		),
 	}))
 	return (
-		<section id="industries" aria-labelledby="home-ai-h" className="bg-neutral text-neutral-content">
+		<section id="day" aria-labelledby="home-day-h" className="bg-neutral text-neutral-content">
 			<div className={`${SECTION} ${SPLIT}`}>
-				<AiExampleSwitcher
+				<DayExampleSwitcher
 					examples={examples}
-					buttonClassName="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold not-aria-pressed:hover:border-secondary not-aria-pressed:hover:text-secondary aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content focus-ring-dark"
+					buttonClassName="inline-flex min-h-11 items-center rounded-full border border-neutral-content/60 px-[18px] text-sm font-bold not-aria-pressed:hover:border-secondary not-aria-pressed:hover:text-secondary aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-content focus-ring-dark"
 					intro={
 						<>
-							<h2 id="home-ai-h" className={`${H2} mb-9`}>
-								Are you ready for <em className={`${EM} text-secondary`}>the age of AI?</em>
+							<h2 id="home-day-h" className={`${H2} mb-9`}>
+								Is your business ready <em className={`${EM} text-secondary`}>for what&rsquo;s next?</em>
 							</h2>
 							<p className="max-w-[48ch]">
-								AI can draft replies and summarize open work. We connect the tools, check the results and flag decisions for your team. Choose an example to see how it works.
+								Here&rsquo;s what a day looks like when the routine work is handled and your team can focus on clients.
 							</p>
 						</>
-					}
-					after={
-						<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={`${TEXT_LINK.dark} mt-6`}>
-							Explore AI and automation
-						</Link>
 					}
 				/>
 			</div>
@@ -261,50 +246,20 @@ function AiExamples({ locale }: { locale: string }) {
 	)
 }
 
-function Results({ locale }: { locale: string }) {
+function HowWeWork() {
 	return (
-		<section id="work" aria-labelledby="home-work-h" className={SECTION}>
-			<h2 id="home-work-h" className={`${H2} mb-9`}>
-				What changed <em className={EM}>after launch?</em>
-			</h2>
-			<div className={CARD_GRID}>
-				{RESULTS.map(({ study, body, link }) => (
-					<article key={study.href} className={CARD}>
-						{/* Number and label stay together, also on mobile. */}
-						<h3 className="my-4 text-[clamp(2.625rem,4.5vw,5.125rem)] font-semibold leading-none tracking-[-0.05em] text-primary">
-							{study.figure}
-							<span className="mt-3 block text-lg font-bold tracking-normal text-base-content md:text-[19px]">{study.label}</span>
-						</h3>
-						<p className="mb-4">{body}</p>
-						<Link href={localizedPath(study.href, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
-							{link}
-						</Link>
-					</article>
-				))}
-			</div>
-		</section>
-	)
-}
-
-function Offers({ locale }: { locale: string }) {
-	return (
-		<section id="offers" aria-labelledby="home-offers-h" className="bg-base-200">
-			<div className={`${SECTION} ${SPLIT}`}>
-				<div className="min-w-0">
-					<h2 id="home-offers-h" className={H2}>
-						Bring us one <em className={EM}>real problem.</em>
-					</h2>
-					<p className="mt-5 max-w-[48ch]">We&rsquo;ll send something you can put to work yourself. No customer names or records needed.</p>
-				</div>
-				<div className="grid min-w-0 gap-8">
-					{OFFERS.map((o) => (
-						<article key={o.href} className="flex flex-col border-t border-base-content/40 pt-5">
-							<h3 className={H3_SMALL}>{o.title}</h3>
-							<p className="my-4">{o.body}</p>
-							<Link href={localizedPath(o.href, locale)} className={`${TEXT_LINK.light} self-start`}>
-								{o.link}
-							</Link>
-						</article>
+		<section id="how-we-work" aria-labelledby="home-how-h" className="bg-base-200">
+			<div className={SECTION}>
+				<h2 id="home-how-h" className={H2}>
+					Bring us one <em className={EM}>real problem.</em>
+				</h2>
+				<p className={`${LEAD} mt-5 mb-9`}>We&rsquo;ll tell you what we&rsquo;d do first.</p>
+				<div className="grid gap-8 min-[600px]:grid-cols-2 min-[600px]:gap-[clamp(1.5rem,7vw,6rem)]">
+					{WAYS_TO_WORK.map((way) => (
+						<div key={way.title} className="min-w-0 border-t border-base-content/40 pt-5">
+							<h3 className={H3}>{way.title}</h3>
+							<p className="mt-4 max-w-[48ch]">{way.body}</p>
+						</div>
 					))}
 				</div>
 			</div>
@@ -319,22 +274,22 @@ function Team({ locale }: { locale: string }) {
 				<h2 id="home-team-h" className={`${H2} mb-9`}>
 					More capacity. <em className={EM}>Less overhead.</em>
 				</h2>
-				<ul className="flex flex-wrap gap-x-5 gap-y-6 text-center">
+				<ul className="grid max-w-[440px] grid-cols-2 gap-x-6 gap-y-8 text-center">
 					{TEAM.map((person) => (
-						<li key={person.name} className="flex w-[clamp(66px,7vw,118px)] min-w-[84px] flex-col items-center">
+						<li key={person.name} className="flex min-w-0 flex-col items-center">
 							{person.photo ? (
 								<Image
 									src={person.photo}
 									alt=""
-									width={118}
-									height={118}
-									sizes="118px"
-									className="aspect-square w-full rounded-full object-cover"
+									width={180}
+									height={180}
+									sizes="180px"
+									className="aspect-square w-full max-w-[180px] rounded-full object-cover"
 								/>
 							) : (
 								<span
 									aria-hidden="true"
-									className="grid aspect-square w-full place-items-center rounded-full bg-primary text-[22px] font-bold text-secondary"
+									className="grid aspect-square w-full max-w-[180px] place-items-center rounded-full bg-primary text-4xl font-bold text-secondary"
 								>
 									{person.initials}
 								</span>
@@ -346,14 +301,11 @@ function Team({ locale }: { locale: string }) {
 				</ul>
 			</div>
 			<div className="min-w-0 min-[850px]:pt-8">
-				<p className="mb-4">
-					Hiring takes time. Managing new staff takes more. Our team can run your marketing, client onboarding and day-to-day operations without adding another person for you to manage.
+				<p className="mb-4 max-w-[52ch] text-lg">
+					You get a team that sets it up with you, without another person to manage. You choose what to hand off. We agree on who does what, and you can see the progress.
 				</p>
-				<p className="mb-4">
-					You choose what to hand off and which decisions stay with you. We agree on who owns each task and how you&rsquo;ll see progress.
-				</p>
-				<Link href={localizedPath(PLACEHOLDER_PATH, locale)} className={TEXT_LINK.light}>
-					See what we can take off your plate
+				<Link href={localizedPath("/about", locale)} className={TEXT_LINK.light}>
+					Meet the team
 				</Link>
 			</div>
 		</section>
@@ -364,12 +316,12 @@ export function HomeSections({ locale }: { locale: string }) {
 	return (
 		<PageFrame>
 			<Hero locale={locale} />
-			<Pillars locale={locale} />
-			<AiExamples locale={locale} />
+			<Services locale={locale} />
 			<Results locale={locale} />
-			<Offers locale={locale} />
+			<DayWithOurTeam />
+			<HowWeWork />
 			<Team locale={locale} />
-			<ClosingSection id="talk" locale={locale} />
+			<ClosingSection id="contact" locale={locale} />
 		</PageFrame>
 	)
 }

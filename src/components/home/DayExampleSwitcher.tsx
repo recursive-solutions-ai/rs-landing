@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react"
 const noSubscribe = () => () => {}
 
 /**
- * The homepage AI examples switcher. The server renders every panel; until
+ * The homepage day examples switcher. The server renders every panel; until
  * this component hydrates, all of them stay visible and the buttons stay
  * hidden, so a visitor without JavaScript (or whose bundle failed) can read
  * all three examples under their headings and never meets a dead control.
@@ -16,15 +16,13 @@ const noSubscribe = () => () => {}
  * its DOM node (same key) while the others are removed, so page load itself
  * announces nothing; only a press does.
  */
-export function AiExampleSwitcher({
+export function DayExampleSwitcher({
 	examples,
 	intro,
-	after,
 	buttonClassName,
 }: {
 	examples: readonly { label: string; panel: React.ReactNode }[]
 	intro: React.ReactNode
-	after: React.ReactNode
 	buttonClassName: string
 }) {
 	// false on the server and during hydration, true afterwards.
@@ -36,24 +34,22 @@ export function AiExampleSwitcher({
 		<>
 			<div className="min-w-0">
 				{intro}
-				<div role="group" aria-label="Choose a business example" hidden={!hydrated} className="my-6 flex flex-wrap gap-3">
+				<div role="group" aria-label="Choose a business example" hidden={!hydrated} className="mt-6 flex flex-wrap gap-3">
 					{examples.map(({ label }, i) => (
 						<button
 							key={label}
 							type="button"
 							aria-pressed={selected === i}
-							aria-controls="home-ai-panel"
+							aria-controls="home-day-panel"
 							onClick={() => setSelected(i)}
 							className={buttonClassName}
 						>
-							{selected === i && <span aria-hidden="true">{"\u2713"}</span>}
 							{label}
 						</button>
 					))}
 				</div>
-				{after}
 			</div>
-			<div id="home-ai-panel" aria-live={hydrated ? "polite" : undefined} className="grid min-w-0 content-start gap-12">
+			<div id="home-day-panel" aria-live={hydrated ? "polite" : undefined} className="grid min-w-0 content-start gap-12">
 				{shown.map(({ label, panel }) => (
 					<div key={label}>{panel}</div>
 				))}
