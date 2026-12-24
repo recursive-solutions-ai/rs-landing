@@ -35,6 +35,9 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 // Finished 2027 pages by path: the indexing switch decides whether they are indexable.
 const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['', () => import('./[locale]/page')],
+	['/services/launch', () => import('./[locale]/services/launch/page')],
+	['/services/grow', () => import('./[locale]/services/grow/page')],
+	['/services/operate', () => import('./[locale]/services/operate/page')],
 	['/contact', () => import('./[locale]/contact/layout')],
 	['/industries', () => import('./[locale]/industries/page')],
 	['/industries/professional-services', () => import('./[locale]/industries/professional-services/page')],

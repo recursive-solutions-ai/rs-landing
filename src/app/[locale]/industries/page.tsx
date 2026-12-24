@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { PLACEHOLDER_PATH } from '@/components/chrome/chrome-links'
-import { IndustryIntro, IndustryList, type IndustryListItem } from '@/components/industries/IndustryPage'
+import { IndustryList, type IndustryListItem } from '@/components/industries/IndustryPage'
+import { PageIntro } from '@/components/site/PageIntro'
 import { PageFrame } from '@/components/site/blocks'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
@@ -51,7 +52,7 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
 	const { locale } = await params
 	return (
 		<PageFrame>
-			<IndustryIntro
+			<PageIntro
 				heading="How we work with small businesses."
 				body="Choose your industry to see the work we can take on, from following up on estimates to coordinating tax season intake."
 			/>

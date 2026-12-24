@@ -16,6 +16,9 @@ export const BLOG_BATCH_SIZE = 1000
  */
 export const PAGES_2027: readonly string[] = [
 	'',
+	'/services/launch',
+	'/services/grow',
+	'/services/operate',
 	'/industries',
 	'/industries/professional-services',
 	'/industries/tax',

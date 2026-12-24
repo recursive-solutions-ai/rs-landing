@@ -65,7 +65,7 @@ describe('buildStaticEntries', () => {
 	it('leaves the 2027 pages out while the indexing switch is off (they are noindex)', () => {
 		expect(paths()).not.toContain('/')
 		expect(paths()).not.toContain('/contact')
-		expect(paths().some((p) => p.startsWith('/industries'))).toBe(false)
+		expect(paths().some((p) => p.startsWith('/services') || p.startsWith('/industries'))).toBe(false)
 		expect(paths()).toContain('/blog')
 	})
 
@@ -77,6 +77,9 @@ describe('buildStaticEntries', () => {
 		expect(paths()).toEqual(
 			expect.arrayContaining([
 				'/contact',
+				'/services/launch',
+				'/services/grow',
+				'/services/operate',
 				'/industries',
 				'/industries/professional-services',
 				'/industries/tax',
