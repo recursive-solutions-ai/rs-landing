@@ -42,6 +42,12 @@ export const TEXT_LINK: Record<Surface, string> = {
 	dark: `${TEXT_LINK_BASE} hover:text-secondary focus-ring-dark`,
 }
 
+/** A link inside running text. */
+export const INLINE_LINK: Record<Surface, string> = {
+	light: "rounded-[2px] font-bold text-primary underline underline-offset-4 hover:text-base-content focus-ring-light",
+	dark: "rounded-[2px] font-bold underline underline-offset-4 hover:text-secondary focus-ring-dark",
+}
+
 /** A text field, select or text area under its visible label. */
 export const CONTROL =
 	"mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content placeholder:text-base-content/70 aria-invalid:border-2 aria-invalid:border-error focus-ring-light"
@@ -58,10 +64,10 @@ export function CtaButton({ locale, surface, className = "" }: { locale: string;
 	)
 }
 
-/** A page in the 2027 theme: colors, type and reading surface. */
+/** The reading surface every page sits on. */
 export function PageFrame({ children }: { children: React.ReactNode }) {
 	return (
-		<div data-theme="rs-2027" className="bg-base-100 text-base-content">
+		<div className="bg-base-100 text-base-content">
 			{children}
 		</div>
 	)

@@ -4,7 +4,6 @@ import {
 	BeforeAfterTable,
 	ComparedDates,
 	ExternalLink,
-	INLINE_LINK,
 	MoreDetail,
 	NOTE,
 	Panel,
@@ -19,7 +18,7 @@ import {
 	TEXT,
 	Testimonial,
 } from '@/components/case-study/story'
-import { LEAD, TEXT_LINK } from '@/components/site/blocks'
+import { INLINE_LINK, LEAD, TEXT_LINK } from '@/components/site/blocks'
 import { CASE_STUDIES } from '@/data/case-studies'
 import { canonicalMetadata } from '@/lib/page-metadata'
 

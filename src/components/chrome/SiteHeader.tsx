@@ -127,7 +127,6 @@ export function SiteHeader({ locale }: { locale: string }) {
 		<header
 			id={HEADER_ID}
 			ref={header}
-			data-theme="rs-2027"
 			onClick={(e) => {
 				if ((e.target as HTMLElement).closest("a")) setOpen(null)
 			}}

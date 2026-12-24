@@ -20,11 +20,7 @@ type MetaModule = {
 	}>
 }
 
-const pages: Array<[string, () => Promise<MetaModule>]> = [
-	['free-seo-geo-review', () => import('./[locale]/free-seo-geo-review/page')],
-]
-
-// Finished 2027 pages by path: the indexing switch decides whether they are indexable.
+// Every page by path: the indexing switch decides whether they are indexable.
 const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['', () => import('./[locale]/page')],
 	['/services/launch', () => import('./[locale]/services/launch/page')],
@@ -50,11 +46,6 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/cookies', () => import('./[locale]/cookies/layout')],
 ]
 
-// Preview-only pages that are deleted before launch: noindex whatever the switch says.
-const neverIndexedPages: Array<[string, () => Promise<MetaModule>]> = [
-	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
-]
-
 // Titles the December 23 brief gives word for word that run past 60 characters. The
 // limit covers only the titles we write, so each of these is pinned to its exact wording.
 const BRIEF_TITLES: Readonly<Record<string, string>> = {
@@ -63,7 +54,7 @@ const BRIEF_TITLES: Readonly<Record<string, string>> = {
 }
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {
-	for (const [name, load] of [...pages, ...switchedPages, ...neverIndexedPages]) {
+	for (const [name, load] of switchedPages) {
 		for (const locale of ['en', 'fr']) {
 			it(`${name || 'home'} (${locale})`, async () => {
 				const mod = await load()
@@ -107,16 +98,11 @@ describe('the indexing switch', () => {
 				expect(await robotsOf(load, locale)).toEqual({ index: true, follow: true })
 			})
 		}
-
-		for (const [name, load] of neverIndexedPages) {
-			it(`${name} (${locale}) stays noindex when on`, async () => {
-				indexing.on = true
-				expect(await robotsOf(load, locale)).toMatchObject({ index: false })
-			})
-		}
-
-		it(`leaves pages outside the redesign alone (${locale})`, async () => {
-			for (const [, load] of pages) expect(await robotsOf(load, locale)).toBeUndefined()
-		})
 	}
+
+	it('leaves the internal embed tester noindex when on', async () => {
+		indexing.on = true
+		const { metadata } = await import('./[locale]/customer-support/page')
+		expect(metadata.robots).toMatchObject({ index: false })
+	})
 })

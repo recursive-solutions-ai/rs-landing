@@ -99,6 +99,16 @@ npx growth-engine-pull-forms --output src/types/forms.ts
 | `useJobStatus(jobId)` | Polls job progress |
 | `useSDKStatus()` | Checks SDK version compatibility |
 
+## Checking links
+
+```bash
+npm run build && node scripts/check-links.mjs
+```
+
+Checks that every internal link in the built site resolves, and lists failures by page and link. It takes a few
+seconds and only reads pages, so it never submits a form. Pass an address
+(`node scripts/check-links.mjs http://localhost:3000`) to check a server that is already running.
+
 ## Google Analytics
 
 Analytics is built in but only activates when you set a GA4 Measurement ID.

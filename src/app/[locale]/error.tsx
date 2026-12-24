@@ -1,7 +1,11 @@
 "use client"
 
-// Branded error boundary for the locale segment — a render/data failure
-// shows a recoverable message instead of a blank screen.
+import { PageMessage } from "@/components/site/PageMessage"
+import { BUTTON, INLINE_LINK } from "@/components/site/blocks"
+import { TEAM_EMAIL } from "@/data/company"
+
+// Error boundary for the locale segment: a render or data failure shows a
+// message and a retry instead of a blank screen.
 export default function LocaleError({
 	reset,
 }: {
@@ -9,20 +13,22 @@ export default function LocaleError({
 	reset: () => void
 }) {
 	return (
-		<div className="mx-auto flex max-w-2xl flex-col items-center px-6 py-32 text-center">
-			<span className="text-sm font-semibold uppercase tracking-widest text-primary">
-				Something went wrong
-			</span>
-			<h1 className="font-display mt-4 text-3xl font-bold text-base-content sm:text-4xl">
-				We hit an unexpected error.
-			</h1>
-			<p className="mt-4 max-w-md text-lg text-base-content/60">
-				Try again. If it keeps happening, we&rsquo;d appreciate hearing about
-				it through the contact form.
-			</p>
-			<button type="button" onClick={reset} className="btn btn-primary mt-8">
-				Try again
-			</button>
-		</div>
+		<PageMessage
+			heading="We hit an unexpected error."
+			body={
+				<>
+					Try again. If it keeps happening, email{" "}
+					<a href={`mailto:${TEAM_EMAIL}`} className={INLINE_LINK.light}>
+						{TEAM_EMAIL}
+					</a>
+					.
+				</>
+			}
+			action={
+				<button type="button" onClick={reset} className={BUTTON.light}>
+					Try again
+				</button>
+			}
+		/>
 	)
 }

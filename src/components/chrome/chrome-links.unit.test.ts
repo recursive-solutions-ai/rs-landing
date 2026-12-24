@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildStaticEntries, SITE_URL } from '@/lib/sitemap-shared'
-import { FOOTER_COLUMNS, LEGAL_LINKS, NAV_ITEMS, PLACEHOLDER_PATH, currentNavKey, sitePath, type NavLink } from './chrome-links'
+import { FOOTER_COLUMNS, LEGAL_LINKS, NAV_ITEMS, currentNavKey, sitePath, type NavLink } from './chrome-links'
 
 /** Label and address of each link, nested links indented by one step. */
 function outline(links: readonly NavLink[], depth = 0): string[] {
@@ -56,16 +55,6 @@ describe('2027 chrome links', () => {
 		])
 		expect(outline(LEGAL_LINKS)).toEqual(['Legal notice /legal', 'Privacy policy /privacy', 'Cookie policy /cookies'])
 	})
-
-	it('nothing in the header or footer points to the placeholder', () => {
-		expect(JSON.stringify([NAV_ITEMS, FOOTER_COLUMNS, LEGAL_LINKS])).not.toContain(PLACEHOLDER_PATH)
-	})
-
-	it('the placeholder is not in the sitemap', () => {
-		const urls = buildStaticEntries().map((e) => e.url)
-		expect(urls).not.toContain(`${SITE_URL}${PLACEHOLDER_PATH}`)
-		expect(urls.some((u) => u.includes(PLACEHOLDER_PATH))).toBe(false)
-	})
 })
 
 describe('sitePath (the address without its locale segment)', () => {
@@ -104,7 +93,6 @@ describe('currentNavKey (which nav item is the current section)', () => {
 		'/',
 		'/contact',
 		'/privacy',
-		PLACEHOLDER_PATH,
 		'/industriesx',
 		'/blogger',
 		'/about-us',

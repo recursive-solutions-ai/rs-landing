@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { FIGURE, H3, H3_SMALL, SHELL, SPLIT, type Surface } from "@/components/site/blocks"
+import { FIGURE, H3, H3_SMALL, INLINE_LINK, SHELL, SPLIT } from "@/components/site/blocks"
 
 // The pieces a case study's story is built from. Headings step down from
 // `StorySection` (h2) through `STORY_H3` to `STORY_H4`; no labels above them.
@@ -14,12 +14,6 @@ export const NOTE = "max-w-[75ch] text-sm leading-relaxed text-base-content/80"
 
 /** Two screenshots next to each other from 850px. */
 export const SIDE_BY_SIDE = "grid gap-10 min-[850px]:grid-cols-2 min-[850px]:gap-[22px]"
-
-/** A link inside running text. */
-export const INLINE_LINK: Record<Surface, string> = {
-	light: "rounded-[2px] font-bold text-primary underline underline-offset-4 hover:text-base-content focus-ring-light",
-	dark: "rounded-[2px] font-bold underline underline-offset-4 hover:text-secondary focus-ring-dark",
-}
 
 /** A link to another site, in a new tab. `className` defaults to the look of a link inside text. */
 export function ExternalLink({

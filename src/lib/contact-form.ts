@@ -11,9 +11,9 @@ import type { FormDefinition, FormField } from './forms-server'
 export const CONTACT_FORM_SLUG = 'contact-us'
 
 /**
- * Hidden field that people never fill. The older forms call theirs
- * `company_website`, which browser autofill can take for a real question and
- * fill, so a visitor's message would be dropped as spam.
+ * Hidden field that people never fill. A telling name such as
+ * `company_website` would let browser autofill take it for a real question and
+ * fill it, so a visitor's message would be dropped as spam.
  */
 export const HONEYPOT_FIELD = 'leave_blank'
 

@@ -3,7 +3,6 @@ const en = {
 	'nav.home': 'Home',
 	'nav.blog': 'Blog',
 	'nav.contact': 'Contact',
-	'nav.cta': 'Talk to our team',
 
 	// Hero
 	'hero.title': 'Welcome to Recursive Solutions',
@@ -49,15 +48,6 @@ const en = {
 	'home.view.all': 'View all',
 	'home.no.posts': 'No posts yet. Check back soon!',
 
-	// Footer
-	'footer.navigation': 'Navigation',
-	'footer.legal': 'Legal',
-	'footer.privacy.policy': 'Privacy Policy',
-	'footer.cookie.policy': 'Cookie Policy',
-	'footer.legal.notice': 'Legal Notice',
-	'footer.copyright': '\u00A9 {year} Recursive Solutions. All rights reserved.',
-	'footer.powered.by': '',
-
 	// Contact
 	'contact.heading': 'Contact Us',
 	'contact.subtitle': "We'd love to hear from you",
@@ -70,20 +60,6 @@ const en = {
 	'page.privacy.policy': 'Privacy Policy',
 	'page.terms.of.service': 'Terms of Service',
 	'page.cookie.policy': 'Cookie Policy',
-
-	// Language names
-	'lang.en': 'English',
-	'lang.fr': 'Fran\u00E7ais',
-	'lang.es': 'Espa\u00F1ol',
-	'lang.de': 'Deutsch',
-	'lang.it': 'Italiano',
-	'lang.pt': 'Portugu\u00EAs',
-	'lang.nl': 'Nederlands',
-	'lang.ja': '\u65E5\u672C\u8A9E',
-	'lang.zh': '\u4E2D\u6587',
-	'lang.ko': '\uD55C\uAD6D\uC5B4',
-	'lang.ar': '\u0627\u0644\u0639\u0631\u0628\u064A\u0629',
-	'lang.ru': '\u0420\u0443\u0441\u0441\u043A\u0438\u0439',
 } as const
 
 export default en

@@ -14,6 +14,14 @@ const BLOCKED_API_PREFIXES = ['/api/rs/jobs', '/api/rs/crm']
 const APEX_HOST = 'recursive-solutions.com'
 const CANONICAL_HOST = 'www.recursive-solutions.com'
 
+/** Retired public pages and the current page closest to each. */
+const MOVED_PAGES: Readonly<Record<string, string>> = {
+	'/lucy': '/services/grow',
+	'/lucy-v2': '/services/grow',
+	'/how-lucy-works': '/services/grow',
+	'/free-seo-geo-review': '/contact',
+}
+
 function getLocaleFromHeaders(request: NextRequest): string {
 	const acceptLanguage = request.headers.get('accept-language')
 	if (!acceptLanguage) return defaultLocale
@@ -63,12 +71,18 @@ export function proxy(request: NextRequest) {
 	// Host canonicalization: apex -> www, same path. One hop, and it never adds
 	// a locale segment — the default language lives at the bare path, so
 	// `https://recursive-solutions.com/blog` lands on `https://www.…/blog`
-	// with a 200 rather than starting a redirect chain.
-	if (request.nextUrl.hostname === APEX_HOST) {
+	// with a 200 rather than starting a redirect chain. A retired page moves in
+	// that same hop, with or without the default locale in front.
+	const movedTo = MOVED_PAGES[defaultLocaleRedirectTarget(pathname, defaultLocale) ?? pathname]
+	const isApex = request.nextUrl.hostname === APEX_HOST
+	if (movedTo || isApex) {
 		const url = request.nextUrl.clone()
-		url.hostname = CANONICAL_HOST
-		url.protocol = 'https:'
-		url.port = ''
+		if (movedTo) url.pathname = movedTo
+		if (isApex) {
+			url.hostname = CANONICAL_HOST
+			url.protocol = 'https:'
+			url.port = ''
+		}
 		return NextResponse.redirect(url, 301)
 	}
 

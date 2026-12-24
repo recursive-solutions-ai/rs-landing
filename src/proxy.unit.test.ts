@@ -25,7 +25,7 @@ describe('default language lives at the site root', () => {
 			.toBe('https://www.recursive-solutions.com/?utm_source=test')
 	})
 
-	it.each(['/', '/blog', '/lucy', '/api/health', '/robots.txt'])(
+	it.each(['/', '/blog', '/services/grow', '/contact', '/api/health', '/robots.txt'])(
 		'does not redirect %s', (path) => {
 			expect(proxy(new NextRequest(`https://www.recursive-solutions.com${path}`))
 				.headers.get('location')).toBeNull()
@@ -49,6 +49,38 @@ describe('default language lives at the site root', () => {
 		expect(proxy(new NextRequest('http://localhost:3000/en/blog')).headers.get('location'))
 			.toBe('http://localhost:3000/blog')
 	})
+})
+
+describe('retired pages', () => {
+	it.each([
+		['/lucy', '/services/grow'],
+		['/lucy-v2', '/services/grow'],
+		['/how-lucy-works', '/services/grow'],
+		['/free-seo-geo-review', '/contact'],
+	])('moves %s to %s for good, query parameters kept', (from, to) => {
+		const response = proxy(new NextRequest(`https://www.recursive-solutions.com${from}?utm_source=post&utm_medium=email`))
+		expect(response.status).toBe(301)
+		expect(response.headers.get('location'))
+			.toBe(`https://www.recursive-solutions.com${to}?utm_source=post&utm_medium=email`)
+		// The new address answers without another redirect.
+		expect(proxy(new NextRequest(response.headers.get('location')!)).headers.get('location')).toBeNull()
+	})
+
+	it.each([
+		'https://recursive-solutions.com/how-lucy-works?ref=a',
+		'https://www.recursive-solutions.com/en/how-lucy-works?ref=a',
+		'https://recursive-solutions.com/en/how-lucy-works?ref=a',
+	])('takes one hop from %s too', (from) => {
+		const response = proxy(new NextRequest(from))
+		expect(response.status).toBe(301)
+		expect(response.headers.get('location')).toBe('https://www.recursive-solutions.com/services/grow?ref=a')
+	})
+
+	it.each(['/lucy/pricing', '/lucy-v3', '/referral-review', '/estimate-follow-up', '/coming-soon'])(
+		'does not redirect %s', (path) => {
+			expect(proxy(new NextRequest(`https://www.recursive-solutions.com${path}`)).headers.get('location')).toBeNull()
+		},
+	)
 })
 
 describe('host canonicalization', () => {

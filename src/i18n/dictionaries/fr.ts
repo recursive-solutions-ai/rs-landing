@@ -5,7 +5,6 @@ const fr: Dictionary = {
 	'nav.home': 'Accueil',
 	'nav.blog': 'Blog',
 	'nav.contact': 'Contact',
-	'nav.cta': 'Tracez votre croissance',
 
 	// Hero
 	'hero.title': 'Bienvenue chez Recursive Solutions',
@@ -51,15 +50,6 @@ const fr: Dictionary = {
 	'home.view.all': 'Voir tout',
 	'home.no.posts': 'Aucun article pour le moment. Revenez bient\u00F4t !',
 
-	// Footer
-	'footer.navigation': 'Navigation',
-	'footer.legal': 'L\u00E9gal',
-	'footer.privacy.policy': 'Politique de confidentialit\u00E9',
-	'footer.cookie.policy': 'Politique de cookies',
-	'footer.legal.notice': 'Mentions l\u00E9gales',
-	'footer.copyright': '\u00A9 {year} Recursive Solutions. Tous droits r\u00E9serv\u00E9s.',
-	'footer.powered.by': 'Nous aidons les bonnes personnes et les grandes entreprises \u00E0 non seulement survivre au futur, mais \u00E0 y prosp\u00E9rer.',
-
 	// Contact
 	'contact.heading': 'Contactez-nous',
 	'contact.subtitle': 'Nous serions ravis de vous entendre',
@@ -72,20 +62,6 @@ const fr: Dictionary = {
 	'page.privacy.policy': 'Politique de confidentialit\u00E9',
 	'page.terms.of.service': 'Conditions d\u2019utilisation',
 	'page.cookie.policy': 'Politique de cookies',
-
-	// Language names
-	'lang.en': 'English',
-	'lang.fr': 'Fran\u00E7ais',
-	'lang.es': 'Espa\u00F1ol',
-	'lang.de': 'Deutsch',
-	'lang.it': 'Italiano',
-	'lang.pt': 'Portugu\u00EAs',
-	'lang.nl': 'Nederlands',
-	'lang.ja': '\u65E5\u672C\u8A9E',
-	'lang.zh': '\u4E2D\u6587',
-	'lang.ko': '\uD55C\uAD6D\uC5B4',
-	'lang.ar': '\u0627\u0644\u0639\u0631\u0628\u064A\u0629',
-	'lang.ru': '\u0420\u0443\u0441\u0441\u043A\u0438\u0439',
 }
 
 export default fr

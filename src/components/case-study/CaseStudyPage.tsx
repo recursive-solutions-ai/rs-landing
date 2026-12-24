@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { ClosingSection } from "@/components/site/ClosingSection"
-import { CARD_GRID, FIGURE, H2, LEAD, PageFrame, SHELL } from "@/components/site/blocks"
-import { INLINE_LINK, STORY } from "./story"
+import { CARD_GRID, FIGURE, H2, INLINE_LINK, LEAD, PageFrame, SHELL } from "@/components/site/blocks"
+import { STORY } from "./story"
 
 // Shared layout for the case studies: intro with the customer details, headline
 // results, links to the story's sections, the story itself, the closing section.

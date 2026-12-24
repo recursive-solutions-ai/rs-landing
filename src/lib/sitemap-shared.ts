@@ -10,9 +10,8 @@ export const SITE_URL =
 export const BLOG_BATCH_SIZE = 1000
 
 /**
- * Finished pages in the 2027 design. `INDEX_2027_PAGES` decides for all of them
- * at once whether they are in the sitemap and indexable (`robotsFor`). When a
- * page takes the 2027 design, move it here from `STATIC_PAGES`.
+ * Every public page with a fixed address. `INDEX_2027_PAGES` decides for all of
+ * them at once whether they are in the sitemap and indexable (`robotsFor`).
  */
 export const PAGES_2027: readonly string[] = [
 	'',
@@ -41,12 +40,6 @@ export const PAGES_2027: readonly string[] = [
 
 /** Topic pages (`/blog/topic/<slug>`) are not a fixed list, so the switch covers them by address. Posts are never behind it. */
 export const TOPIC_PATH_2027 = '/blog/topic/'
-
-/** Pages still in the old design: always indexable and listed. */
-export const STATIC_PAGES = [
-	'/free-seo-geo-review',
-	'/how-lucy-works',
-]
 
 export interface SitemapEntry {
 	url: string
@@ -164,9 +157,11 @@ export async function buildTopicEntries(): Promise<SitemapEntry[]> {
 	return entries
 }
 
+/** One entry per page in `PAGES_2027`. None while they are noindex. */
 export function buildStaticEntries(): SitemapEntry[] {
+	if (!INDEX_2027_PAGES) return []
 	const entries: SitemapEntry[] = []
-	for (const page of [...(INDEX_2027_PAGES ? PAGES_2027 : []), ...STATIC_PAGES]) {
+	for (const page of PAGES_2027) {
 		const alternates = buildAlternates(page)
 		entries.push({
 			url: buildUrl(page, defaultLocale),

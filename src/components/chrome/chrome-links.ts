@@ -1,12 +1,6 @@
 import { CTA } from '@/components/site/blocks'
 import { LINKEDIN_URL, TEAM_EMAIL } from '@/data/company'
 
-/**
- * The "coming in the next pass" page. Nothing links to it any more; it goes
- * with the other retired pages.
- */
-export const PLACEHOLDER_PATH = '/coming-soon'
-
 export type NavLink = { label: string; href: string; links?: readonly NavLink[] }
 
 /**

@@ -25,7 +25,7 @@ function FooterLink({ link, locale }: { link: NavLink; locale: string }) {
 /** 2027 site footer: logo and one line, four link columns, then the legal row. */
 export function SiteFooter({ locale }: { locale: string }) {
 	return (
-		<footer data-theme="rs-2027" className="border-t border-neutral-content/15 bg-neutral text-neutral-content">
+		<footer className="border-t border-neutral-content/15 bg-neutral text-neutral-content">
 			<div className={`${SHELL} pt-14 pb-6 text-sm`}>
 				<div className="grid gap-10 min-[1050px]:grid-cols-[minmax(0,1fr)_auto] min-[1050px]:gap-[5vw]">
 					<div>

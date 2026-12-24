@@ -3,7 +3,6 @@ import { CaseStudyPage } from '@/components/case-study/CaseStudyPage'
 import {
 	BeforeAfterTable,
 	ExternalLink,
-	INLINE_LINK,
 	MoreDetail,
 	Panel,
 	SIDE_BY_SIDE,
@@ -17,7 +16,7 @@ import {
 	TEXT,
 	Testimonial,
 } from '@/components/case-study/story'
-import { LEAD } from '@/components/site/blocks'
+import { INLINE_LINK, LEAD } from '@/components/site/blocks'
 import { CASE_STUDIES } from '@/data/case-studies'
 import { canonicalMetadata } from '@/lib/page-metadata'
 

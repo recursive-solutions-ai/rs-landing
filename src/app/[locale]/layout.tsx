@@ -38,7 +38,6 @@ export default async function LocaleLayout({
 			<JsonLd data={[organizationLd(), websiteLd()]} />
 			<a
 				href="#main-content"
-				data-theme="rs-2027"
 				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-[5px] focus:bg-base-100 focus:px-4 focus:text-sm focus:font-bold focus:text-base-content focus-ring-skip"
 			>
 				Skip to content

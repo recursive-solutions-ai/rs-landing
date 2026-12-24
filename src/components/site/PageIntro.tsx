@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image"
+import type { StaticImageData } from "next/image"
+import { ContentImage } from "@/components/ui/ContentImage"
 import { H1, LEAD, SECTION } from "./blocks"
 
 /** Navy page intro; with an image it splits into copy and photo from 850px. */
@@ -12,7 +13,7 @@ export function PageIntro({
 	body?: string
 	/** Button under the copy. */
 	action?: React.ReactNode
-	image?: { src: StaticImageData; alt: string }
+	image?: { src: StaticImageData | string; alt: string }
 }) {
 	return (
 		<section aria-labelledby="page-intro-h" className="bg-neutral text-neutral-content">
@@ -28,7 +29,7 @@ export function PageIntro({
 				</div>
 				{image ? (
 					<div className="relative h-[clamp(180px,52vw,425px)] min-w-0 overflow-hidden rounded-[3px] min-[850px]:h-[clamp(280px,33vw,530px)]">
-						<Image src={image.src} alt={image.alt} fill preload sizes="(min-width: 850px) 44vw, 100vw" className="object-cover" />
+						<ContentImage src={image.src} alt={image.alt} fill preload sizes="(min-width: 850px) 44vw, 100vw" className="object-cover" />
 					</div>
 				) : null}
 			</div>

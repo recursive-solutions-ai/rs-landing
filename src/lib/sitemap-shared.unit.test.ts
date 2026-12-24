@@ -73,25 +73,17 @@ describe('buildTopicEntries', () => {
 describe('buildStaticEntries', () => {
 	const paths = () => buildStaticEntries().map((e) => e.url.slice(SITE_URL.length))
 
-	it('leaves the 2027 pages out while the indexing switch is off (they are noindex)', () => {
-		expect(paths()).not.toContain('/')
-		expect(paths()).not.toContain('/contact')
-		expect(paths().some((p) => p.startsWith('/services') || p.startsWith('/industries'))).toBe(false)
-		expect(paths()).not.toContain('/blog')
-		expect(paths().some((p) => p.startsWith('/use-cases'))).toBe(false)
-		for (const path of ['/about', '/privacy', '/legal', '/cookies']) expect(paths()).not.toContain(path)
-		expect(paths()).toContain('/free-seo-geo-review')
+	it('lists nothing while the indexing switch is off (every page is noindex)', () => {
+		expect(buildStaticEntries()).toEqual([])
 	})
 
-	it('lists the 2027 pages, homepage first, when the switch is on', () => {
-		const before = paths()
+	it('lists exactly the final pages, homepage first, when the switch is on', () => {
 		indexing.on = true
-		const entries = buildStaticEntries()
-		expect(entries[0]).toMatchObject({ url: `${SITE_URL}/`, priority: 1 })
-		expect(paths()).toEqual(
-			expect.arrayContaining([
-				'/blog',
-				'/contact',
+		expect(buildStaticEntries()[0]).toMatchObject({ url: `${SITE_URL}/`, priority: 1 })
+		// The brief's site map (section 3), in its order.
+		expect(paths().sort()).toEqual(
+			[
+				'/',
 				'/services/launch',
 				'/services/grow',
 				'/services/operate',
@@ -107,19 +99,13 @@ describe('buildStaticEntries', () => {
 				'/use-cases/livecase',
 				'/use-cases/my-little-paris',
 				'/use-cases/mantle-tax',
+				'/blog',
 				'/about',
-				'/privacy',
+				'/contact',
 				'/legal',
+				'/privacy',
 				'/cookies',
-				...before,
-			]),
+			].sort(),
 		)
-	})
-
-	it('never lists the preview-only pages', () => {
-		for (const on of [false, true]) {
-			indexing.on = on
-			for (const path of ['/coming-soon', '/referral-review', '/estimate-follow-up']) expect(paths()).not.toContain(path)
-		}
 	})
 })
