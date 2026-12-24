@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react"
+import { INLINE_LINK } from "@/components/site/blocks"
 
 const TOKEN = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
 
@@ -24,7 +25,7 @@ export function InlineMarkdown({ text }: { text: string }): ReactNode {
 					const href = safeHref(link[2])
 					if (!href) return <Fragment key={i}>{link[1]}</Fragment>
 					return (
-						<a key={i} href={href} className="font-semibold text-primary underline-offset-4 hover:underline">
+						<a key={i} href={href} className={INLINE_LINK.light}>
 							{link[1]}
 						</a>
 					)

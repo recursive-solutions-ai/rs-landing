@@ -1,66 +1,61 @@
 import type { Metadata } from 'next'
-import { PLACEHOLDER_PATH } from '@/components/chrome/chrome-links'
-import { IndustryIntro, IndustryList, type IndustryListItem } from '@/components/industries/IndustryPage'
+import craftsman from '@/components/home/images/craftsman-workbench.jpg'
+import florist from '@/components/home/images/florist-shop.jpg'
+import meeting from '@/components/home/images/office-meeting.jpg'
+import { LinkBoxes, type LinkBox } from '@/components/site/LinkBoxes'
+import { PageIntro } from '@/components/site/PageIntro'
+import { PageFrame, SECTION } from '@/components/site/blocks'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
-// 2027 Industries hub (V5.4 prototype copy, in its order). noindex and kept
-// out of STATIC_PAGES (sitemap) until the cutover.
+// 2027 Industries page, worded as section 7 of the December 23 brief.
 export async function generateMetadata({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	return {
-		...canonicalMetadata('/industries', locale, {
-			title: 'Industries | Recursive Solutions',
-			description:
-				'How we work with small businesses: contractors and trades, professional services, tax and accounting firms, financial advisors and startups.',
-		}),
-		robots: { index: false, follow: true },
-	}
+	return canonicalMetadata('/industries', locale, {
+		title: 'Help for Professional Firms, Contractors and Startups',
+		description:
+			'Choose your business to see where we can help, from the first referral or estimate to onboarding and billing your clients.',
+	})
 }
 
-// Financial advisors and Startups have no page in this pass: they reach the placeholder.
-const INDUSTRIES: ReadonlyArray<IndustryListItem> = [
+const INDUSTRIES: ReadonlyArray<LinkBox> = [
 	{
 		title: 'Professional services',
-		body: 'A referral lands while you\u2019re with a client. We help your team acknowledge it, identify the service and arrange the next conversation.',
-		link: { label: 'Explore Professional services', href: '/industries/professional-services' },
+		body: 'For tax and accounting firms, financial firms and consultants. A referral lands while you\u2019re with a client. We make sure they hear back and the next step is clear.',
+		link: 'Explore Professional services',
+		href: '/industries/professional-services',
+		image: { src: meeting, alt: 'A business owner listening across a desk during a client meeting' },
 	},
 	{
-		title: 'Contractors & trades',
-		body: 'Give every estimate a decision date, a reply owner and a clear stopping point.',
-		link: { label: 'Explore Contractors & trades', href: '/industries/contractors' },
+		title: 'Contractors and trades',
+		body: 'Keep every estimate moving while you\u2019re on site.',
+		link: 'Explore Contractors and trades',
+		href: '/industries/contractors',
+		image: { src: craftsman, alt: 'A craftsman sanding a board at his workbench in a dim workshop' },
 	},
 	{
-		title: 'Tax & accounting',
-		body: 'Coordinate intake, outstanding document requests and review queues. Keep sensitive files in the firm\u2019s approved portal.',
-		link: { label: 'Explore Tax & accounting', href: '/industries/tax' },
-	},
-	{
-		title: 'Financial advisors',
-		body: 'Organize next steps, assign service requests and prepare follow-up drafts for review through your firm\u2019s approved process.',
-		link: { label: 'Explore Financial advisors', href: PLACEHOLDER_PATH },
-	},
-	{
-		title: 'Entrepreneurs & startups',
-		body: 'Start with one offer, a site that explains it and a way to book, onboard and bill your first client.',
-		link: { label: 'Explore Entrepreneurs & startups', href: PLACEHOLDER_PATH },
+		title: 'Entrepreneurs and startups',
+		body: 'Get ready to book, onboard and bill your first client.',
+		link: 'Explore Entrepreneurs and startups',
+		href: '/industries/startups',
+		image: { src: florist, alt: 'A florist wrapping a bouquet at the counter of her flower shop' },
 	},
 ]
 
 export default async function IndustriesPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
 	return (
-		<div data-theme="rs-2027" className="bg-base-100 text-base-content">
-			<IndustryIntro
-				tag="Industries"
+		<PageFrame>
+			<PageIntro
 				heading="How we work with small businesses."
-				body="Choose your industry to see the work we can take on, from following up on estimates to coordinating tax season intake."
-				locale={locale}
+				body="Choose your business to see where we can help."
 			/>
-			<IndustryList id="industries-list" tag="Who we help" heading="Choose your business" items={INDUSTRIES} locale={locale} />
-		</div>
+			<div className={SECTION}>
+				<LinkBoxes as="h2" boxes={INDUSTRIES} locale={locale} />
+			</div>
+		</PageFrame>
 	)
 }

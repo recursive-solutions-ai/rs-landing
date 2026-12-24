@@ -2,12 +2,13 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getForm } from "@/lib/forms-server"
+import { getContactFormFixture } from "@/lib/forms-server"
 import { isLandingSlug, landingJsonLd, type LandingPageData } from "@/lib/landing-pages"
 import { LandingPageTemplate } from "@/components/landing-page/LandingPageTemplate"
 
 // Dev-only: renders a DRAFT landing page from a local JSON fixture
-// (LANDING_FIXTURES_DIR/<slug>.json) so copy can be reviewed before publishing.
+// (LANDING_FIXTURES_DIR/<slug>.json) so copy can be reviewed before publishing,
+// with the sample contact form, which never sends.
 // 404s in production builds.
 export const dynamic = "force-dynamic"
 
@@ -51,14 +52,13 @@ export default async function DevPreviewLandingPage({ params }: { params: Params
 	const { locale, slug } = await params
 	const page = await loadFixture(slug)
 	if (!page) notFound()
-	const form = await getForm("free-growth-audit")
 	return (
 		<>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(landingJsonLd(page)).replace(/</g, "\\u003c") }}
 			/>
-			<LandingPageTemplate page={page} locale={locale} form={form} />
+			<LandingPageTemplate page={page} locale={locale} form={await getContactFormFixture()} mode="demo" />
 		</>
 	)
 }

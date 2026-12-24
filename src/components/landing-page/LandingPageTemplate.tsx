@@ -1,156 +1,101 @@
 import type { ReactNode } from "react"
-import {
-	faComments,
-	faGears,
-	faLayerGroup,
-	faRobot,
-} from "@fortawesome/free-solid-svg-icons"
-import type { ServiceItem } from "@/data/landing"
-import { CredibilityBar } from "@/components/landing/CredibilityBar"
-import { ProblemSection } from "@/components/landing/ProblemSection"
-import { ServicesSection } from "@/components/landing/ServicesSection"
-import { ProcessSection } from "@/components/landing/ProcessSection"
-import { FieldReportsSection } from "@/components/landing/FieldReportsSection"
-import { FaqSection } from "@/components/landing/FaqSection"
-import { ContactCTASection } from "@/components/landing/ContactCTASection"
-import type { FormDefinition } from "@/lib/forms-server"
-import {
-	parseLandingMarkdown,
-	plainText,
-	type TextBlock,
-} from "@/lib/landing-page-content"
+import { ContactForm, ContactFormUnavailable } from "@/components/contact/ContactForm"
+import { PageIntro } from "@/components/site/PageIntro"
+import { ResultSection } from "@/components/site/ResultSection"
+import { TitledListSection } from "@/components/site/TitledListSection"
+import { CtaButton, H2, H3_SMALL, LEAD, PageFrame, SECTION, SPLIT } from "@/components/site/blocks"
+import { CASE_STUDIES } from "@/data/case-studies"
+import type { PublicContactForm } from "@/lib/contact-form"
+import type { ContactFormMode } from "@/lib/contact-form-mode"
+import { parseLandingMarkdown, plainText, type TextBlock, type TextSection, type TitledItem } from "@/lib/landing-page-content"
 import type { LandingPageData } from "@/lib/landing-pages"
 import { InlineMarkdown } from "./InlineMarkdown"
-import { LandingHero } from "./LandingHero"
-import { LandingLocalSection } from "./LandingLocalSection"
-import { LandingTextSection } from "./LandingTextSection"
 
 function Blocks({ blocks }: { blocks: TextBlock[] }): ReactNode {
-	return (
-		<>
-			{blocks.map((block, i) => {
-				if (block.type === "p") return <p key={i}><InlineMarkdown text={block.text} /></p>
-				if (block.type === "h3") {
-					return <h3 key={i} className="pt-2 text-xl font-bold text-base-content">{block.text}</h3>
-				}
-				return (
-					<ul key={i} className="list-disc space-y-2 pl-6 marker:text-primary">
-						{block.items.map((item, j) => (
-							<li key={j}><InlineMarkdown text={item} /></li>
-						))}
-					</ul>
-				)
-			})}
-		</>
-	)
-}
-
-const SERVICE_ICONS = [faLayerGroup, faGears, faRobot, faComments]
-
-/** Map Lucy's four "What we build" bullets onto the homepage service icons. */
-export function toServiceItems(items: { title: string; text: string }[]): ServiceItem[] {
-	return items.map((item, i) => {
-		const t = item.title.toLowerCase()
-		let slot = i
-		if (t.includes("lucy")) slot = 0
-		else if (t.includes("automation")) slot = 1
-		else if (t.includes("tool") || t.includes("agent")) slot = 2
-		else if (t.includes("advis") || t.includes("consult")) slot = 3
-		const isLucy = slot === 0
-		return {
-			id: `${slot}-${i}`,
-			icon: SERVICE_ICONS[slot % SERVICE_ICONS.length],
-			title: plainText(item.title),
-			description: plainText(item.text),
-			href: isLucy ? "/lucy" : "#contact",
-			earlyAccess: isLucy,
-		}
+	return blocks.map((block, i) => {
+		if (block.type === "p") return <p key={i}><InlineMarkdown text={block.text} /></p>
+		if (block.type === "h3") return <h3 key={i} className={`${H3_SMALL} pt-2`}>{plainText(block.text)}</h3>
+		return (
+			<ul key={i} className="list-disc space-y-2 pl-6 marker:text-primary">
+				{block.items.map((item, j) => (
+					<li key={j}><InlineMarkdown text={item} /></li>
+				))}
+			</ul>
+		)
 	})
 }
 
-interface LandingPageTemplateProps {
-	page: LandingPageData
-	locale: string
-	form: FormDefinition | null
+/** A heading beside running text: the problem, the local section and any section the template does not know. */
+function TextBand({ id, section }: { id: string; section: TextSection }) {
+	return (
+		<section aria-labelledby={id} className={`${SECTION} ${SPLIT}`}>
+			<h2 id={id} className={H2}>
+				{plainText(section.heading)}
+			</h2>
+			<div className="min-w-0 max-w-[62ch] space-y-4">
+				<Blocks blocks={section.blocks} />
+			</div>
+		</section>
+	)
 }
 
-export function LandingPageTemplate({ page, locale, form }: LandingPageTemplateProps) {
-	const c = parseLandingMarkdown(page.content)
-	const headline = c.headline ?? page.title
-	const problemParas = (c.problem?.blocks ?? []).filter((b): b is Extract<TextBlock, { type: "p" }> => b.type === "p")
-	const problemRest = (c.problem?.blocks ?? []).filter((b) => b.type !== "p")
+const toItems = (items: TitledItem[]) => items.map(({ title, text }) => ({ title: plainText(title), body: plainText(text) }))
 
-	const extrasBefore = c.extras.filter((e) => e.placement === "before")
-	const extrasAfter = c.extras.filter((e) => e.placement === "after")
-	const renderExtra = (e: (typeof c.extras)[number], i: number) => (
-		<LandingTextSection key={`${e.placement}-${i}`} heading={e.heading}>
-			<Blocks blocks={e.blocks} />
-		</LandingTextSection>
-	)
+/** A landing page written on the platform, in the site's own sections. The contact form is the one on `/contact`. */
+export function LandingPageTemplate({
+	page,
+	locale,
+	form,
+	mode,
+}: {
+	page: LandingPageData
+	locale: string
+	form: PublicContactForm | null
+	mode: ContactFormMode
+}) {
+	const { headline, subheadline, problem, services, process, local, faq, extras } = parseLandingMarkdown(page.content)
+	const extraBands = (placement: "before" | "after") =>
+		extras
+			.filter((extra) => extra.placement === placement)
+			.map((extra, i) => <TextBand key={i} id={`landing-${placement}-${i}-h`} section={extra} />)
 
 	return (
-		<div className="no-scrollbar">
-			<LandingHero
-				headline={headline}
-				subheadline={c.subheadline}
-				service={page.service}
-				city={page.city}
-				heroImageUrl={page.heroImageUrl}
+		<PageFrame>
+			<PageIntro
+				heading={plainText(headline ?? page.title)}
+				body={subheadline ? plainText(subheadline) : undefined}
+				action={<CtaButton locale={locale} surface="dark" />}
+				image={page.heroImageUrl ? { src: page.heroImageUrl, alt: "" } : undefined}
 			/>
-			<CredibilityBar />
-
-			{c.problem && (
-				<>
-					<ProblemSection
-						heading={c.problem.heading}
-						lead={problemParas[0] ? <InlineMarkdown text={problemParas[0].text} /> : undefined}
-						points={problemParas.slice(1).map((p, i) => <InlineMarkdown key={i} text={p.text} />)}
-					/>
-					{problemRest.length > 0 && (
-						<div className="mx-auto max-w-3xl space-y-4 px-6 pb-12 text-lg leading-relaxed text-base-content/70">
-							<Blocks blocks={problemRest} />
-						</div>
-					)}
-				</>
-			)}
-			{extrasBefore.map(renderExtra)}
-
-			{c.services && c.services.items.length > 0 && (
-				<ServicesSection
-					items={toServiceItems(c.services.items)}
-					tag="What we build"
-					title={c.services.heading}
+			{problem ? <TextBand id="landing-problem-h" section={problem} /> : null}
+			{extraBands("before")}
+			{services?.items.length ? (
+				<TitledListSection id="landing-services" heading={plainText(services.heading)} items={toItems(services.items)} />
+			) : null}
+			{process?.steps.length ? (
+				<TitledListSection id="landing-process" heading={plainText(process.heading)} items={toItems(process.steps)} />
+			) : null}
+			<ResultSection result={{ study: CASE_STUDIES.roadmapTax, link: "See the Roadmap project" }} locale={locale} />
+			{local ? <TextBand id="landing-local-h" section={local} /> : null}
+			{extraBands("after")}
+			{faq?.items.length ? (
+				<TitledListSection
+					id="landing-questions"
+					heading={plainText(faq.heading)}
+					items={toItems(faq.items.map(({ question, answer }) => ({ title: question, text: answer })))}
 				/>
-			)}
-
-			{c.process && c.process.steps.length > 0 && (
-				<ProcessSection
-					steps={c.process.steps.map((s) => ({ title: plainText(s.title), description: plainText(s.text) }))}
-					heading={c.process.heading}
-				/>
-			)}
-
-			<FieldReportsSection locale={locale} />
-
-			{c.local && (
-				<LandingLocalSection heading={c.local.heading} city={page.city} service={page.service}>
-					<Blocks blocks={c.local.blocks} />
-				</LandingLocalSection>
-			)}
-			{extrasAfter.map(renderExtra)}
-
-			{c.faq && c.faq.items.length > 0 && (
-				<FaqSection
-					items={c.faq.items.map((f) => ({ question: plainText(f.question), answer: plainText(f.answer) }))}
-					heading={c.faq.heading}
-					emitSchema={false}
-				/>
-			)}
-
-			<ContactCTASection
-				form={form}
-				heading={page.city ? `Let's talk about ${page.service ?? "your project"} in ${page.city}.` : undefined}
-			/>
-		</div>
+			) : null}
+			<section id="contact" aria-labelledby="landing-contact-h" className="bg-base-200">
+				<div className={`${SECTION} ${SPLIT}`}>
+					<div className="min-w-0">
+						<h2 id="landing-contact-h" className={H2}>
+							Tell us what&rsquo;s on your plate.
+						</h2>
+						<p className={`${LEAD} mt-6`}>Our team will reply within one business day.</p>
+					</div>
+					{form ? <ContactForm form={form} mode={mode} labelledBy="landing-contact-h" /> : <ContactFormUnavailable />}
+				</div>
+			</section>
+		</PageFrame>
 	)
 }

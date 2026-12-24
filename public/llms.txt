@@ -1,48 +1,50 @@
 # Recursive Solutions
 
-> Run your firm on systems, not on the owner. Recursive Solutions is an AI consulting firm for owner-led professional services firms: accounting and tax, law, and engineering and consulting. One system for your website, content, SEO, leads, CRM and analytics, run by a hands-on team, plus custom automations, AI agents and advisory. The work is to diagnose where a firm loses margin and owner time, then design and deploy the most effective intervention, fixing the process before automating it.
+> Recursive Solutions helps small businesses launch, grow and set up how the work gets done. Owners hand off the behind-the-scenes work, and a small remote team sets it up with them. We work with owners across the US.
 
-## What we do
+## Services
 
-- **Lucy**: The unified platform behind Recursive Solutions: website, content, SEO, lead capture, CRM, and analytics in one system we run for you.
-- **AI Opportunity Assessment**: Diagnose where the firm is losing margin and owner time, and identify the highest-leverage interventions before recommending any technology.
-- **AI Advisory**: Ongoing guidance on AI strategy, tooling, and adoption for owners and leadership teams.
-- **Custom AI Builds**: Bespoke AI systems designed around a firm's actual workflows and tools, not theoretical use cases.
-- **Dedicated Agent Deployment**: 24/7 AI agents for customer support, internal operations, and data processing that work alongside teams.
-- **Workflow Automation**: Eliminate repetitive tasks across sales, ops, and admin.
-- **Operational Intelligence**: Live dashboards and real-time signals for professional services firms.
+- [Launch](https://www.recursive-solutions.com/services/launch): Define your services, build a website, choose and connect the software, and set up the steps to your first client before you open.
+- [Grow](https://www.recursive-solutions.com/services/grow): Blog, social content, search research and analytics, so the right people can find you. You approve what goes out.
+- [Operate](https://www.recursive-solutions.com/services/operate): Onboarding, scheduling, billing, reporting and custom tools, set up and connected. We build the systems. Your team stays in charge of the decisions.
+
+## Who we work with
+
+- [Professional services](https://www.recursive-solutions.com/industries/professional-services)
+  - [Tax and accounting](https://www.recursive-solutions.com/industries/tax): Intake, engagement letters, invoices and reminders that run in the right order. We do not prepare returns or give tax advice.
+  - [Financial services](https://www.recursive-solutions.com/industries/financial-services): Onboarding, reviews and service requests, with the firm's own review step built in. We do not give investment advice.
+  - [Consultants](https://www.recursive-solutions.com/industries/consultants): Proposals, agreements, invoices and scheduling that work together.
+- [Contractors and trades](https://www.recursive-solutions.com/industries/contractors): Estimate requests, reminders, deposits and the handoff to the crew.
+- [Entrepreneurs and startups](https://www.recursive-solutions.com/industries/startups): Ready to book, onboard and bill a first client.
 
 ## How we work
 
-Our engagement process is: **Discover** (understand what's actually broken) → **Design** (architect a custom solution around your tools and habits) → **Execute** (build and integrate) → **Optimize** (measure and improve).
+- By project: One defined job with a clear finish. We agree on scope and price before we start.
+- Ongoing: We stay on to maintain what we built, improve it and help where you need us.
 
-## Who we serve
+## Client results
 
-Owners of owner-led professional services firms (accounting and tax, law, and engineering and consulting) doing roughly $2M to $20M a year, where too much still waits on the owner. Every engagement is scoped to the firm's operation.
-
-## How to start
-
-Book a Consult through the contact form. We reply within one business day to set up a discovery call: thirty minutes, no pitch deck. You leave with a Friction Audit, an honest read on where you stand and where AI would actually pay off.
+- [Roadmap Tax](https://www.recursive-solutions.com/use-cases/roadmap-tax), a tax strategy firm: 85% less in unpaid invoices, new clients booked, signed and paid the same day, and 650+ automated steps a month.
+- [LiveCase](https://www.recursive-solutions.com/use-cases/livecase), an education platform: 2.3× daily blog clicks from Google after moving its blog to us.
+- [My Little Paris](https://www.recursive-solutions.com/use-cases/my-little-paris), a family café: 2.7× Google search appearances after we rebuilt its website.
+- [Mantle Tax Solutions](https://www.recursive-solutions.com/use-cases/mantle-tax): A rebuilt site with a page for every service.
 
 ## Team
 
-- Jake: CEO & Strategy. Runs operations at Roadmap Tax, a San Diego tax strategy firm, and built Recursive from what worked there.
-- Luc: COO & Operations
-- Denis: CTO & AI Architecture
+- Jake Johnson, Strategy
+- Luc Harrington, Operations
+- Denis Duvauchelle, Technology
+- Kyle Storm, Engineering
 
-## Case studies
+## Contact
 
-- LiveCase: https://www.recursive-solutions.com/use-cases/livecase (blog moved onto the Growth Engine; Google clicks to the blog 5.0 → 11.4 a day, 2.3×, and visits from AI assistants 8 → 43)
-- Roadmap Tax Services: https://www.recursive-solutions.com/use-cases/roadmap-tax (website rebuild, a five-day-a-week content engine, and client pipeline automation; 650+ automated steps a month and ~14 hours of reporting saved every week)
-- My Little Paris: https://www.recursive-solutions.com/use-cases/my-little-paris (website rebuild, Lucy integration, and ongoing SEO)
-- Mantle Tax Solutions: https://www.recursive-solutions.com/use-cases/mantle-tax (website rebuild that made the firm machine-readable; AI visibility audit score 32 to 64)
+Tell us what is on your plate through the [contact form](https://www.recursive-solutions.com/contact) or at team@recursive-solutions.com. Our team replies within one business day.
 
-## Key pages
+## More pages
 
-- Home: https://www.recursive-solutions.com/
-- Lucy: https://www.recursive-solutions.com/lucy
-- Blog (AI guides for professional services firms): https://www.recursive-solutions.com/blog
-- Contact: https://www.recursive-solutions.com/contact
-- Free SEO + GEO review: https://www.recursive-solutions.com/free-seo-geo-review (free review of how a website shows up in Google and AI assistants, emailed in minutes)
-- How Lucy works: https://www.recursive-solutions.com/how-lucy-works (the weekly process step by step: site checks, content for Google and AI search, social, lead follow-up and customer care, with you approving everything)
-- Sitemap: https://www.recursive-solutions.com/sitemap.xml
+- [Home](https://www.recursive-solutions.com/)
+- [Industries](https://www.recursive-solutions.com/industries)
+- [Our work](https://www.recursive-solutions.com/our-work)
+- [Blog](https://www.recursive-solutions.com/blog)
+- [About](https://www.recursive-solutions.com/about)
+- [Sitemap](https://www.recursive-solutions.com/sitemap.xml)

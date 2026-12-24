@@ -3,7 +3,6 @@ const en = {
 	'nav.home': 'Home',
 	'nav.blog': 'Blog',
 	'nav.contact': 'Contact',
-	'nav.cta': 'Book a Consult',
 
 	// Hero
 	'hero.title': 'Welcome to Recursive Solutions',
@@ -28,13 +27,13 @@ const en = {
 	// Blog
 	'blog.heading': 'Blog',
 	'blog.subtitle': 'Latest articles and insights',
-	'blog.search.placeholder': 'Search posts...',
+	'blog.search.label': 'Search posts',
 	'blog.no.posts': 'No posts found',
 	'blog.clear.search': 'Clear search',
-	'blog.back': 'Back to Blog',
+	'blog.back': 'Back to blog',
 	'blog.post.not.found': 'Post Not Found',
 	'blog.post.not.found.description': "The post you're looking for doesn't exist.",
-	'blog.related.posts': 'Related Posts',
+	'blog.related.posts': 'Related posts',
 	'blog.topics.label': 'Browse by topic',
 	'blog.filed.under': 'Filed under',
 	'blog.topic.title': '{topic}: articles and guides',
@@ -42,24 +41,12 @@ const en = {
 	'blog.topic.title.short': '{topic}: articles',
 	'blog.topic.description.short': 'Browse {count} articles about {topic}: practical guides for professional services firms, from Recursive Solutions.',
 	'blog.topic.description': 'Browse {count} articles about {topic}: practical guides on AI, automation and growth for professional services firms, from Recursive Solutions.',
-	'blog.cta.book.call': 'Book a Consult',
-	'blog.cta.firm.heading': 'Where does your firm still run on you?',
-	'blog.cta.firm.body': 'Tell us about your firm and we\'ll set up a short discovery call to find the biggest wins.',
 	'blog.load.error': 'Failed to load posts: {error}',
 
 	// Home
 	'home.latest.blog': 'Latest from the Blog',
 	'home.view.all': 'View all',
 	'home.no.posts': 'No posts yet. Check back soon!',
-
-	// Footer
-	'footer.navigation': 'Navigation',
-	'footer.legal': 'Legal',
-	'footer.privacy.policy': 'Privacy Policy',
-	'footer.cookie.policy': 'Cookie Policy',
-	'footer.legal.notice': 'Legal Notice',
-	'footer.copyright': '\u00A9 {year} Recursive Solutions. All rights reserved.',
-	'footer.powered.by': '',
 
 	// Contact
 	'contact.heading': 'Contact Us',
@@ -73,20 +60,6 @@ const en = {
 	'page.privacy.policy': 'Privacy Policy',
 	'page.terms.of.service': 'Terms of Service',
 	'page.cookie.policy': 'Cookie Policy',
-
-	// Language names
-	'lang.en': 'English',
-	'lang.fr': 'Fran\u00E7ais',
-	'lang.es': 'Espa\u00F1ol',
-	'lang.de': 'Deutsch',
-	'lang.it': 'Italiano',
-	'lang.pt': 'Portugu\u00EAs',
-	'lang.nl': 'Nederlands',
-	'lang.ja': '\u65E5\u672C\u8A9E',
-	'lang.zh': '\u4E2D\u6587',
-	'lang.ko': '\uD55C\uAD6D\uC5B4',
-	'lang.ar': '\u0627\u0644\u0639\u0631\u0628\u064A\u0629',
-	'lang.ru': '\u0420\u0443\u0441\u0441\u043A\u0438\u0439',
 } as const
 
 export default en

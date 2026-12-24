@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** None, can start immediately
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] One module owns the layout shell, section spacing, button, text link, heading and card styles; the copies in the home, industry, inquiry and referral files are gone
 - [ ] Closing section component has the brief section 4 wording, is full width and centered, has no email address and no SEO + GEO line, and accepts an optional `id`

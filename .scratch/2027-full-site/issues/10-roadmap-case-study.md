@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 09
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Heading, intro, three numbers and five sections match brief section 8
 - [ ] Address, customer details, Jesse's quote and the "Full disclosure" note are kept

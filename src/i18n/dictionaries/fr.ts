@@ -5,7 +5,6 @@ const fr: Dictionary = {
 	'nav.home': 'Accueil',
 	'nav.blog': 'Blog',
 	'nav.contact': 'Contact',
-	'nav.cta': 'Tracez votre croissance',
 
 	// Hero
 	'hero.title': 'Bienvenue chez Recursive Solutions',
@@ -30,7 +29,7 @@ const fr: Dictionary = {
 	// Blog
 	'blog.heading': 'Blog',
 	'blog.subtitle': 'Derniers articles et analyses',
-	'blog.search.placeholder': 'Rechercher des articles...',
+	'blog.search.label': 'Rechercher des articles',
 	'blog.no.posts': 'Aucun article trouv\u00E9',
 	'blog.clear.search': 'Effacer la recherche',
 	'blog.back': 'Retour au blog',
@@ -44,24 +43,12 @@ const fr: Dictionary = {
 	'blog.topic.title.short': '{topic} : articles',
 	'blog.topic.description.short': 'Parcourez {count} articles sur {topic} : des guides pratiques pour les cabinets de services, par Recursive Solutions.',
 	'blog.topic.description': 'Parcourez {count} articles sur {topic} : des guides pratiques sur l\'IA, l\'automatisation et la croissance pour les cabinets de services, par Recursive Solutions.',
-	'blog.cta.book.call': 'R\u00E9server une consultation',
-	'blog.cta.firm.heading': 'O\u00F9 votre cabinet repose-t-il encore sur vous ?',
-	'blog.cta.firm.body': 'Parlez-nous de votre cabinet et nous organiserons un court appel de d\u00E9couverte pour trouver les plus grands gains.',
 	'blog.load.error': '\u00C9chec du chargement des articles : {error}',
 
 	// Home
 	'home.latest.blog': 'Derniers articles du blog',
 	'home.view.all': 'Voir tout',
 	'home.no.posts': 'Aucun article pour le moment. Revenez bient\u00F4t !',
-
-	// Footer
-	'footer.navigation': 'Navigation',
-	'footer.legal': 'L\u00E9gal',
-	'footer.privacy.policy': 'Politique de confidentialit\u00E9',
-	'footer.cookie.policy': 'Politique de cookies',
-	'footer.legal.notice': 'Mentions l\u00E9gales',
-	'footer.copyright': '\u00A9 {year} Recursive Solutions. Tous droits r\u00E9serv\u00E9s.',
-	'footer.powered.by': 'Nous aidons les bonnes personnes et les grandes entreprises \u00E0 non seulement survivre au futur, mais \u00E0 y prosp\u00E9rer.',
 
 	// Contact
 	'contact.heading': 'Contactez-nous',
@@ -75,20 +62,6 @@ const fr: Dictionary = {
 	'page.privacy.policy': 'Politique de confidentialit\u00E9',
 	'page.terms.of.service': 'Conditions d\u2019utilisation',
 	'page.cookie.policy': 'Politique de cookies',
-
-	// Language names
-	'lang.en': 'English',
-	'lang.fr': 'Fran\u00E7ais',
-	'lang.es': 'Espa\u00F1ol',
-	'lang.de': 'Deutsch',
-	'lang.it': 'Italiano',
-	'lang.pt': 'Portugu\u00EAs',
-	'lang.nl': 'Nederlands',
-	'lang.ja': '\u65E5\u672C\u8A9E',
-	'lang.zh': '\u4E2D\u6587',
-	'lang.ko': '\uD55C\uAD6D\uC5B4',
-	'lang.ar': '\u0627\u0644\u0639\u0631\u0628\u064A\u0629',
-	'lang.ru': '\u0420\u0443\u0441\u0441\u043A\u0438\u0439',
 }
 
 export default fr

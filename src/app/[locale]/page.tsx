@@ -1,19 +1,23 @@
 import type { Metadata } from "next"
+import { COMPANY_LINE } from "@/data/company"
 import { socialImageMetadata } from "@/lib/social-image"
+import { getLatestPosts } from "@/lib/latest-posts"
+import { robotsFor } from "@/lib/page-metadata"
 import { buildUrl } from "@/lib/sitemap-shared"
 import { HomeSections } from "@/components/home/HomeSections"
-import { LegacyHashRedirect } from "@/components/home/LegacyHashRedirect"
 
-// 2027 redesign homepage: noindex and out of STATIC_PAGES (sitemap) until the cutover.
+// The page shows the newest blog posts. Without this it would be frozen at build
+// time until the next deploy; same window as the blog list.
+export const revalidate = 60
+
 export async function generateMetadata({
 	params,
 }: {
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	const title = "Small Business Growth and Operations | Recursive Solutions"
-	const description =
-		"Management is time-consuming and costly. Outsource it. Our operators and engineers use AI to reach new prospects, follow up on quotes and onboard clients."
+	const title = "Recursive Solutions: Launch, Grow and Operate Your Small Business"
+	const description = COMPANY_LINE
 	const social = socialImageMetadata(title)
 	return {
 		...social,
@@ -28,7 +32,7 @@ export async function generateMetadata({
 			type: "website",
 			...social.openGraph,
 		},
-		robots: { index: false, follow: true },
+		robots: robotsFor(""),
 	}
 }
 
@@ -38,10 +42,5 @@ export default async function HomePage({
 	params: Promise<{ locale: string }>
 }) {
 	const { locale } = await params
-	return (
-		<>
-			<LegacyHashRedirect locale={locale} />
-			<HomeSections locale={locale} />
-		</>
-	)
+	return <HomeSections posts={await getLatestPosts(locale)} locale={locale} />
 }

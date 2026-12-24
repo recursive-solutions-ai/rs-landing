@@ -4,6 +4,7 @@ import { DictionaryProvider } from '@/i18n/client'
 import { supportedLocales, isSupportedLocale } from '@/i18n/config'
 import { SiteHeader } from '@/components/chrome/SiteHeader'
 import { SiteFooter } from '@/components/chrome/SiteFooter'
+import { ConsentBar } from '@/components/analytics/ConsentBar'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { organizationLd, websiteLd } from '@/lib/seo-config'
 
@@ -36,15 +37,13 @@ export default async function LocaleLayout({
 	return (
 		<DictionaryProvider dict={dict} locale={locale} supportedLocales={supportedLocales}>
 			<JsonLd data={[organizationLd(), websiteLd()]} />
-			{/* Target of the footer's "Back to top". */}
-			<div id="top" />
 			<a
 				href="#main-content"
-				data-theme="rs-2027"
 				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-[5px] focus:bg-base-100 focus:px-4 focus:text-sm focus:font-bold focus:text-base-content focus-ring-skip"
 			>
 				Skip to content
 			</a>
+			<ConsentBar locale={locale} />
 			<SiteHeader locale={locale} />
 			<main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
 				{children}

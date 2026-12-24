@@ -1,4 +1,5 @@
 import { defaultLocale, supportedLocales, isMultiLang } from '@/i18n/config'
+import { INDEX_2027_PAGES } from './indexing-switch'
 
 export const SITE_URL =
 	process.env.SITE_URL ??
@@ -8,19 +9,37 @@ export const SITE_URL =
 
 export const BLOG_BATCH_SIZE = 1000
 
-// The homepage ('') and /contact are out until the 2027 cutover: their redesigns are noindex.
-export const STATIC_PAGES = [
-	'/use-cases/my-little-paris',
+/**
+ * Every public page with a fixed address. `INDEX_2027_PAGES` decides for all of
+ * them at once whether they are in the sitemap and indexable (`robotsFor`).
+ */
+export const PAGES_2027: readonly string[] = [
+	'',
+	'/services/launch',
+	'/services/grow',
+	'/services/operate',
+	'/industries',
+	'/industries/professional-services',
+	'/industries/tax',
+	'/industries/financial-services',
+	'/industries/consultants',
+	'/industries/contractors',
+	'/industries/startups',
+	'/our-work',
 	'/use-cases/roadmap-tax',
-	'/use-cases/mantle-tax',
 	'/use-cases/livecase',
+	'/use-cases/my-little-paris',
+	'/use-cases/mantle-tax',
 	'/blog',
-	'/free-seo-geo-review',
-	'/how-lucy-works',
-	'/privacy',
+	'/about',
+	'/contact',
 	'/legal',
+	'/privacy',
 	'/cookies',
 ]
+
+/** Topic pages (`/blog/topic/<slug>`) are not a fixed list, so the switch covers them by address. Posts are never behind it. */
+export const TOPIC_PATH_2027 = '/blog/topic/'
 
 export interface SitemapEntry {
 	url: string
@@ -118,8 +137,9 @@ async function fetchTopics(locale: string): Promise<TopicSitemapEntry[]> {
 	}
 }
 
-/** Topic hub pages (`/blog/topic/<slug>`), one per keyword shared by 2+ posts. */
+/** Topic hub pages (`/blog/topic/<slug>`), one per keyword shared by 2+ posts. None while they are noindex. */
 export async function buildTopicEntries(): Promise<SitemapEntry[]> {
+	if (!INDEX_2027_PAGES) return []
 	const perLocale = await Promise.all(
 		supportedLocales.map(async (locale) => ({ locale, topics: await fetchTopics(locale) })),
 	)
@@ -128,7 +148,7 @@ export async function buildTopicEntries(): Promise<SitemapEntry[]> {
 		for (const topic of topics) {
 			if (typeof topic.slug !== 'string' || topic.slug.length === 0) continue
 			entries.push({
-				url: buildUrl(`/blog/topic/${encodeURIComponent(topic.slug)}`, locale),
+				url: buildUrl(`${TOPIC_PATH_2027}${encodeURIComponent(topic.slug)}`, locale),
 				changeFrequency: 'weekly',
 				priority: 0.7,
 			})
@@ -137,9 +157,11 @@ export async function buildTopicEntries(): Promise<SitemapEntry[]> {
 	return entries
 }
 
+/** One entry per page in `PAGES_2027`. None while they are noindex. */
 export function buildStaticEntries(): SitemapEntry[] {
+	if (!INDEX_2027_PAGES) return []
 	const entries: SitemapEntry[] = []
-	for (const page of STATIC_PAGES) {
+	for (const page of PAGES_2027) {
 		const alternates = buildAlternates(page)
 		entries.push({
 			url: buildUrl(page, defaultLocale),

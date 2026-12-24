@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 02, 03, 04, 05, 06, 07, 08, 09, 10, 11
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] The seven retired pages listed in the spec are deleted, along with components, styles, tests, audio and images only they used. The report lists what was deleted
 - [ ] `/lucy`, `/lucy-v2` and `/how-lucy-works` permanently redirect in one hop to `/services/grow`, and `/free-seo-geo-review` to `/contact`, query parameters kept; `/referral-review`, `/estimate-follow-up` and `/coming-soon` return 404. Covered by tests
