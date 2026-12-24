@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * Helper for the browser checks in this folder. It hands the check scripts and
+ * axe to the browser tab, and writes what the tab sends back to a folder.
+ * Nothing leaves this machine.
+ *
+ *   node scripts/browser-check/server.mjs <path to axe.min.js> <evidence folder>
+ *
+ * axe is not a dependency of this site: point at any copy of axe-core 4.14 or newer.
+ */
+import { createServer } from 'node:http'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, dirname, extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = dirname(fileURLToPath(import.meta.url))
+const PORT = 5399
+const [axePath, evidenceDir] = process.argv.slice(2)
+if (!axePath || !evidenceDir) {
+	console.error('Usage: node scripts/browser-check/server.mjs <path to axe.min.js> <evidence folder>')
+	process.exit(1)
+}
+readFileSync(axePath) // Fail now, not in the middle of a check.
+mkdirSync(evidenceDir, { recursive: true })
+
+/** A second result with the same name gets a number, so a failed run stays on record after a passing one. */
+function unused(name) {
+	const extension = extname(name)
+	let path = join(evidenceDir, name)
+	for (let n = 2; existsSync(path); n++) path = join(evidenceDir, `${basename(name, extension)}.run${n}${extension}`)
+	return path
+}
+
+createServer((request, response) => {
+	response.setHeader('Access-Control-Allow-Origin', '*')
+	response.setHeader('Cache-Control', 'no-store')
+	const name = basename(new URL(request.url, 'http://localhost').pathname)
+	if (request.method === 'POST') {
+		const chunks = []
+		request.on('data', (chunk) => chunks.push(chunk))
+		request.on('end', () => {
+			const body = Buffer.concat(chunks)
+			// Screenshots arrive as base64 text.
+			writeFileSync(unused(name), /\.(jpe?g|png)$/.test(name) ? Buffer.from(body.toString(), 'base64') : body)
+			response.end('saved')
+		})
+		return
+	}
+	try {
+		const body = readFileSync(name === 'axe.min.js' ? axePath : join(HERE, name))
+		response.setHeader('Content-Type', 'text/javascript; charset=utf-8')
+		response.end(body)
+	} catch {
+		response.statusCode = 404
+		response.end('not found')
+	}
+}).listen(PORT, '127.0.0.1', () => console.log(`Browser check helper on http://127.0.0.1:${PORT}, writing to ${evidenceDir}`))

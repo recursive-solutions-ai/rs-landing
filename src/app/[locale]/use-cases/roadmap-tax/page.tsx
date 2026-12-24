@@ -129,7 +129,7 @@ export default async function RoadmapTaxPage({ params }: { params: Promise<{ loc
 						alt="Rebuilt Roadmap Tax homepage with the headline Keep more of what you earn. Every year., a Book your strategy call button, and a tax savings estimator"
 						width={1400}
 						height={950}
-						label="View the rebuilt Roadmap Tax homepage screenshot full size (opens in a new tab)"
+						subject="the rebuilt Roadmap Tax homepage"
 						sizes="(min-width: 850px) 43vw, 100vw"
 						hint="View full-size screenshot"
 					>

@@ -116,7 +116,7 @@ export default async function LiveCasePage({ params }: { params: Promise<{ local
 							alt="LiveCase blog index showing recent posts such as 5 Examples of Decision-Based Simulations for Business Education and How to not get caught cheating with chatgpt"
 							width={1600}
 							height={1000}
-							label="View the LiveCase blog screenshot full size (opens in a new tab)"
+							subject="the LiveCase blog"
 							sizes="(min-width: 850px) 41vw, 100vw"
 							hint="View full-size screenshot"
 						>

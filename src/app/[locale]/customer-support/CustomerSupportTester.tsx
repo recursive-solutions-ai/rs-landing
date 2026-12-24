@@ -25,7 +25,7 @@ export function CustomerSupportTester() {
   }
 
   return (
-    <main className="container mx-auto px-4 py-10">
+    <div className="container mx-auto px-4 py-10">
       <div className="text-center mb-8">
         <div className="badge badge-outline mb-3">Internal test page · not linked · noindex</div>
         <h1 className="text-4xl font-bold mb-2">Customer Support Agent · Embed Tester</h1>
@@ -42,7 +42,7 @@ export function CustomerSupportTester() {
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
-            className={`tab ${tab === t.id ? 'tab-active' : '!text-base-content/65 hover:!text-base-content'}`}
+            className={`tab focus-ring-light ${tab === t.id ? 'tab-active' : '!text-base-content/65 hover:!text-base-content'}`}
             onClick={() => selectTab(t.id)}
           >
             {t.label}
@@ -66,7 +66,7 @@ export function CustomerSupportTester() {
             </div>
           </div>
           <p className="text-xs text-base-content/65 mt-2 text-center">
-            Method 1 · <code>&lt;iframe src=&quot;{BASE}/embed/{EMBED_ID}&quot;&gt;</code>
+            Method 1 · <code className="[overflow-wrap:anywhere]">&lt;iframe src=&quot;{BASE}/embed/{EMBED_ID}&quot;&gt;</code>
           </p>
         </section>
 
@@ -80,7 +80,7 @@ export function CustomerSupportTester() {
             </div>
           </div>
           <p className="text-xs text-base-content/65 mt-2 text-center">
-            Method 2 · <code>&lt;recursive-expert-chat embed-id=&quot;{EMBED_ID}&quot;&gt;</code>
+            Method 2 · <code className="[overflow-wrap:anywhere]">&lt;recursive-expert-chat embed-id=&quot;{EMBED_ID}&quot;&gt;</code>
           </p>
         </section>
       </div>
@@ -99,6 +99,6 @@ export function CustomerSupportTester() {
         src={`${BASE}/embed-loader.js?id=${EMBED_ID}`}
         strategy="afterInteractive"
       />
-    </main>
+    </div>
   )
 }

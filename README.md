@@ -109,6 +109,20 @@ Checks that every internal link in the built site resolves, and lists failures b
 seconds and only reads pages, so it never submits a form. Pass an address
 (`node scripts/check-links.mjs http://localhost:3000`) to check a server that is already running.
 
+## Checking pages in the browser
+
+`scripts/browser-check/` checks every page in a real browser: layout at each width and axe (`pages.neo.js`), a Tab
+and Shift+Tab walk of every stop (`keyboard.neo.js`), and the menus, day choices, contact form, redirects, anchors and
+the page without scripts (`behavior.neo.js`). They run inside BrowserOS neo's `run` tool; each file starts with the
+input it takes. With `npm run dev` up, start the helper that serves them and saves what they find:
+
+```bash
+node scripts/browser-check/server.mjs <path to axe.min.js> <evidence folder>
+```
+
+In `run`, open a page of the site, fetch the script from `http://localhost:5399/`, and call it as an async function of
+`browser` and `input`. The form checks submit only on localhost, and only while the page says that nothing is sent.
+
 ## Google Analytics
 
 Analytics is built in but only activates when you set a GA4 Measurement ID.

@@ -206,7 +206,7 @@ export default async function MyLittleParisPage({ params }: { params: Promise<{ 
 								alt={shot.alt}
 								width={1400}
 								height={950}
-								label={`View ${shot.label.toLowerCase()} homepage screenshot full size (opens in a new tab)`}
+								subject={`${shot.label.toLowerCase()} homepage`}
 								sizes="(min-width: 850px) 43vw, 100vw"
 								hint="View full-size screenshot"
 							>
@@ -278,7 +278,7 @@ export default async function MyLittleParisPage({ params }: { params: Promise<{ 
 						alt="Customer-supplied September 1 email showing 2.6K active users up 692.17%, 2.6K new users up 675%, and 17.7K events up 700.23%"
 						width={945}
 						height={2048}
-						label="View the original September 1 email report (new tab)"
+						subject="the original September 1 email report"
 						sizes="320px"
 					>
 						Original customer-supplied email screenshot. Select to view full size.
@@ -320,7 +320,7 @@ export default async function MyLittleParisPage({ params }: { params: Promise<{ 
 							alt={shot.alt}
 							width={shot.width}
 							height={shot.height}
-							label={`Open full-size screenshot: ${shot.title} (new tab)`}
+							subject={shot.title}
 							sizes="(min-width: 850px) 43vw, 100vw"
 							hint="Select image to view full size"
 						>

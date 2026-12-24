@@ -112,6 +112,10 @@ body {
   pre {
     border-radius: 3px;
   }
+  /* Only one that scrolls sideways takes focus (ScrollFocus). */
+  table, pre {
+    @apply focus-ring-light;
+  }
   /* A wide table scrolls inside the column instead of widening the page. */
   table {
     display: block;

@@ -96,7 +96,7 @@ function ComparisonShot({ shot }: { shot: Shot }) {
 				alt={shot.alt}
 				width={1400}
 				height={950}
-				label={`View ${shot.label.toLowerCase()} screenshot full size (opens in a new tab)`}
+				subject={shot.label.toLowerCase()}
 				sizes="(min-width: 850px) 43vw, 100vw"
 				hint="View full-size screenshot"
 			>

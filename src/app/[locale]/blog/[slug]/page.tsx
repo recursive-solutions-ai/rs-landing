@@ -13,9 +13,10 @@ import {
 import { BlogContent } from '@growth-engine/sdk-client/components'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { TopicLinks } from '@/components/blog/TopicLinks'
-import { ArticleHeader, COLUMN } from '@/components/site/ArticleHeader'
+import { ArticleBody } from '@/components/site/ArticleBody'
+import { ArticleHeader } from '@/components/site/ArticleHeader'
 import { ClosingSection } from '@/components/site/ClosingSection'
-import { PageFrame, SECTION, TEXT_LINK } from '@/components/site/blocks'
+import { PageFrame, TEXT_LINK } from '@/components/site/blocks'
 import { ContentImage } from '@/components/ui/ContentImage'
 import { CONTENT_IMAGE_SIZES, optimizeContentImages } from '@/lib/optimize-content-images'
 import { getDictionary, t } from '@/i18n'
@@ -128,44 +129,42 @@ export default async function BlogPostPage({
 					</Link>
 				</ArticleHeader>
 
-				<div className={SECTION}>
-					<div className={`${COLUMN} article-body`}>
-						{post.heroImageUrl && (
-							<figure className="relative mb-10 aspect-video overflow-hidden rounded-[3px] bg-base-200">
-								{/* LCP image: fills the reading column */}
-								<ContentImage
-									src={post.heroImageUrl}
-									alt=""
-									fill
-									sizes={CONTENT_IMAGE_SIZES}
-									loading="eager"
-									fetchPriority="high"
-									className="object-cover"
-								/>
-							</figure>
-						)}
+				<ArticleBody>
+					{post.heroImageUrl && (
+						<figure className="relative mb-10 aspect-video overflow-hidden rounded-[3px] bg-base-200">
+							{/* LCP image: fills the reading column */}
+							<ContentImage
+								src={post.heroImageUrl}
+								alt=""
+								fill
+								sizes={CONTENT_IMAGE_SIZES}
+								loading="eager"
+								fetchPriority="high"
+								className="object-cover"
+							/>
+						</figure>
+					)}
 
-						{/* html carries the next/image-optimized body; post.content stays
-						    untouched so JSON-LD (FAQ, word count, images) is unchanged. */}
-						<BlogContent
-							html={optimizeContentImages(content)}
-							post={{
-								...post,
-								content,
-								keywords: normalizeBlogKeywords(post.keywords),
-							}}
-							author={author ?? undefined}
-							business={business ?? undefined}
-						/>
-						<TopicLinks
-							topics={topics}
-							locale={locale}
-							label={t(dict, 'blog.filed.under')}
-							showCounts={false}
-							className="mt-12"
-						/>
-					</div>
-				</div>
+					{/* html carries the next/image-optimized body; post.content stays
+					    untouched so JSON-LD (FAQ, word count, images) is unchanged. */}
+					<BlogContent
+						html={optimizeContentImages(content)}
+						post={{
+							...post,
+							content,
+							keywords: normalizeBlogKeywords(post.keywords),
+						}}
+						author={author ?? undefined}
+						business={business ?? undefined}
+					/>
+					<TopicLinks
+						topics={topics}
+						locale={locale}
+						label={t(dict, 'blog.filed.under')}
+						showCounts={false}
+						className="mt-12"
+					/>
+				</ArticleBody>
 			</article>
 
 			{/* One row only: three cards fill the grid's three columns. */}

@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 12
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Every page in the brief's site map checked at 320, 390, 768 and 1440px: no horizontal scroll, header one row, no overlapping or clipped text
 - [ ] axe: no violations on any page at any width

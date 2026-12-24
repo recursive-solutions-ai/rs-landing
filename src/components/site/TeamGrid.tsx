@@ -58,7 +58,7 @@ export function TeamProfiles() {
 				>
 					<TeamPhoto person={person} />
 					<div className="min-w-0">
-						<h2 className={H3_SMALL}>{person.fullName}</h2>
+						<h2 className={`${H3_SMALL} max-[359.98px]:text-xl`}>{person.fullName}</h2>
 						<p className="mt-1 font-bold text-primary">{person.role}</p>
 						{person.bio ? <p className="mt-3 max-w-[52ch]">{person.bio}</p> : null}
 					</div>

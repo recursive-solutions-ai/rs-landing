@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { FIGURE, H3, H3_SMALL, INLINE_LINK, SHELL, SPLIT } from "@/components/site/blocks"
+import { ScrollFocus } from "@/components/site/ScrollFocus"
 
 // The pieces a case study's story is built from. Headings step down from
 // `StorySection` (h2) through `STORY_H3` to `STORY_H4`; no labels above them.
@@ -151,7 +152,7 @@ export function Screenshot({
 	alt,
 	width,
 	height,
-	label,
+	subject,
 	sizes,
 	hint,
 	children,
@@ -160,8 +161,8 @@ export function Screenshot({
 	alt: string
 	width: number
 	height: number
-	/** What the link does, for screen readers. */
-	label: string
+	/** What the screenshot shows, for screen readers. */
+	subject: string
 	sizes: string
 	/** Visible text under the image, inside the link. */
 	hint?: string
@@ -174,7 +175,8 @@ export function Screenshot({
 				href={src}
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label={label}
+				// Starts with the words on screen, so voice control finds the link by them.
+				aria-label={`${hint ?? "View full-size screenshot"}: ${subject} (opens in a new tab)`}
 				className="block overflow-hidden rounded-[3px] border border-base-300 bg-white text-primary hover:border-primary hover:text-base-content focus-ring-light"
 			>
 				<Image src={src} alt={alt} width={width} height={height} sizes={sizes} className="h-auto w-full" />
@@ -224,8 +226,8 @@ export function BeforeAfterTable({
 }) {
 	const cell = "py-4 pr-4 align-top last:pr-0"
 	return (
-		<div className="mt-9 overflow-x-auto">
-			<table className="w-full text-left">
+		<ScrollFocus role="group" aria-label={caption ?? "Before and after"} className="mt-9 overflow-x-auto focus-ring-light">
+			<table className="w-full text-left max-[359.98px]:text-sm">
 				{caption ? <caption className="pb-4 text-left font-bold">{caption}</caption> : null}
 				<thead>
 					<tr className="border-b border-base-content/40 text-base-content/80">
@@ -248,7 +250,7 @@ export function BeforeAfterTable({
 					))}
 				</tbody>
 			</table>
-		</div>
+		</ScrollFocus>
 	)
 }
 
