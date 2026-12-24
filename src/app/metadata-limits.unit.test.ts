@@ -25,9 +25,6 @@ const pages: Array<[string, () => Promise<MetaModule>]> = [
 	['privacy', () => import('./[locale]/privacy/layout')],
 	['legal', () => import('./[locale]/legal/layout')],
 	['cookies', () => import('./[locale]/cookies/layout')],
-	['use-case livecase', () => import('./[locale]/use-cases/livecase/page')],
-	['use-case mantle-tax', () => import('./[locale]/use-cases/mantle-tax/page')],
-	['use-case my-little-paris', () => import('./[locale]/use-cases/my-little-paris/page')],
 	['use-case roadmap-tax', () => import('./[locale]/use-cases/roadmap-tax/page')],
 ]
 
@@ -46,6 +43,10 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/industries/consultants', () => import('./[locale]/industries/consultants/page')],
 	['/industries/contractors', () => import('./[locale]/industries/contractors/page')],
 	['/industries/startups', () => import('./[locale]/industries/startups/page')],
+	['/our-work', () => import('./[locale]/our-work/page')],
+	['/use-cases/livecase', () => import('./[locale]/use-cases/livecase/page')],
+	['/use-cases/my-little-paris', () => import('./[locale]/use-cases/my-little-paris/page')],
+	['/use-cases/mantle-tax', () => import('./[locale]/use-cases/mantle-tax/page')],
 ]
 
 // Preview-only pages that are deleted before launch: noindex whatever the switch says.

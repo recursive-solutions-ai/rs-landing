@@ -20,7 +20,7 @@ export function robotsFor(path: string): Metadata['robots'] {
 export function canonicalMetadata(
 	path: string,
 	locale: string,
-	opts?: { title?: string; description?: string },
+	opts?: { title?: string; description?: string; type?: 'article' },
 ): Metadata {
 	const social = socialImageMetadata(opts?.title)
 	const robots = robotsFor(path)
@@ -39,6 +39,7 @@ export function canonicalMetadata(
 						...(opts?.title ? { title: opts.title } : {}),
 						...(opts?.description ? { description: opts.description } : {}),
 						url: buildUrl(path, locale),
+						...(opts?.type ? { type: opts.type } : {}),
 					},
 				}
 			: {}),

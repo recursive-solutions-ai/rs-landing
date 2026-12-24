@@ -9,7 +9,7 @@ export function PageIntro({
 	image,
 }: {
 	heading: string
-	body: string
+	body?: string
 	/** Button under the copy. */
 	action?: React.ReactNode
 	image?: { src: StaticImageData; alt: string }
@@ -23,7 +23,7 @@ export function PageIntro({
 					<h1 id="page-intro-h" className={`${H1} max-w-[19ch]`}>
 						{heading}
 					</h1>
-					<p className={`${LEAD} mt-6 text-neutral-content/90`}>{body}</p>
+					{body ? <p className={`${LEAD} mt-6 text-neutral-content/90`}>{body}</p> : null}
 					{action ? <div className="mt-8">{action}</div> : null}
 				</div>
 				{image ? (

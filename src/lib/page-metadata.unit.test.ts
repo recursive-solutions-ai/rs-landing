@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { robotsFor } from './page-metadata'
+import { canonicalMetadata, robotsFor } from './page-metadata'
 
 const indexing = vi.hoisted(() => ({ on: false }))
 vi.mock('./indexing-switch', () => ({
@@ -26,5 +26,17 @@ describe('robotsFor', () => {
 	it('never touches a blog post, which stays indexable', () => {
 		expect(robotsFor('/blog/my-post')).toBeUndefined()
 		expect(robotsFor('/blog/topic')).toBeUndefined()
+	})
+})
+
+describe('canonicalMetadata', () => {
+	const words = { title: 'A page title', description: 'A page description' }
+
+	it('marks a page as an article in its link preview only when asked', () => {
+		expect(canonicalMetadata('/use-cases/livecase', 'en', { ...words, type: 'article' }).openGraph).toMatchObject({
+			...words,
+			type: 'article',
+		})
+		expect(canonicalMetadata('/our-work', 'en', words).openGraph).not.toHaveProperty('type')
 	})
 })

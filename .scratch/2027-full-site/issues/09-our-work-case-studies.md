@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/our-work` matches brief section 8: heading and four cards in order, each linked
 - [ ] LiveCase: story and numbers unchanged; the "Powered by Lucy" block is replaced by the closing section. The remaining Lucy mention in its intro is reworded with the smallest possible edit and quoted in the report for Jake

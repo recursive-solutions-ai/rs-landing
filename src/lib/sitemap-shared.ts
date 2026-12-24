@@ -26,6 +26,10 @@ export const PAGES_2027: readonly string[] = [
 	'/industries/consultants',
 	'/industries/contractors',
 	'/industries/startups',
+	'/our-work',
+	'/use-cases/livecase',
+	'/use-cases/my-little-paris',
+	'/use-cases/mantle-tax',
 	'/blog',
 	'/contact',
 ]
@@ -35,10 +39,7 @@ export const TOPIC_PATH_2027 = '/blog/topic/'
 
 /** Pages still in the old design: always indexable and listed. */
 export const STATIC_PAGES = [
-	'/use-cases/my-little-paris',
 	'/use-cases/roadmap-tax',
-	'/use-cases/mantle-tax',
-	'/use-cases/livecase',
 	'/free-seo-geo-review',
 	'/how-lucy-works',
 	'/privacy',

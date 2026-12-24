@@ -18,12 +18,16 @@ export const H1 = "text-[clamp(2.25rem,5.3vw,5.625rem)] font-semibold leading-[1
 export const H2 = "text-[clamp(2.25rem,4.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance"
 export const H3 = "text-[clamp(1.75rem,2.7vw,2.875rem)] font-semibold leading-tight tracking-[-0.04em]"
 export const H3_SMALL = "text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-tight tracking-[-0.03em]"
+/** A large result figure. */
+export const FIGURE = "text-[clamp(2.625rem,4.5vw,5.125rem)] font-semibold leading-none tracking-[-0.05em] text-primary"
 /** The serif italic half of a heading. */
 export const EM = "font-display font-normal italic"
 /** The line under a heading. */
 export const LEAD = "max-w-[52ch] text-lg"
 
 export const CARD_GRID = "grid gap-8 min-[850px]:grid-cols-3 min-[850px]:gap-[22px]"
+/** Two cards to a row from 850px. */
+export const CARD_GRID_2 = "grid gap-x-[22px] gap-y-12 min-[850px]:grid-cols-2"
 export const CARD = "flex min-w-0 flex-col border-t border-base-300 pt-4"
 
 const BUTTON_BASE = "inline-flex min-h-11 max-w-full items-center rounded-[5px] bg-accent px-5 font-bold text-accent-content"

@@ -100,6 +100,10 @@ describe('buildStaticEntries', () => {
 				'/industries/consultants',
 				'/industries/contractors',
 				'/industries/startups',
+				'/our-work',
+				'/use-cases/livecase',
+				'/use-cases/my-little-paris',
+				'/use-cases/mantle-tax',
 				...before,
 			]),
 		)
