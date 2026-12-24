@@ -55,14 +55,14 @@ describe('the saved cookie choice', () => {
 		full = true
 		store.chooseConsent('essential')
 		expect(store.readChoice()).toBe('essential')
-		// The next page load reads this: nothing saved, so analytics stays off and the visitor is asked again.
+		// The next page load reads this: nothing saved, so the visitor sees the notice again.
 		expect(saved.has(CONSENT_KEY)).toBe(false)
 		expect(console.warn).toHaveBeenCalledOnce()
 	})
 
-	it('holds the choice for this page view when storage is blocked', () => {
+	it('reads as opted out when storage is blocked, and holds a choice for this page view', () => {
 		blocked = true
-		expect(store.readChoice()).toBeNull()
+		expect(store.readChoice()).toBe('essential')
 		store.chooseConsent('all')
 		expect(store.readChoice()).toBe('all')
 		store.chooseConsent('essential')

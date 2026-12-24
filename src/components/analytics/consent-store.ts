@@ -26,12 +26,13 @@ export function subscribe(listener: () => void) {
 	}
 }
 
+/** With storage blocked an opt-out could not be remembered, so it reads as one and analytics stays off. */
 export function readChoice(): string | null {
 	if (unsaved) return unsaved
 	try {
 		return localStorage.getItem(CONSENT_KEY)
 	} catch {
-		return null
+		return 'essential' satisfies ConsentChoice
 	}
 }
 
@@ -42,7 +43,7 @@ export function chooseConsent(choice: ConsentChoice) {
 	} catch (error) {
 		console.warn('[consent] The browser did not store the cookie choice; it holds for this page view only.', error)
 		unsaved = choice
-		// The older choice must not come back on the next page: a full store still allows a removal, and the visitor is asked again.
+		// The older choice must not come back on the next page: a full store still allows a removal, and the visitor sees the notice again.
 		try {
 			localStorage.removeItem(CONSENT_KEY)
 		} catch {
@@ -58,9 +59,14 @@ export function reopenConsent() {
 	changed()
 }
 
+/** Global Privacy Control, a browser setting that says "do not track or share". */
+const readPrivacySignal = () => (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+
 /** The server and the first browser render know no choice, so pages stay static and the bar never flashes. */
 export function useConsent(): ConsentState & { reopened: boolean } {
 	const stored = useSyncExternalStore<string | null | undefined>(subscribe, readChoice, () => undefined)
 	const isReopened = useSyncExternalStore(subscribe, () => reopened, () => false)
-	return { ...consentState({ measurementId: GA_ID, stored, reopened: isReopened }), reopened: isReopened }
+	const privacySignal = useSyncExternalStore(subscribe, readPrivacySignal, () => false)
+
+	return { ...consentState({ measurementId: GA_ID, stored, privacySignal, reopened: isReopened }), reopened: isReopened }
 }

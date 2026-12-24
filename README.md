@@ -140,8 +140,9 @@ If this variable is not set, no analytics scripts are loaded — zero overhead.
 
 ### Cookie consent
 
-With an ID set, nothing loads from Google until the visitor chooses "Approve all" in the cookie bar. "Cookie settings" in
-the footer reopens the bar. Without an ID, neither shows. To see them locally, use a made-up ID so no real property
+With an ID set, analytics runs from the first page and visitors see a notice with an X. "Cookie settings" in the footer
+opens two choices, "Approve all" and "Essential only"; the second turns analytics off and deletes its cookies. A browser
+that sends Global Privacy Control, or blocks storage, gets no notice and no analytics. Without an ID, neither shows. To see them locally, use a made-up ID so no real property
 receives data:
 
 ```bash
@@ -151,16 +152,16 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=G-TEST npm run dev
 The rules are in `src/lib/analytics-consent.ts`.
 
 The same choice covers the Growth Engine SDK's own recording of clicks on email links (table `contact_clicks` in our
-database). It is on only after "Approve all", so without an ID it is always off.
+database). It is on only while analytics is, so without an ID it is always off.
 
 ### Built-in events
 
-Two events are sent without further code, on top of the standard GA4 ones, and only for visitors who have approved
-analytics:
+Two events are sent without further code, on top of the standard GA4 ones, and only for visitors whose
+analytics is on:
 
 | Event | Trigger | Description |
 |-------|---------|-------------|
-| `contact_view` | A visitor who has approved analytics opens the contact page, or approves while on it | Sent once per visit to the page, by `TrackView` |
+| `contact_view` | A visitor whose analytics is on opens the contact page, or turns it on while there | Sent once per visit to the page, by `TrackView` |
 | `generate_lead` | A form is sent and accepted, or an email link is clicked | Sent by the Growth Engine SDK, with the form or link type |
 
 Clicks on the "Talk to our team" button are not tracked.
@@ -184,7 +185,7 @@ async function handleSubmit(data: FormData) {
 trackEvent('newsletter_signup', { source: 'footer' })
 ```
 
-`trackEvent` is safe to call even when GA is not configured — it does nothing if the GA script hasn't loaded, which includes every visitor who has not approved analytics.
+`trackEvent` is safe to call even when GA is not configured — it does nothing if the GA script hasn't loaded, which includes every visitor whose analytics is off.
 
 ### Viewing events in Google Analytics
 

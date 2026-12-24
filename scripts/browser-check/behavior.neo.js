@@ -376,7 +376,7 @@ const checks = {
 			// The browser tool hands back a null as undefined.
 			const t = { page, read: async (fn, arg) => (await page.evaluateInPage(fn, arg)).value ?? null }
 			t.go = async (to) => {
-				if ((await t.read(() => localStorage.getItem('cookie-consent'))) === 'all') throw new Error('"all" is saved, so the next page would contact Google')
+				if ((await t.read(() => localStorage.getItem('cookie-consent'))) !== 'essential') throw new Error('analytics is on by default, so the next page would contact Google')
 				await page.goto(base + to)
 				if (!(await t.read(prepare))) throw new Error('the page does not refuse outside addresses')
 			}
@@ -403,7 +403,7 @@ const checks = {
 				return t.state()
 			}
 			t.choose = async (label) => {
-				if (!(await t.state()).bar) await t.read(() => document.querySelector('#cookie-settings').click())
+				if (!(await t.read(() => document.querySelector('#cookie-consent')?.textContent.includes('Approve all') ?? false))) await t.read(() => document.querySelector('#cookie-settings').click())
 				await t.read((label) => [...document.querySelectorAll('#cookie-consent button')].find((button) => button.textContent === label).focus(), label)
 				await page.press('Enter')
 				return t.state()
@@ -415,7 +415,7 @@ const checks = {
 		const saved = await t.read(() => localStorage.getItem('cookie-consent'))
 		try {
 			await t.read(() => {
-				localStorage.removeItem('cookie-consent')
+				localStorage.setItem('cookie-consent', 'essential')
 				document.cookie = '_ga=left-over; path=/'
 			})
 			await t.start()
@@ -423,21 +423,26 @@ const checks = {
 			await other.start()
 
 			let now = await t.email()
-			check('no choice: the bar and Cookie settings show', now.bar && now.settings, now)
-			check('no choice: no Google script or contact_view, and an old _ga cookie is deleted', !now.script && now.off && !now.views && !now.cookies, now)
-			check('no choice: an email click is not recorded and makes no ID', !now.clicks && !now.session, now)
+			check('opted out: no bar, Cookie settings shows', !now.bar && now.settings, now)
+			check('opted out: no Google script or contact_view, and an old _ga cookie is deleted', !now.script && now.off && !now.views && !now.cookies, now)
+			check('opted out: an email click is not recorded and makes no ID', !now.clicks && !now.session, now)
 
-			await t.choose('Essential only')
-			now = await t.email()
-			check('Essential only: the bar closes, no Google script or contact_view', !now.bar && !now.script && now.off && !now.views, now)
-			check('Essential only: an email click is not recorded and makes no ID', !now.clicks && !now.session, now)
-
-			now = await t.choose('Approve all')
-			check('Approve all: Google\'s script is asked for and contact_view is queued once', now.script && !now.off && now.views === 1, now)
-			check('Approve all: nothing is recorded before a click', !now.clicks && !now.session, now)
+			// A first visit, reached without a page load so that outside addresses are already refused.
+			await t.read(() => {
+				localStorage.removeItem('cookie-consent')
+				dispatchEvent(new StorageEvent('storage', { key: 'cookie-consent' }))
+			})
+			now = await t.state()
+			check('first visit: the notice shows, Google\'s script is asked for and contact_view is queued once', now.bar && now.script && !now.off && now.views === 1, now)
+			check('first visit: the notice has one button, the X', (await t.read(() => [...document.querySelectorAll('#cookie-consent button')].map((button) => button.ariaLabel).join())) === 'Close cookie notice')
+			await t.read(() => document.querySelector('#cookie-consent button').focus())
+			await t.page.press('Enter')
+			now = await t.state()
+			check('X: the notice closes and analytics stays on', !now.bar && now.script && !now.off && (await t.read(() => localStorage.getItem('cookie-consent'))) === 'dismissed', now)
+			check('X: nothing is recorded before a click', !now.clicks && !now.session, now)
 			now = await t.email()
 			const click = await t.read(() => ({ ...window.consentCheck.clicks[0], kept: sessionStorage.getItem('rs_contact_session') }))
-			check('Approve all: an email click is recorded once, with the ID kept in this tab', now.clicks === 1 && click.kept && click.kind === 'email' && click.pagePath === '/contact' && click.sessionId === click.kept, click)
+			check('X: an email click is recorded once, with the ID kept in this tab', now.clicks === 1 && click.kept && click.kind === 'email' && click.pagePath === '/contact' && click.sessionId === click.kept, click)
 
 			await t.read(() => void (document.cookie = '_ga=set-by-google; path=/'))
 			now = await t.choose('Essential only')
@@ -468,9 +473,6 @@ const checks = {
 			})
 			now = await t.choose('Essential only')
 			check('withdrawing while storage is full: off, and the old "all" is not kept', now.off && !now.session && (await t.read(() => localStorage.getItem('cookie-consent'))) === null, now)
-			await t.go('/contact')
-			now = await t.email()
-			check('then the next page asks again and records nothing', now.bar && !now.script && !now.clicks && !now.session, now)
 		} finally {
 			await t.read((saved) => {
 				if (saved === null) localStorage.removeItem('cookie-consent')

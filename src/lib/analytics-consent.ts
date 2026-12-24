@@ -2,7 +2,8 @@
  * What a visitor's cookie choice means. Pure: the browser parts are in
  * `components/analytics/consent-store.ts`.
  */
-export type ConsentChoice = 'all' | 'essential'
+/** `dismissed` is the notice closed with its X: analytics stays on, but it is not an approval. */
+export type ConsentChoice = 'all' | 'essential' | 'dismissed'
 
 /** The localStorage key holding the choice. The cookie policy names it. */
 export const CONSENT_KEY = 'cookie-consent'
@@ -13,25 +14,32 @@ export const CLICK_SESSION_KEY = 'rs_contact_session'
 export interface ConsentState {
 	/** Whether analytics may run and email-link clicks may be recorded. Null while there is nothing to decide: no analytics ID, or the choice is not read yet. */
 	analytics: boolean | null
-	barOpen: boolean
+	/** What the bar shows: the notice, the two equal choices that Cookie settings opens, or nothing. */
+	bar: 'choices' | 'notice' | null
 }
 
 /**
  * `stored` is undefined until the browser has read it (the server never can), and null when
- * nothing is saved. Only a saved "all" allows analytics; anything unknown asks again.
+ * nothing is saved. Analytics runs until the visitor chooses "Essential only". `privacySignal` is
+ * the browser's Global Privacy Control, which opts out unless the visitor chose "Approve all".
  */
 export function consentState({
 	measurementId,
 	stored,
+	privacySignal,
 	reopened,
 }: {
 	measurementId: string | undefined
 	stored: string | null | undefined
+	privacySignal: boolean
 	reopened: boolean
 }): ConsentState {
-	if (!measurementId || stored === undefined) return { analytics: null, barOpen: false }
-	const chosen = stored === ('all' satisfies ConsentChoice) || stored === ('essential' satisfies ConsentChoice)
-	return { analytics: stored === ('all' satisfies ConsentChoice), barOpen: !chosen || reopened }
+	if (!measurementId || stored === undefined) return { analytics: null, bar: null }
+	const is = (choice: ConsentChoice) => stored === choice
+	const analytics = is('all') || (!is('essential') && !privacySignal)
+	if (reopened) return { analytics, bar: 'choices' }
+	const answered = is('all') || is('essential') || is('dismissed')
+	return { analytics, bar: answered || privacySignal ? null : 'notice' }
 }
 
 /**

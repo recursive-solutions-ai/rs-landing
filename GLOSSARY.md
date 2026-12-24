@@ -22,5 +22,5 @@ The three services always appear in this order.
 - **Industry page**: the page for one kind of business (`/industries/...`): heading, line, a three-step example, what we set up, common questions, closing section.
 - **Demo mode**: how the contact form runs everywhere but the live site: it checks the entries and shows the result, but sends nothing. The opposite is **live mode** (`src/lib/contact-form-mode.ts`).
 - **Site rules**: the wording the site must not carry (Lucy, arrows on links, "book a call" and others), held by a test with a short list of exceptions (`src/lib/site-rules.unit.test.ts`).
-- **Consent bar**: the bar at the bottom of the page that asks before analytics loads or email-link clicks are recorded: "Approve all" or "Essential only". **Cookie settings** in the footer reopens it (`src/lib/analytics-consent.ts`).
+- **Consent bar**: the bar at the bottom of the page about analytics and email-link click recording. On a first visit it is the **cookie notice**: analytics is on, and an X closes it. **Cookie settings** in the footer opens it with two choices, "Approve all" and "Essential only" (`src/lib/analytics-consent.ts`).
 - **Closing section**: the full-width, centered "What would you take off your plate?" block that ends a page, with one "Talk to our team" button (`src/components/site/ClosingSection.tsx`). Never *closing band*.

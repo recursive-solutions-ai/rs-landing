@@ -37,7 +37,7 @@ export function startAnalytics(id: string) {
 
 type Analytics = ConsentState['analytics']
 
-/** Google's script, or null while the visitor has not approved it. */
+/** Google's script, or null while analytics may not run. */
 export function analyticsScript(analytics: Analytics, id: string | undefined): string | null {
 	return analytics ? `https://www.googletagmanager.com/gtag/js?id=${id}` : null
 }
@@ -55,7 +55,7 @@ export function applyChoice(analytics: Analytics, id: string) {
 	}
 }
 
-/** Call it with every choice: it sends `event` the first time analytics is approved, and never again. */
+/** Call it with every choice: it sends `event` the first time analytics may run, and never again. */
 export function sendOnceApproved(event: EventName, id: string | undefined) {
 	let sent = false
 	return (analytics: Analytics) => {
@@ -66,7 +66,7 @@ export function sendOnceApproved(event: EventName, id: string | undefined) {
 	}
 }
 
-/** Loads Google Analytics only once the visitor has approved it, and stops it when they change their mind. */
+/** Loads Google Analytics only unless the visitor has opted out, and stops it when they do. */
 export function GoogleAnalytics() {
 	const { analytics } = useConsent()
 
@@ -76,7 +76,7 @@ export function GoogleAnalytics() {
 	return src && <Script src={src} strategy="afterInteractive" />
 }
 
-/** Sends `event` once per visit to the page it is on, when the visitor has approved analytics or as soon as they do. */
+/** Sends `event` once per visit to the page it is on, when analytics may run or as soon as it may. */
 export function TrackView({ event }: { event: EventName }) {
 	const { analytics } = useConsent()
 	const [send] = useState(() => sendOnceApproved(event, GA_ID))

@@ -7,7 +7,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 	const dict = await getDictionary(locale)
 
 	return (
-		<LegalDocument title={t(dict, 'page.privacy.policy')} updated="November 4, 2026">
+		<LegalDocument title={t(dict, 'page.privacy.policy')} updated="December 24, 2026">
 			<p>
 				This Privacy Policy describes how Recursive Solutions collects, uses,
 				stores, and protects your personal information when you visit our
@@ -150,11 +150,11 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 				<ul>
 					<li>
 						<strong>Consent:</strong> when you voluntarily submit information
-						through our contact form or accept analytics cookies
+						through our contact form or approve analytics cookies in Cookie settings
 					</li>
 					<li>
 						<strong>Legitimate interest:</strong> to operate and improve our
-						website and services
+						website and services, including analytics unless you opt out
 					</li>
 					<li>
 						<strong>Legal obligation:</strong> when required to comply with

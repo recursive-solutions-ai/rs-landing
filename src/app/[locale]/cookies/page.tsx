@@ -71,12 +71,11 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 				<h3>Analytics cookies</h3>
 				<p>
 					These cookies help us understand how visitors interact with the website
-					by collecting anonymous usage data. They are only set if you consent to
-					analytics.
+					by collecting usage data. They are set when you visit, unless you opt out
+					through Cookie settings in the footer.
 				</p>
 				<p>
-					If you choose &quot;Approve all&quot;, we also record clicks on email
-					links: the link, the page, the time and a random ID.
+					While analytics is on, we also record clicks on email links: the link, the page, the time and a random ID.
 				</p>
 				<CookieTable
 					rows={[
@@ -114,7 +113,8 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 				<ul>
 					<li>
 						<strong>Cookie settings:</strong> you can change your choice at any
-						time through Cookie settings in the footer.
+						time through Cookie settings in the footer. To opt out of analytics,
+						choose &quot;Essential only&quot; there.
 					</li>
 					<li>
 						<strong>Browser settings:</strong> most browsers allow you to view,
@@ -137,7 +137,11 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 			</section>
 
 			<section>
-				<h2>5. Do Not Track</h2>
+				<h2>5. Browser Privacy Signals</h2>
+				<p>
+					If your browser sends a Global Privacy Control (GPC) signal, we treat it as
+					opting out of analytics unless you choose &quot;Approve all&quot;.
+				</p>
 				<p>
 					Some browsers offer a &quot;Do Not Track&quot; (DNT) setting. There is currently
 					no industry standard for how websites should respond to DNT signals. We
