@@ -8,9 +8,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params
 	return canonicalMetadata('/contact', locale, {
-		title: 'Contact | Recursive Solutions',
-		description:
-			'Tell us about one task that keeps landing back on your desk. Send a short inquiry and Jake will follow up by email.',
+		title: 'Talk to Our Team: Recursive Solutions',
+		description: 'Tell us what\u2019s on your plate. Our team replies within one business day.',
 	})
 }
 

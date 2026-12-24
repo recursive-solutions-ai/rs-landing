@@ -1,6 +1,7 @@
 import { GrowthEngineHandler } from '@growth-engine/sdk-server'
+import { guardForms } from '@/lib/forms-route'
 
-export const { GET, POST } = GrowthEngineHandler({
+const handler = GrowthEngineHandler({
 	brainApiUrl: process.env.BRAIN_API_URL!,
 	brainApiKey: process.env.BRAIN_API_KEY!,
 	tursoUrl: process.env.TURSO_DATABASE_URL!,
@@ -11,3 +12,6 @@ export const { GET, POST } = GrowthEngineHandler({
 	// leaving it true would report a blog of orphans as healthy.
 	structuralLinks: true,
 })
+
+export const GET = guardForms(handler.GET)
+export const POST = guardForms(handler.POST)

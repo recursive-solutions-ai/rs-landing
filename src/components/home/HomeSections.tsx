@@ -2,9 +2,9 @@ import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { ClosingSection } from "@/components/site/ClosingSection"
 import { ResultFigure } from "@/components/site/ResultFigure"
+import { TeamGrid } from "@/components/site/TeamGrid"
 import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, LEAD, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
 import { CASE_STUDIES } from "@/data/case-studies"
-import { TEAM } from "@/data/team"
 import { localizedPath } from "@/lib/i18n-utils"
 import { DayExampleSwitcher } from "./DayExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
@@ -274,31 +274,7 @@ function Team({ locale }: { locale: string }) {
 				<h2 id="home-team-h" className={`${H2} mb-9`}>
 					More capacity. <em className={EM}>Less overhead.</em>
 				</h2>
-				<ul className="grid max-w-[440px] grid-cols-2 gap-x-6 gap-y-8 text-center">
-					{TEAM.map((person) => (
-						<li key={person.name} className="flex min-w-0 flex-col items-center">
-							{person.photo ? (
-								<Image
-									src={person.photo}
-									alt=""
-									width={180}
-									height={180}
-									sizes="180px"
-									className="aspect-square w-full max-w-[180px] rounded-full object-cover"
-								/>
-							) : (
-								<span
-									aria-hidden="true"
-									className="grid aspect-square w-full max-w-[180px] place-items-center rounded-full bg-primary text-4xl font-bold text-secondary"
-								>
-									{person.initials}
-								</span>
-							)}
-							<p className="mt-2 font-bold leading-tight">{person.name}</p>
-							<p className="text-sm">{person.role}</p>
-						</li>
-					))}
-				</ul>
+				<TeamGrid />
 			</div>
 			<div className="min-w-0 min-[850px]:pt-8">
 				<p className="mb-4 max-w-[52ch] text-lg">

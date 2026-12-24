@@ -31,6 +31,7 @@ function getEnvVars(): EnvVar[] {
 		// Optional
 		{ name: 'SITE_URL', value: process.env.SITE_URL, description: 'Public site URL — REQUIRED in production: canonicals, OG urls, robots, and the sitemap all bake from it (falls back to the Vercel production URL, then localhost)', required: false },
 		{ name: 'NEXT_PUBLIC_GA_MEASUREMENT_ID', value: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, description: 'Google Analytics measurement ID', required: false },
+		{ name: 'CONTACT_FORM_MODE', value: process.env.CONTACT_FORM_MODE, description: 'Set to "live" to make the contact form send outside Vercel production (see .env.example)', required: false },
 		{ name: 'DEFAULT_LANGUAGE', value: process.env.DEFAULT_LANGUAGE, description: 'Default language code (defaults to "en")', required: false },
 		{ name: 'ADDITIONAL_LANGUAGES', value: process.env.ADDITIONAL_LANGUAGES, description: 'Comma-separated additional language codes', required: false },
 	]

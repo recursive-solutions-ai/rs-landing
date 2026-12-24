@@ -45,8 +45,6 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 // Preview-only pages that are deleted before launch: noindex whatever the switch says.
 const neverIndexedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['coming-soon placeholder', () => import('./[locale]/coming-soon/page')],
-	['estimate-follow-up', () => import('./[locale]/estimate-follow-up/page')],
-	['referral-review', () => import('./[locale]/referral-review/page')],
 ]
 
 // Titles the December 23 brief gives word for word that run past 60 characters. The

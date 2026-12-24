@@ -1,37 +1,50 @@
-import { ContactInquiryForm } from "@/components/contact/ContactInquiryForm"
-import { InquiryPageFrame } from "@/components/inquiry/InquiryPageFrame"
-import { LEAD, TEXT_LINK } from "@/components/site/blocks"
-import { contactContextFromParams } from "@/lib/inquiry"
+import { ContactForm, ContactFormUnavailable } from "@/components/contact/ContactForm"
+import { TeamGrid } from "@/components/site/TeamGrid"
+import { EM, H1, LEAD, PageFrame, SECTION, SPLIT } from "@/components/site/blocks"
+import { contactFormMode } from "@/lib/contact-form-mode"
+import { getContactForm, getContactFormFixture } from "@/lib/forms-server"
 
-// 2027 Contact (V5.4 prototype copy). The form runs in the inquiry module's
-// mode (preview unless switched): nothing here calls Lucy or the Growth Engine.
+// Contact, worded as section 5 of the December 23 brief. The questions come from
+// Lucy on every request, so an edit there shows without a deploy.
+export const dynamic = "force-dynamic"
+
+// Read when the module loads, so a bad CONTACT_FORM_MODE fails the build, not a visitor.
+const MODE = contactFormMode()
 
 export default async function ContactPage({
 	searchParams,
 }: {
 	searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-	// Read on the server from the URL, so the preselection renders without
-	// JavaScript and survives reload, back and forward.
-	const context = contactContextFromParams(await searchParams)
+	// Development only: `/contact?form-fixture=1` shows a sample form, and never sends it.
+	const fixture = "form-fixture" in (await searchParams) ? await getContactFormFixture() : null
+	const form = fixture ?? (await getContactForm())
 	return (
-		<InquiryPageFrame
-			heading="What would you take off your plate?"
-			// Keyed by the preselection so a client navigation to new params re-renders the default.
-			form={<ContactInquiryForm key={context.selected} context={context} />}
-		>
-			<p className={`${LEAD} mt-6`}>
-				Tell us about one task that keeps landing back on your desk. You can start without a website.
-			</p>
-			<p className={`${LEAD} mt-4`}>
-				Use this form so we can route your request. If you have trouble with it, email us.
-			</p>
-			<a
-				href="mailto:team@recursive-solutions.com"
-				className={`${TEXT_LINK.light} mt-2 [overflow-wrap:anywhere]`}
+		<PageFrame>
+			{/* On phones the form comes before the team; from 850px it fills the right column beside both. */}
+			<section
+				className={`${SECTION} ${SPLIT} min-[850px]:grid-rows-[auto_1fr] min-[850px]:gap-y-10`}
 			>
-				team@recursive-solutions.com
-			</a>
-		</InquiryPageFrame>
+				<div className="min-w-0">
+					<h1 id="contact-h" className={H1}>
+						Tell us what&rsquo;s <em className={EM}>on your plate.</em>
+					</h1>
+					<p className={`${LEAD} mt-6`}>
+						You don&rsquo;t need a plan. Tell us what&rsquo;s eating your time, and we&rsquo;ll tell you where we&rsquo;d start.
+					</p>
+				</div>
+				<div className="min-w-0 min-[850px]:col-start-2 min-[850px]:row-span-2 min-[850px]:row-start-1">
+					{form ? (
+						<ContactForm form={form} mode={fixture ? "demo" : MODE} labelledBy="contact-h" />
+					) : (
+						<ContactFormUnavailable />
+					)}
+				</div>
+				<div className="min-w-0">
+					<TeamGrid />
+					<p className={`${LEAD} mt-8 font-bold`}>Our team will reply within one business day.</p>
+				</div>
+			</section>
+		</PageFrame>
 	)
 }

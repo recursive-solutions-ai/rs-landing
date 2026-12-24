@@ -28,10 +28,10 @@ TURSO_AUTH_TOKEN=eyJ...
 | `BRAIN_API_KEY` | API key for authenticating with the Brain |
 | `TURSO_DATABASE_URL` | Your Turso SQLite database URL |
 | `TURSO_AUTH_TOKEN` | Auth token for your Turso database |
-
-All four are server-only — do **not** prefix with `NEXT_PUBLIC_`.
-
+| `CONTACT_FORM_MODE` | _(optional)_ Leave unset: the contact form sends in Vercel production only. See `.env.example` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | _(optional)_ Google Analytics 4 Measurement ID (e.g. `G-XXXXXXXXXX`). No tracking if omitted |
+
+The first four are server-only: do **not** prefix with `NEXT_PUBLIC_`.
 
 ## Project Structure
 

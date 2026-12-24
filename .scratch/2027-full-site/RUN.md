@@ -29,8 +29,8 @@
 |---|---|---|---|---|
 | 01 | Shared building blocks and site rules | none | pages | done `6781ccf`. No repair. Standards, Spec, Direction, Correctness, UX, UI all PASS round 1 (UX and UI by code and curl, no browser). 5 backlog lines to design-debt.md. **Decision for the owner:** `ORG_PEOPLE` in `src/lib/seo-config.ts` publishes a second people list (CEO/COO/CTO founder titles, Kyle absent) in structured data on every page; keep those titles, or use the team roles (Strategy, Operations, Technology, Engineering)? Nits let through: disabled submit button still shifts color on hover; text-link hover underline is faint on off-white; `#final-capture` removed here rather than in 03. |
 | 02 | Header and footer | 01 | pages, browser | done `c552531`. No repair. All six lenses PASS round 1 (keyboard, widths and logo click checked by the implementer in BrowserOS neo; UX and UI by code and its evidence). 4 backlog lines to design-debt.md. **Decision for the owner:** Services and Industries show no sign that they open a menu, because the spec bans icons on buttons; keep, or allow a small down-chevron there? For 13: recheck the scripts-off header (CSS changed after its only check) and the Menu panel at 375px. Links to pages that later tickets build 404 until then. |
-| 03 | Homepage rebuild | 01 | pages, browser | done (SHA in the next commit). No repair. All six lenses PASS round 1; served copy matches brief section 4 word for word; tabs, scripts-off, widths and `#contact` checked by the implementer in BrowserOS neo. 4 backlog lines to design-debt.md. **Decision for the owner:** the generated link-preview image and its alt text still say "Modern systems for growing businesses." on every page (`SOCIAL_TAGLINE`, older than this run and not in the brief); keep it, or replace it with the new hero line? By project and Ongoing stack below 600px (the brief asks for side by side on phones only for the team photos). |
-| 04 | Contact page with the Lucy contact-us form | 01, 03 | security, pages | |
+| 03 | Homepage rebuild | 01 | pages, browser | done `8a08c22`. No repair. All six lenses PASS round 1; served copy matches brief section 4 word for word; tabs, scripts-off, widths and `#contact` checked by the implementer in BrowserOS neo. 4 backlog lines to design-debt.md. **Decision for the owner:** the generated link-preview image and its alt text still say "Modern systems for growing businesses." on every page (`SOCIAL_TAGLINE`, older than this run and not in the brief); keep it, or replace it with the new hero line? By project and Ongoing stack below 600px (the brief asks for side by side on phones only for the team photos). |
+| 04 | Contact page with the Lucy contact-us form | 01, 03 | security, pages | done (SHA in the next commit). 1 repair (Standards hard: fallback to default form wording was not logged; Correctness bug: an unreadable number was dropped with success shown). Round 2: Standards found one em dash in a README line, fixed by the lead (one character); Spec, Direction, Correctness, Security, UX PASS; UI PASS round 1 (the repair changed no styling). 7 backlog lines to design-debt.md. A missing `VERCEL_ENV` in a production build now logs an error. See Launch checks above. Suspects left open: autofill filling the spam field, and the SDK spam screen. Industry pages link to the two deleted offer pages until 06. |
 | 05 | Service pages | 01 | pages | |
 | 06 | Industries core | 01, 03 | pages | |
 | 07 | New industry pages | 06 | pages | |
@@ -50,6 +50,13 @@
 - **08:** topic pages (`/blog/topic/*`) must follow the indexing switch in both robots and sitemap; `PAGES_2027` matches exact static paths only.
 - **12:** GLOSSARY "Lucy" entry still says customer-facing labels always say Lucy; qualify it as the old site.
 
+## Launch checks for the owner (collected from reviews)
+
+- **Vercel project setting "Automatically expose System Environment Variables" must be on** for `rs-landing`. The contact form sends only when `VERCEL_ENV` says production; with the setting off, the live form would not send (it says so on the page and logs an error). Not readable from this session (no team access).
+- On the preview, let a browser autofill the contact form once and confirm the hidden spam field stays empty.
+- The Growth Engine SDK has its own spam screen: a one-word, mixed-case name of 10 or more letters with a blank message is kept only as `form.spam_blocked` in the audit log, and no alert goes out. Platform behavior, not this site's code.
+
 ## Run log
 
 - **2026-12-23, start.** Intake gate and build green.
+- **2026-12-23, gate note.** With the dev server up, deleting a page leaves its generated types in `.next/dev/types`, and typecheck goes red on them alone. Remove those generated folders and re-run; it is not a code failure. Expect it again in 12.

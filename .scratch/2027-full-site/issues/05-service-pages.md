@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] `/services/launch`, `/services/grow` and `/services/operate` match brief section 6 word for word: heading, line, included items, result, closing section
 - [ ] Each result links to its case study
