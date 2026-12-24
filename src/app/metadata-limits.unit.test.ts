@@ -42,7 +42,10 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/industries', () => import('./[locale]/industries/page')],
 	['/industries/professional-services', () => import('./[locale]/industries/professional-services/page')],
 	['/industries/tax', () => import('./[locale]/industries/tax/page')],
+	['/industries/financial-services', () => import('./[locale]/industries/financial-services/page')],
+	['/industries/consultants', () => import('./[locale]/industries/consultants/page')],
 	['/industries/contractors', () => import('./[locale]/industries/contractors/page')],
+	['/industries/startups', () => import('./[locale]/industries/startups/page')],
 ]
 
 // Preview-only pages that are deleted before launch: noindex whatever the switch says.
@@ -54,6 +57,7 @@ const neverIndexedPages: Array<[string, () => Promise<MetaModule>]> = [
 // limit covers only the titles we write, so each of these is pinned to its exact wording.
 const BRIEF_TITLES: Readonly<Record<string, string>> = {
 	'': 'Recursive Solutions: Launch, Grow and Operate Your Small Business',
+	'/industries/tax': 'Intake, Billing and Marketing Help for Tax and Accounting Firms',
 }
 
 describe('page metadata stays within audit limits (title 10-60, description 50-160)', () => {

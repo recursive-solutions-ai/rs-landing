@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { IndustryPage } from '@/components/industries/IndustryPage'
 import meeting from '@/components/home/images/office-meeting.jpg'
+import { CASE_STUDIES } from '@/data/case-studies'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
-// 2027 Tax & accounting page (V5.4 prototype copy).
+// 2027 Tax and accounting page, worded as section 7 of the December 23 brief.
 export async function generateMetadata({
 	params,
 }: {
@@ -11,9 +12,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params
 	return canonicalMetadata('/industries/tax', locale, {
-		title: 'Tax Firm Client Intake | Recursive Solutions',
-		description:
-			'Know which files are ready. Coordinate intake, outstanding document requests and review queues. Keep sensitive files in the firm\u2019s approved portal.',
+		title: 'Intake, Billing and Marketing Help for Tax and Accounting Firms',
+		description: 'We set up intake, reminders, invoices and a website that helps clients find your firm.',
 	})
 }
 
@@ -44,6 +44,26 @@ export default async function TaxPage({ params }: { params: Promise<{ locale: st
 					},
 				],
 			}}
+			setup={[
+				{ title: 'Grow', body: 'A website and blog built around what your clients search for. You approve what goes out.' },
+				{ title: 'Operate', body: 'Intake, engagement letters, invoices and reminders that run in the right order.' },
+			]}
+			result={{
+				study: CASE_STUDIES.roadmapTax,
+				after: 'at a tax strategy firm',
+				link: 'See the Roadmap project',
+			}}
+			questions={[
+				{
+					title: 'Do you prepare returns or give tax advice?',
+					body: 'No. We set up the systems around the work. Your firm makes every tax decision.',
+				},
+				{
+					title: 'Where do client documents go?',
+					body: 'They stay in your firm\u2019s approved portal.',
+				},
+			]}
+			parent={{ label: 'Back to Professional services', href: '/industries/professional-services' }}
 		/>
 	)
 }

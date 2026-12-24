@@ -83,7 +83,10 @@ describe('buildStaticEntries', () => {
 				'/industries',
 				'/industries/professional-services',
 				'/industries/tax',
+				'/industries/financial-services',
+				'/industries/consultants',
 				'/industries/contractors',
+				'/industries/startups',
 				...before,
 			]),
 		)

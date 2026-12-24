@@ -22,7 +22,10 @@ export const PAGES_2027: readonly string[] = [
 	'/industries',
 	'/industries/professional-services',
 	'/industries/tax',
+	'/industries/financial-services',
+	'/industries/consultants',
 	'/industries/contractors',
+	'/industries/startups',
 	'/contact',
 ]
 
