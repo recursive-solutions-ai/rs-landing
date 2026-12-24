@@ -1,6 +1,7 @@
-import Image, { type StaticImageData } from "next/image"
+import Image from "next/image"
 import Link from "next/link"
 import { ClosingSection } from "@/components/site/ClosingSection"
+import { LinkBoxes, type LinkBox } from "@/components/site/LinkBoxes"
 import { ResultFigure } from "@/components/site/ResultFigure"
 import { TeamGrid } from "@/components/site/TeamGrid"
 import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, LEAD, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
@@ -15,30 +16,27 @@ import florist from "./images/florist-shop.jpg"
 // 2027 homepage, worded as section 4 of the December 23 brief. Server-rendered,
 // no motion: hover and focus states only.
 
-const SERVICES: ReadonlyArray<{ title: string; body: string; link: string; href: string; image: StaticImageData; alt: string }> = [
+const SERVICES: ReadonlyArray<LinkBox> = [
 	{
 		title: "Launch",
 		body: "Define your services, build a website that reflects your business and choose the right software. You\u2019ll have a clear path to your first client.",
 		link: "Explore Launch",
 		href: "/services/launch",
-		image: florist,
-		alt: "A florist wrapping a bouquet at the counter of her flower shop",
+		image: { src: florist, alt: "A florist wrapping a bouquet at the counter of her flower shop" },
 	},
 	{
 		title: "Grow",
 		body: "We handle the blog, social content, keyword research and analytics, so people can find you and you can see what\u2019s working.",
 		link: "Explore Grow",
 		href: "/services/grow",
-		image: meeting,
-		alt: "A business owner listening across a desk during a client meeting",
+		image: { src: meeting, alt: "A business owner listening across a desk during a client meeting" },
 	},
 	{
 		title: "Operate",
 		body: "We set up onboarding, scheduling, billing and reporting, and connect your software so everyone works from the same information.",
 		link: "Explore Operate",
 		href: "/services/operate",
-		image: plans,
-		alt: "Hands drafting a floor plan with a ruler on a desk covered in building drawings",
+		image: { src: plans, alt: "Hands drafting a floor plan with a ruler on a desk covered in building drawings" },
 	},
 ]
 
@@ -159,26 +157,7 @@ function Services({ locale }: { locale: string }) {
 			<h2 id="home-services-h" className={`${H2} mb-9`}>
 				What do you need <em className={EM}>right now?</em>
 			</h2>
-			<div className={CARD_GRID}>
-				{SERVICES.map((service) => (
-					<article key={service.title} className={CARD}>
-						<div className="relative mb-5 h-60 overflow-hidden bg-neutral min-[850px]:h-[clamp(170px,16vw,275px)]">
-							<Image
-								src={service.image}
-								alt={service.alt}
-								fill
-								sizes="(min-width: 850px) 30vw, 100vw"
-								className="object-cover"
-							/>
-						</div>
-						<h3 className={H3}>{service.title}</h3>
-						<p className="my-4">{service.body}</p>
-						<Link href={localizedPath(service.href, locale)} className={`${TEXT_LINK.light} mt-auto self-start`}>
-							{service.link}
-						</Link>
-					</article>
-				))}
-			</div>
+			<LinkBoxes boxes={SERVICES} locale={locale} />
 		</section>
 	)
 }

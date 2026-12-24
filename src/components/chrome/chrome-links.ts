@@ -2,8 +2,8 @@ import { CTA } from '@/components/site/blocks'
 import { LINKEDIN_URL, TEAM_EMAIL } from '@/data/company'
 
 /**
- * The "coming in the next pass" page. Pages not rebuilt yet still link to it;
- * the header and footer never do.
+ * The "coming in the next pass" page. Nothing links to it any more; it goes
+ * with the other retired pages.
  */
 export const PLACEHOLDER_PATH = '/coming-soon'
 

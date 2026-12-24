@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** in-progress
+**Status:** done
 
 - [ ] Industries page: heading kept, new line, three boxes in the brief's order and wording, matching the homepage service boxes
 - [ ] The industry layout supports: find your kind of firm, what we set up, result, common questions, link back to the parent

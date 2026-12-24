@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { PLACEHOLDER_PATH } from '@/components/chrome/chrome-links'
 import { IndustryPage } from '@/components/industries/IndustryPage'
 import meeting from '@/components/home/images/office-meeting.jpg'
 import { canonicalMetadata } from '@/lib/page-metadata'
@@ -28,24 +27,20 @@ export default async function TaxPage({ params }: { params: Promise<{ locale: st
 				body: 'Coordinate intake, outstanding document requests and review queues. Keep sensitive files in the firm\u2019s approved portal.',
 				image: { src: meeting, alt: 'A business owner listening across a desk during a client meeting' },
 			}}
-			situation={{
+			example={{
 				heading: 'A client uploads one of three missing documents.',
-				// Related service pages are not built in this pass: the task links reach the placeholder.
-				tasks: [
+				steps: [
 					{
 						title: 'Update the checklist',
 						body: 'We set up intake so staff can mark the item received while the document stays in your firm\u2019s portal.',
-						link: { label: 'CRM & onboarding', href: PLACEHOLDER_PATH },
 					},
 					{
 						title: 'Narrow the reminder',
 						body: 'We configure reminders to list only outstanding items and send clients back to the portal.',
-						link: { label: 'Workflow automation', href: PLACEHOLDER_PATH },
 					},
 					{
 						title: 'Prepare the review queue',
 						body: 'We check for unresolved questions each morning and flag complete files for your preparer.',
-						link: { label: 'Fractional operations', href: PLACEHOLDER_PATH },
 					},
 				],
 			}}

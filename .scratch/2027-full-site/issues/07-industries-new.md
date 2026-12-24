@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] `/industries/tax` keeps its heading, line and example; the AI line and "Where does intake slow down?" are gone; what we set up, result and questions are added
 - [ ] `/industries/financial-services`, `/industries/consultants` and `/industries/startups` exist with the brief's wording
