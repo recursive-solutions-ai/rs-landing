@@ -34,6 +34,18 @@ const NO_JS_CSS = `
 #${NAV_ID} p{display:flex}
 html{scroll-padding-top:0}`
 
+/**
+ * Marks a button that opens a drop-down. The one approved exception to the no-arrows rule
+ * (Kyle, 2026-12-23): Services and Industries only, never a link or another button.
+ */
+function MenuChevron() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.75" className="ml-1.5 h-1.5 w-2.5 shrink-0">
+			<path d="m1 1 4 4 4-4" />
+		</svg>
+	)
+}
+
 function SubLinks({ links, path, locale }: { links: readonly NavLink[]; path: string; locale: string }) {
 	return links.map((l) => (
 		<li key={l.href}>
@@ -191,6 +203,7 @@ export function SiteHeader({ locale }: { locale: string }) {
 										className={`hidden cursor-pointer ${ITEM} hover:text-secondary aria-expanded:text-secondary min-[1050px]:flex ${FOCUS}`}
 									>
 										{item.label}
+										<MenuChevron />
 									</button>
 									{/* In the Menu panel the group is always open, so its name is plain text. */}
 									<p aria-current={isCurrent ? "true" : undefined} className={`flex ${ITEM} min-[1050px]:hidden`}>

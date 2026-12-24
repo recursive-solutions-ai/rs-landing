@@ -80,12 +80,14 @@
 		}
 
 		const header = document.querySelector('#site-header')
+		// The header and the cookie bar stay put while the page scrolls under them.
+		const layer = (el) => el.closest('#site-header, #cookie-consent')
 		const overlaps = []
 		for (let i = 0; i < lines.length; i++) {
 			for (let j = i + 1; j < lines.length; j++) {
 				const a = lines[i]
 				const b = lines[j]
-				if (a.block === b.block || Boolean(header?.contains(a.el)) !== Boolean(header?.contains(b.el))) continue
+				if (a.block === b.block || layer(a.el) !== layer(b.el)) continue
 				const x = Math.min(a.right, b.right) - Math.max(a.left, b.left)
 				const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
 				if (x > 1 && y > 1) overlaps.push(`${describe(a.el)} over ${describe(b.el)}`)
@@ -100,7 +102,8 @@
 			.filter((el) => visible(el) && !el.closest('#site-nav ul ul') && !(el.closest('#site-nav') && getComputedStyle(el.closest('#site-nav')).position === 'absolute'))
 			.filter((el) => {
 				const range = document.createRange()
-				range.selectNodeContents(el)
+				// The words only: the drop-down chevron has a box of its own.
+				range.selectNodeContents([...el.childNodes].find((node) => node.nodeType === Node.TEXT_NODE) ?? el)
 				return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top / 4))).size > 1
 			})
 			.map(describe)

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { COMPANY_LINE } from "@/data/company"
 import { socialImageMetadata } from "@/lib/social-image"
 import { getLatestPosts } from "@/lib/latest-posts"
 import { robotsFor } from "@/lib/page-metadata"
@@ -16,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params
 	const title = "Recursive Solutions: Launch, Grow and Operate Your Small Business"
-	const description = "We help owners launch, grow and set up the systems that keep work moving."
+	const description = COMPANY_LINE
 	const social = socialImageMetadata(title)
 	return {
 		...social,

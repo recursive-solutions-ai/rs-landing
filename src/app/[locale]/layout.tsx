@@ -4,6 +4,7 @@ import { DictionaryProvider } from '@/i18n/client'
 import { supportedLocales, isSupportedLocale } from '@/i18n/config'
 import { SiteHeader } from '@/components/chrome/SiteHeader'
 import { SiteFooter } from '@/components/chrome/SiteFooter'
+import { ConsentBar } from '@/components/analytics/ConsentBar'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { organizationLd, websiteLd } from '@/lib/seo-config'
 
@@ -42,6 +43,7 @@ export default async function LocaleLayout({
 			>
 				Skip to content
 			</a>
+			<ConsentBar locale={locale} />
 			<SiteHeader locale={locale} />
 			<main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
 				{children}

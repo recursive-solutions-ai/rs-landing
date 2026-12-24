@@ -1,6 +1,7 @@
 // Works the site the way a keyboard user does and reports each step as pass or FAIL.
 // input: { base: 'http://localhost:5300', only: ['skipLink', ...], width?, path?, save? }
 // `path` is the page for moreDetail, sideScroll and sectionLinks; `textSize` (such as 200%) enlarges the text for sideScroll.
+// `consent` needs a site built with a made-up analytics ID.
 // The form checks submit only on localhost, only with the page's "Nothing is sent" note showing.
 const HELPER = 'http://localhost:5399'
 const { base } = input
@@ -341,6 +342,141 @@ const checks = {
 		check('success: the form is empty again', (await t.values()).every((value) => !value), await t.values())
 		check('success: axe', (await t.axe()).length === 0)
 		await t.nothingSent()
+		return t
+	},
+
+	// Needs a site built with a made-up analytics ID, such as G-TEST. Every page is opened with no "Approve all" saved,
+	// then told to refuse all addresses outside this machine before anything is approved, so nothing reaches Google.
+	// Email clicks are counted and answered in the page, so none reaches the database.
+	async consent(check) {
+		if (!/^http:\/\/localhost:\d+$/.test(base)) throw new Error('the consent check runs on localhost only')
+		/** Prepares the page just loaded. Returns whether it refuses an outside address. */
+		const prepare = async () => {
+			for (let i = 0; i < 50 && !document.documentElement.style.scrollPaddingTop; i++) await new Promise((ok) => setTimeout(ok, 100))
+			const send = window.fetch
+			window.consentCheck = { clicks: [] }
+			window.fetch = (address, options) => {
+				if (!String(address?.url ?? address).includes('/contact-click')) return send(address, options)
+				window.consentCheck.clicks.push(JSON.parse(options.body))
+				return Promise.resolve(new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+			}
+			// The site's own listener has run by now; this only keeps a mail program from opening.
+			addEventListener('click', (event) => event.target.closest?.('a[href^="mailto:"]') && event.preventDefault())
+			document.querySelector('main').dataset.consentCheck = 'same'
+			const refused = new Promise((ok) => (addEventListener('securitypolicyviolation', () => ok(true), { once: true }), setTimeout(() => ok(false), 1000)))
+			const local = "'self' 'unsafe-inline' 'unsafe-eval' data: http://localhost:5399"
+			document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: `default-src ${local}` }))
+			// Port 1 on this machine: even a page that does not refuse it sends nothing out.
+			send('http://localhost:1/').catch(() => {})
+			return refused
+		}
+		const tab = async (path) => {
+			const page = await browser.open(`${base}/robots.txt`)
+			pages.add(page)
+			// The browser tool hands back a null as undefined.
+			const t = { page, read: async (fn, arg) => (await page.evaluateInPage(fn, arg)).value ?? null }
+			t.go = async (to) => {
+				if ((await t.read(() => localStorage.getItem('cookie-consent'))) === 'all') throw new Error('"all" is saved, so the next page would contact Google')
+				await page.goto(base + to)
+				if (!(await t.read(prepare))) throw new Error('the page does not refuse outside addresses')
+			}
+			t.state = () =>
+				t.read(async () => {
+					await new Promise((ok) => setTimeout(ok, 300))
+					const queued = [...(window.dataLayer ?? [])].map((entry) => [...entry])
+					return {
+						bar: Boolean(document.querySelector('#cookie-consent')),
+						settings: Boolean(document.querySelector('#cookie-settings')),
+						script: Boolean(document.querySelector('script[src*="googletagmanager"]')),
+						off: Object.entries(window).some(([key, value]) => key.startsWith('ga-disable-') && value === true),
+						views: queued.filter(([kind, name]) => kind === 'event' && name === 'contact_view').length,
+						cookies: document.cookie.split('; ').filter((cookie) => cookie.startsWith('_ga')).length,
+						clicks: window.consentCheck?.clicks.length,
+						session: Boolean(sessionStorage.getItem('rs_contact_session')),
+						samePage: document.querySelector('main').dataset.consentCheck === 'same',
+					}
+				})
+			/** A real key press on the footer's email link. */
+			t.email = async () => {
+				await t.read(() => document.querySelector('footer a[href^="mailto:"]').focus())
+				await page.press('Enter')
+				return t.state()
+			}
+			t.choose = async (label) => {
+				if (!(await t.state()).bar) await t.read(() => document.querySelector('#cookie-settings').click())
+				await t.read((label) => [...document.querySelectorAll('#cookie-consent button')].find((button) => button.textContent === label).focus(), label)
+				await page.press('Enter')
+				return t.state()
+			}
+			return Object.assign(t, { start: () => t.go(path) })
+		}
+
+		const t = await tab('/contact')
+		const saved = await t.read(() => localStorage.getItem('cookie-consent'))
+		try {
+			await t.read(() => {
+				localStorage.removeItem('cookie-consent')
+				document.cookie = '_ga=left-over; path=/'
+			})
+			await t.start()
+			const other = await tab('/about')
+			await other.start()
+
+			let now = await t.email()
+			check('no choice: the bar and Cookie settings show', now.bar && now.settings, now)
+			check('no choice: no Google script or contact_view, and an old _ga cookie is deleted', !now.script && now.off && !now.views && !now.cookies, now)
+			check('no choice: an email click is not recorded and makes no ID', !now.clicks && !now.session, now)
+
+			await t.choose('Essential only')
+			now = await t.email()
+			check('Essential only: the bar closes, no Google script or contact_view', !now.bar && !now.script && now.off && !now.views, now)
+			check('Essential only: an email click is not recorded and makes no ID', !now.clicks && !now.session, now)
+
+			now = await t.choose('Approve all')
+			check('Approve all: Google\'s script is asked for and contact_view is queued once', now.script && !now.off && now.views === 1, now)
+			check('Approve all: nothing is recorded before a click', !now.clicks && !now.session, now)
+			now = await t.email()
+			const click = await t.read(() => ({ ...window.consentCheck.clicks[0], kept: sessionStorage.getItem('rs_contact_session') }))
+			check('Approve all: an email click is recorded once, with the ID kept in this tab', now.clicks === 1 && click.kept && click.kind === 'email' && click.pagePath === '/contact' && click.sessionId === click.kept, click)
+
+			await t.read(() => void (document.cookie = '_ga=set-by-google; path=/'))
+			now = await t.choose('Essential only')
+			check('withdrawing: Google is switched off, its cookies and the click ID are gone', now.off && !now.cookies && !now.session, now)
+			now = await t.email()
+			check('withdrawing: an email click is no longer recorded', now.clicks === 1 && !now.session, now)
+
+			await t.choose('Approve all')
+			now = await t.email()
+			check('approving again: clicks are recorded again, contact_view is not repeated', now.clicks === 2 && now.session && now.views === 1, now)
+
+			now = await other.email()
+			check('second tab: the approval applies there, and its email click is recorded', now.clicks === 1 && now.session && !now.off, now)
+			await other.choose('Essential only')
+			now = await t.state()
+			check('withdrawn in the second tab: Google is switched off and the click ID is gone here too', now.off && !now.session, now)
+			now = await t.email()
+			check('withdrawn in the second tab: an email click here is not recorded', now.clicks === 2 && !now.session, now)
+			await other.choose('Approve all')
+			now = await t.email()
+			check('approved in the second tab: an email click here is recorded', now.clicks === 3 && now.session, now)
+			check('through all of it the page was never reloaded or rebuilt', now.samePage, now)
+
+			await t.read(() => {
+				Storage.prototype.setItem = () => {
+					throw new Error('QuotaExceededError')
+				}
+			})
+			now = await t.choose('Essential only')
+			check('withdrawing while storage is full: off, and the old "all" is not kept', now.off && !now.session && (await t.read(() => localStorage.getItem('cookie-consent'))) === null, now)
+			await t.go('/contact')
+			now = await t.email()
+			check('then the next page asks again and records nothing', now.bar && !now.script && !now.clicks && !now.session, now)
+		} finally {
+			await t.read((saved) => {
+				if (saved === null) localStorage.removeItem('cookie-consent')
+				else localStorage.setItem('cookie-consent', saved)
+			}, saved)
+		}
 		return t
 	},
 

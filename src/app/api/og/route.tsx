@@ -20,8 +20,8 @@ export async function GET(request: Request) {
 					<div style={{ fontSize: title.length > 105 ? 44 : title.length > 65 ? 52 : 64, fontWeight: 700, lineHeight: 1.12, letterSpacing: '-2px', overflowWrap: 'anywhere' }}>{title}</div>
 				) : (
 					<div style={{ display: 'flex', flexDirection: 'column', fontSize: 76, fontWeight: 700, lineHeight: 1.12, letterSpacing: '-3px' }}>
-						<span>Modern systems for</span>
-						<span style={{ color: '#284b73' }}>growing businesses.</span>
+						<span>Your business.</span>
+						<span style={{ color: '#284b73' }}>Our team.</span>
 					</div>
 				)}
 			</div>

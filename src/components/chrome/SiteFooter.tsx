@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
+import { CookieSettingsButton } from "@/components/analytics/ConsentBar"
 import { SHELL } from "@/components/site/blocks"
+import { COMPANY_LINE } from "@/data/company"
 import { localizedPath } from "@/lib/i18n-utils"
 import { FOOTER_COLUMNS, LEGAL_LINKS, type NavLink } from "./chrome-links"
 
@@ -36,7 +38,7 @@ export function SiteFooter({ locale }: { locale: string }) {
 							height={36}
 						/>
 						<p className="mt-5 max-w-[34ch] text-base">
-							We help owners launch, grow and set up the systems that keep work moving.
+							{COMPANY_LINE}
 						</p>
 					</div>
 					<nav
@@ -62,6 +64,7 @@ export function SiteFooter({ locale }: { locale: string }) {
 					{LEGAL_LINKS.map((link) => (
 						<FooterLink key={link.href} link={link} locale={locale} />
 					))}
+					<CookieSettingsButton className={LINK} />
 					<p className="py-3">&copy; Recursive Solutions</p>
 				</div>
 			</div>

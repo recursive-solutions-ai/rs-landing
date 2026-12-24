@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-export const SOCIAL_TAGLINE = 'Modern systems for growing businesses.'
+export const SOCIAL_TAGLINE = 'Your business. Our team.'
 
 export function socialImageTitle(title = ''): string {
 	const cleaned = title.replace(/\s*[|·—–-]\s*Recursive Solutions\s*$/i, '').trim()

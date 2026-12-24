@@ -14,7 +14,8 @@ import { basename, dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const PORT = 5399
+/** The check scripts expect 5399; only the helper's own test sets another. */
+const PORT = Number(process.env.BROWSER_CHECK_PORT ?? 5399)
 const [axePath, evidenceDir] = process.argv.slice(2)
 if (!axePath || !evidenceDir) {
 	console.error('Usage: node scripts/browser-check/server.mjs <path to axe.min.js> <evidence folder>')
@@ -39,7 +40,15 @@ createServer((request, response) => {
 	const origin = request.headers.origin ?? ''
 	if (LOCAL_SITE.test(origin)) response.setHeader('Access-Control-Allow-Origin', origin)
 	response.setHeader('Cache-Control', 'no-store')
-	const name = basename(new URL(request.url, 'http://localhost').pathname)
+	let name
+	try {
+		name = basename(new URL(request.url, 'http://localhost').pathname)
+	} catch {
+		// An address such as `//`. Any open web page can send one, and it must not end a check run.
+		response.statusCode = 400
+		response.end('bad address')
+		return
+	}
 	if (request.method === 'POST') {
 		if (!LOCAL_SITE.test(origin) || !RESULT_FILE.test(name)) {
 			response.statusCode = 403
@@ -64,4 +73,6 @@ createServer((request, response) => {
 		response.statusCode = 404
 		response.end('not found')
 	}
-}).listen(PORT, '127.0.0.1', () => console.log(`Browser check helper on http://127.0.0.1:${PORT}, writing to ${evidenceDir}`))
+}).listen(PORT, '127.0.0.1', function () {
+	console.log(`Browser check helper on http://127.0.0.1:${this.address().port}, writing to ${evidenceDir}`)
+})

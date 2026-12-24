@@ -1,13 +1,42 @@
 import { LegalDocument } from '@/components/site/LegalDocument'
 import { getDictionary, t } from '@/i18n'
+import { CLICK_SESSION_KEY, CONSENT_KEY } from '@/lib/analytics-consent'
 import { localizedPath } from '@/lib/i18n-utils'
+
+/**
+ * On phones each cookie becomes a block with its own labels (`.cookie-table` in globals.css). Browsers
+ * stop treating a table laid out that way as one, so the roles say it is; the labels are hidden from
+ * screen readers, which read the column headings.
+ */
+function CookieTable({ rows }: { rows: ReadonlyArray<readonly [cookie: string, purpose: string, duration: string]> }) {
+	return (
+		<table role="table" className="cookie-table">
+			<thead role="rowgroup">
+				<tr role="row">
+					<th role="columnheader" scope="col">Cookie</th>
+					<th role="columnheader" scope="col">Purpose</th>
+					<th role="columnheader" scope="col">Duration</th>
+				</tr>
+			</thead>
+			<tbody role="rowgroup">
+				{rows.map(([cookie, purpose, duration]) => (
+					<tr key={cookie} role="row">
+						<th role="rowheader" scope="row"><code>{cookie}</code></th>
+						<td role="cell"><span aria-hidden="true" className="cookie-label">Purpose</span>{purpose}</td>
+						<td role="cell"><span aria-hidden="true" className="cookie-label">Duration</span>{duration}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	)
+}
 
 export default async function CookiesPage({ params }: { params: Promise<{ locale: string }> }) {
 	const { locale } = await params
 	const dict = await getDictionary(locale)
 
 	return (
-		<LegalDocument title={t(dict, 'page.cookie.policy')} updated="March 2026">
+		<LegalDocument title={t(dict, 'page.cookie.policy')} updated="December 2026">
 			<p>
 				This Cookie Policy explains what cookies are, how we use them on our
 				website, and how you can manage your preferences. This policy should be
@@ -33,27 +62,11 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 					These cookies are necessary for the website to function correctly. They
 					cannot be disabled without affecting site functionality.
 				</p>
-				<table>
-					<thead>
-						<tr>
-							<th>Cookie</th>
-							<th>Purpose</th>
-							<th>Duration</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td><code>theme</code></td>
-							<td>Stores your light/dark mode preference</td>
-							<td>Persistent (localStorage)</td>
-						</tr>
-						<tr>
-							<td><code>ge-locale</code></td>
-							<td>Remembers your language preference</td>
-							<td>1 year</td>
-						</tr>
-					</tbody>
-				</table>
+				<CookieTable
+					rows={[
+						[CONSENT_KEY, 'Remembers your cookie choice', 'Persistent (localStorage)'],
+					]}
+				/>
 
 				<h3>Analytics cookies</h3>
 				<p>
@@ -61,33 +74,17 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 					by collecting anonymous usage data. They are only set if you consent to
 					analytics.
 				</p>
-				<table>
-					<thead>
-						<tr>
-							<th>Cookie</th>
-							<th>Purpose</th>
-							<th>Duration</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td><code>_ga</code></td>
-							<td>Google Analytics: distinguishes unique visitors</td>
-							<td>2 years</td>
-						</tr>
-						<tr>
-							<td><code>_ga_*</code></td>
-							<td>Google Analytics: maintains session state</td>
-							<td>2 years</td>
-						</tr>
-					</tbody>
-				</table>
-
-				<h3>Functional cookies</h3>
 				<p>
-					These cookies enable enhanced functionality and personalization, such
-					as remembering form data you have previously entered.
+					If you choose &quot;Approve all&quot;, we also record clicks on email
+					links: the link, the page, the time and a random ID.
 				</p>
+				<CookieTable
+					rows={[
+						['_ga', 'Google Analytics: distinguishes unique visitors', '2 years'],
+						['_ga_*', 'Google Analytics: maintains session state', '2 years'],
+						[CLICK_SESSION_KEY, 'Random ID that groups clicks on email links in one tab', 'Until you close the tab (sessionStorage)'],
+					]}
+				/>
 			</section>
 
 			<section>
@@ -115,6 +112,10 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 				<h2>4. Managing Cookies</h2>
 				<p>You can control and manage cookies in several ways:</p>
 				<ul>
+					<li>
+						<strong>Cookie settings:</strong> you can change your choice at any
+						time through Cookie settings in the footer.
+					</li>
 					<li>
 						<strong>Browser settings:</strong> most browsers allow you to view,
 						manage, and delete cookies through their settings. Note that

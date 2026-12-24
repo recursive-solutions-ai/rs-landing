@@ -18,15 +18,16 @@ const sans2027 = DM_Sans({
   display: 'swap',
 })
 
-import { GrowthEngineProvider } from '@growth-engine/sdk-client'
+import { ConsentedGrowthEngineProvider } from '@/components/analytics/ConsentedGrowthEngineProvider'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
+import { COMPANY_LINE } from '@/data/company'
 import { SITE_URL } from '@/lib/sitemap-shared'
 import './globals.css'
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: 'Recursive Solutions',
-	description: 'Recursive Solutions, powered by Growth Engine',
+	description: COMPANY_LINE,
 	...socialImageMetadata(),
 	icons: {
 		icon: [
@@ -51,9 +52,9 @@ export default function RootLayout({
 		<html lang="en" data-theme="rs-2027" className={`${display.variable} ${sans2027.variable} scroll-pt-[65px]`} suppressHydrationWarning>
 			<body className="min-h-screen flex flex-col">
 				<GoogleAnalytics />
-				<GrowthEngineProvider>
+				<ConsentedGrowthEngineProvider>
 					{children}
-				</GrowthEngineProvider>
+				</ConsentedGrowthEngineProvider>
 			</body>
 		</html>
 	)

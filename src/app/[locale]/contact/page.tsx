@@ -1,3 +1,4 @@
+import { TrackView } from "@/components/analytics/GoogleAnalytics"
 import { ContactForm, ContactFormUnavailable } from "@/components/contact/ContactForm"
 import { TeamGrid } from "@/components/site/TeamGrid"
 import { EM, H1, LEAD, PageFrame, SECTION, SPLIT } from "@/components/site/blocks"
@@ -21,6 +22,7 @@ export default async function ContactPage({
 	const form = fixture ?? (await getContactForm())
 	return (
 		<PageFrame>
+			<TrackView event="contact_view" />
 			{/* On phones the form comes before the team; from 850px it fills the right column beside both. */}
 			<section
 				className={`${SECTION} ${SPLIT} min-[850px]:grid-rows-[auto_1fr] min-[850px]:gap-y-10`}

@@ -1,3 +1,5 @@
+import { COMPANY_LINE } from '@/data/company'
+import { TEAM, type TeamMember } from '@/data/team'
 import { SITE_URL } from '@/lib/sitemap-shared'
 
 /**
@@ -9,9 +11,6 @@ import { SITE_URL } from '@/lib/sitemap-shared'
  */
 
 export const ORG_NAME = 'Recursive Solutions'
-
-export const ORG_DESCRIPTION =
-	'AI consulting, advisory, and custom builds for service businesses. We help good people and great businesses not just survive the future, but thrive in it.'
 
 /** Absolute URL to a logo image (used as Organization.logo). */
 export const ORG_LOGO = `${SITE_URL}/logo-no-bg-with-text-dark.png`
@@ -28,12 +27,13 @@ export const ORG_SAME_AS: string[] = [
 	// 'https://x.com/recursivesol',
 ]
 
-/** Founders / key people — emitted as Organization.founder. */
-export const ORG_PEOPLE = [
-	{ name: 'Jake', jobTitle: 'CEO & Strategy' },
-	{ name: 'Luc', jobTitle: 'COO & Operations' },
-	{ name: 'Denis', jobTitle: 'CTO & AI Architecture' },
-]
+/**
+ * People as the site shows them. The whole team is emitted as Organization.employee (schema.org:
+ * someone working for the organization); only those marked `founder` in the team data are also
+ * emitted as Organization.founder.
+ */
+const peopleLd = (people: readonly TeamMember[]) =>
+	people.map((person) => ({ '@type': 'Person', name: person.fullName, jobTitle: person.role }))
 
 type JsonLd = Record<string, unknown>
 
@@ -50,13 +50,10 @@ export function organizationLd(): JsonLd {
 		name: ORG_NAME,
 		url: `${SITE_URL}/`,
 		logo: ORG_LOGO,
-		description: ORG_DESCRIPTION,
+		description: COMPANY_LINE,
 		...(ORG_SAME_AS.length > 0 ? { sameAs: ORG_SAME_AS } : {}),
-		founder: ORG_PEOPLE.map((p) => ({
-			'@type': 'Person',
-			name: p.name,
-			jobTitle: p.jobTitle,
-		})),
+		founder: peopleLd(TEAM.filter((person) => person.founder)),
+		employee: peopleLd(TEAM),
 	}
 }
 
@@ -67,7 +64,7 @@ export function websiteLd(): JsonLd {
 		'@id': `${SITE_URL}/#website`,
 		url: `${SITE_URL}/`,
 		name: ORG_NAME,
-		description: ORG_DESCRIPTION,
+		description: COMPANY_LINE,
 		publisher: { '@id': orgId() },
 		inLanguage: 'en',
 	}

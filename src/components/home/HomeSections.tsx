@@ -7,6 +7,7 @@ import { ResultFigure } from "@/components/site/ResultFigure"
 import { TeamGrid } from "@/components/site/TeamGrid"
 import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, LEAD, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
 import { CASE_STUDIES } from "@/data/case-studies"
+import { COMPANY_LINE } from "@/data/company"
 import { localePrefix, localizedPath } from "@/lib/i18n-utils"
 import { DayExampleSwitcher } from "./DayExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
@@ -141,7 +142,7 @@ function Hero({ locale }: { locale: string }) {
 						Behind-the-scenes work is time-consuming and costly. Outsource it.
 					</p>
 					<p className="mt-4 max-w-[48ch] text-lg min-[850px]:max-w-[min(42vw,47ch)]">
-						We help owners launch, grow and set up the systems that keep work moving.
+						{COMPANY_LINE}
 					</p>
 					<div className="mt-8">
 						<CtaButton locale={locale} surface="dark" />

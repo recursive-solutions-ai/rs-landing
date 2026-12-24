@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { FIGURE, H3, H3_SMALL, INLINE_LINK, SHELL, SPLIT } from "@/components/site/blocks"
+import { FIGURE, H3, H3_SMALL, INLINE_LINK, LEAD, SHELL, SPLIT } from "@/components/site/blocks"
 import { ScrollFocus } from "@/components/site/ScrollFocus"
 
 // The pieces a case study's story is built from. Headings step down from
@@ -75,6 +75,29 @@ export function StorySection({
 				</div>
 			)}
 		</section>
+	)
+}
+
+/** Sections of a sentence or two each: two to a row from 850px, stacked and ruled below that. */
+export function ShortSections({ sections }: { sections: ReadonlyArray<{ id: string; heading: string; body: string }> }) {
+	return (
+		<div className="border-t border-base-300">
+			<div className={`${SHELL} grid min-[850px]:grid-cols-2 min-[850px]:gap-x-[7vw]`}>
+				{sections.map(({ id, heading, body }) => (
+					<section
+						key={id}
+						id={id}
+						aria-labelledby={`${id}-h`}
+						className="min-w-0 border-base-300 py-[clamp(3rem,5.5vw,5.5rem)] not-first:border-t min-[850px]:nth-2:border-t-0"
+					>
+						<h2 id={`${id}-h`} className={`${H3} max-w-[24ch] text-balance`}>
+							{heading}
+						</h2>
+						<p className={`${LEAD} mt-8`}>{body}</p>
+					</section>
+				))}
+			</div>
+		</div>
 	)
 }
 

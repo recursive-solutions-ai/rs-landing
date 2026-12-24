@@ -9,6 +9,7 @@ import {
 	STORY_H3,
 	STORY_H4,
 	Screenshot,
+	ShortSections,
 	SideFigure,
 	StatRow,
 	StoryList,
@@ -100,30 +101,18 @@ export default async function RoadmapTaxPage({ params }: { params: Promise<{ loc
 				</Panel>
 			</StorySection>
 
-			<StorySection id="billing" heading="Billing that follows up on its own." side={null}>
-				<p className={LEAD}>Every payment is logged and closes its step. Failed payments get checked again two days later. Unpaid invoices and unsigned agreements get a reminder every 48 hours, and a person is flagged at 14 days.</p>
-			</StorySection>
-
-			<StorySection id="reports" heading="Reports that build themselves." side={null}>
-				<p className={LEAD}>The team gets a daily snapshot, a weekly operations report and a monthly dashboard.</p>
-			</StorySection>
-
-			<StorySection id="advanced-work" heading="More time on the work that matters." side={null}>
-				<p className={LEAD}>More of the team’s time now goes to implementations and advanced tax strategy.</p>
-			</StorySection>
-
-			<StorySection id="team-ai" heading="A team that uses AI well." side={null}>
-				<p className={LEAD}>More than half the team now uses AI in its work.</p>
-			</StorySection>
+			<ShortSections
+				sections={[
+					{ id: 'billing', heading: 'Billing that follows up on its own.', body: 'Every payment is logged and closes its step. Failed payments get checked again two days later. Unpaid invoices and unsigned agreements get a reminder every 48 hours, and a person is flagged at 14 days.' },
+					{ id: 'reports', heading: 'Reports that build themselves.', body: 'The team gets a daily snapshot, a weekly operations report and a monthly dashboard.' },
+					{ id: 'advanced-work', heading: 'More time on the work that matters.', body: 'More of the team’s time now goes to implementations and advanced tax strategy.' },
+					{ id: 'team-ai', heading: 'A team that uses AI well.', body: 'More than half the team now uses AI in its work.' },
+				]}
+			/>
 
 			<StorySection id="rebuild" slate heading="From “good reputation” to “easy to find and easy to book.”">
 				<div className={`${SIDE_BY_SIDE} mt-10`}>
-					<div className="min-w-0">
-						<StoryList items={rebuild} />
-						<Panel onSlate className="mt-6">
-							<p className={STORY_H3}>One website. An ongoing operation.</p>
-						</Panel>
-					</div>
+					<StoryList items={rebuild} />
 					<Screenshot
 						src="/use-cases/roadmap-tax/website-after.webp"
 						alt="Rebuilt Roadmap Tax homepage with the headline Keep more of what you earn. Every year., a Book your strategy call button, and a tax savings estimator"

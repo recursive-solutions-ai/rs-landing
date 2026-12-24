@@ -29,7 +29,7 @@ TURSO_AUTH_TOKEN=eyJ...
 | `TURSO_DATABASE_URL` | Your Turso SQLite database URL |
 | `TURSO_AUTH_TOKEN` | Auth token for your Turso database |
 | `CONTACT_FORM_MODE` | _(optional)_ Leave unset: the contact form sends in Vercel production only. See `.env.example` |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | _(optional)_ Google Analytics 4 Measurement ID (e.g. `G-XXXXXXXXXX`). No tracking if omitted |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | _(optional)_ Google Analytics 4 Measurement ID (e.g. `G-XXXXXXXXXX`). No tracking or email-click recording if omitted |
 
 The first four are server-only: do **not** prefix with `NEXT_PUBLIC_`.
 
@@ -38,7 +38,7 @@ The first four are server-only: do **not** prefix with `NEXT_PUBLIC_`.
 | Path | Purpose |
 |------|---------|
 | `src/app/api/rs/[...route]/route.ts` | SDK route handler — connects to Brain and Turso |
-| `src/app/layout.tsx` | Root layout with `GrowthEngineProvider` |
+| `src/app/layout.tsx` | Root layout with the Growth Engine provider, which follows the cookie choice |
 | `src/app/page.tsx` | Landing page with latest blog posts |
 | `src/app/blog/` | Blog listing and detail pages |
 | `src/components/` | Reusable UI components |
@@ -113,7 +113,8 @@ seconds and only reads pages, so it never submits a form. Pass an address
 
 `scripts/browser-check/` checks every page in a real browser: layout at each width and axe (`pages.neo.js`), a Tab
 and Shift+Tab walk of every stop (`keyboard.neo.js`), and the menus, day choices, contact form, redirects, anchors and
-the page without scripts (`behavior.neo.js`). They run inside BrowserOS neo's `run` tool; each file starts with the
+the page without scripts (`behavior.neo.js`). Its `consent` check works the cookie choices in two tabs and needs a site
+built with a made-up analytics ID; run it after any change to `src/components/analytics/`. They run inside BrowserOS neo's `run` tool; each file starts with the
 input it takes. With `npm run dev` up, start the helper that serves them and saves what they find:
 
 ```bash
@@ -137,14 +138,32 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 
 If this variable is not set, no analytics scripts are loaded — zero overhead.
 
+### Cookie consent
+
+With an ID set, nothing loads from Google until the visitor chooses "Approve all" in the cookie bar. "Cookie settings" in
+the footer reopens the bar. Without an ID, neither shows. To see them locally, use a made-up ID so no real property
+receives data:
+
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-TEST npm run dev
+```
+
+The rules are in `src/lib/analytics-consent.ts`.
+
+The same choice covers the Growth Engine SDK's own recording of clicks on email links (table `contact_clicks` in our
+database). It is on only after "Approve all", so without an ID it is always off.
+
 ### Built-in events
 
-These events are tracked automatically:
+Two events are sent without further code, on top of the standard GA4 ones, and only for visitors who have approved
+analytics:
 
 | Event | Trigger | Description |
 |-------|---------|-------------|
-| `cta_click` | User clicks the CTA button | Measures call-to-action engagement |
-| `contact_view` | User visits the contact page | Measures contact page interest |
+| `contact_view` | A visitor who has approved analytics opens the contact page, or approves while on it | Sent once per visit to the page, by `TrackView` |
+| `generate_lead` | A form is sent and accepted, or an email link is clicked | Sent by the Growth Engine SDK, with the form or link type |
+
+Clicks on the "Talk to our team" button are not tracked.
 
 ### Custom event tracking
 
@@ -165,13 +184,13 @@ async function handleSubmit(data: FormData) {
 trackEvent('newsletter_signup', { source: 'footer' })
 ```
 
-`trackEvent` is safe to call even when GA is not configured — it does nothing if the GA script hasn't loaded.
+`trackEvent` is safe to call even when GA is not configured — it does nothing if the GA script hasn't loaded, which includes every visitor who has not approved analytics.
 
 ### Viewing events in Google Analytics
 
 1. Go to [Google Analytics](https://analytics.google.com)
 2. Navigate to **Reports > Engagement > Events**
-3. Your custom events (`cta_click`, `contact_view`, `form_submit`, etc.) will appear alongside standard GA4 events
+3. `contact_view`, `generate_lead` and any event you add will appear alongside standard GA4 events
 
 ## Deploying
 
