@@ -20,7 +20,7 @@ const LOGOS: { name: string; src: string; width: number; height: number; mono: b
 // Stats pulled from the existing use-case pages (my-little-paris, roadmap-tax).
 const STATS = [
 	{ value: "2.7×", label: "search impressions", who: "My Little Paris" },
-	{ value: "~14 hrs", label: "saved every week", who: "Roadmap Tax" },
+	{ value: "85%", label: "less in unpaid invoices", who: "Roadmap Tax" },
 	{ value: "650+", label: "automated steps a month", who: "Roadmap Tax" },
 ]
 

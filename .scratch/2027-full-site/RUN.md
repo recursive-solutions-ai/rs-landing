@@ -23,6 +23,11 @@
 - **12** also covers `dev-preview/landing`, which loads `free-growth-audit`; the guard leaves out the unused French dictionary (French is out of scope).
 - **Order:** 03 comes before 04 and 06 (shared `inquiry.ts`, matching service boxes). `PLACEHOLDER_PATH` stays exported until its last user is gone.
 
+## Owner's answers during the run (2026-12-23, recorded on the vault thread page)
+
+- Structured data uses the team roles (Strategy, Operations, Technology, Engineering) and includes all four people; Services and Industries menu buttons get a small down-chevron; the link-preview image and alt text say "Your business. Our team." These are **one follow-up after this run**, on its branch, not work for tickets 11-13.
+- `dev-preview/village-map` is deleted in 12 (sweep question E confirmed).
+
 ## Tickets
 
 | # | Title | Blocked by | Lenses | Outcome |
@@ -35,8 +40,8 @@
 | 06 | Industries core | 01, 03 | pages | done `3a7ad42`. No repair. All six lenses PASS round 1; served copy matches brief section 7 word for word. 2 backlog lines added, resolved ones removed. The links to the two deleted offer pages are gone. The link text on the three industries boxes was drafted by the implementer (not in the brief). Links to startups, financial services and consultants 404 until 07. |
 | 07 | New industry pages | 06 | pages | done `dd1177c`. No repair. All six lenses PASS round 1; served copy matches brief sections 7 and 10. 3 backlog lines to design-debt.md. For the team to see at review: client names head the result sections, and the Startups title and description were drafted (the brief gives none). |
 | 08 | Blog | 01, 03 | security, pages | done `75cf313`. No repair. All seven lenses PASS round 1; build green. 6 backlog lines to design-debt.md, one resolved line removed. Suspect left open (deliberate, logged, tested): a failed database read during a homepage refresh hides "Latest from the blog" until the next good refresh, instead of keeping the last good page. Nits: changing blog page does not scroll to the top; page changes and "No posts found" are not announced to screen readers; topic descriptions still say "professional services firms". The implementer took its screenshots with a separate headless Chromium on a throwaway profile, against the owner's neo-only browser rule; neo was not touched, and later dispatches forbid it. Real posts can only be checked on the preview. |
-| 09 | Our work and case studies | 01 | pages, browser | done (SHA in the next commit). No repair. All six lenses PASS round 1; the Spec reviewer compared every case-study sentence and figure with the old version itself: only the brief's edits and two small Lucy edits differ. Build green. 5 backlog lines to design-debt.md, four older ones narrowed to the Roadmap page. For the team to see at review: the Our work cards carry client screenshots and drafted link text the brief does not list. For 13: LiveCase and My Little Paris have no phone-width check yet. |
-| 10 | Roadmap case study | 09 | pages | |
+| 09 | Our work and case studies | 01 | pages, browser | done `6ef0bb7`. No repair. All six lenses PASS round 1; the Spec reviewer compared every case-study sentence and figure with the old version itself: only the brief's edits and two small Lucy edits differ. Build green. 5 backlog lines to design-debt.md, four older ones narrowed to the Roadmap page. For the team to see at review: the Our work cards carry client screenshots and drafted link text the brief does not list. For 13: LiveCase and My Little Paris have no phone-width check yet. |
+| 10 | Roadmap case study | 09 | pages | done (SHA in the next commit). No repair. All six lenses PASS round 1; the Spec reviewer checked the new copy against brief section 8 and every other figure against the old page. No "14 hrs" is left anywhere. Build green. 3 backlog lines to design-debt.md, one older line removed and three narrowed. For the team to see at review: the brief's "How we measured" text drops two old cautions about the search figures (the 419-query base, average position), and "Full disclosure" does not say who "I" is. For 13: five short sections in a row may look sparse, and the "One website. An ongoing operation." box holds only that line. |
 | 11 | About and legal | 01 | pages | |
 | 12 | Retire old pages, redirects, guard | 02-11 | security, pages | |
 | 13 | Browser verification | 12 | pages, browser | |

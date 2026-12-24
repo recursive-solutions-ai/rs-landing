@@ -102,8 +102,8 @@ const CASES = [
 		name: "Roadmap Tax",
 		href: "/use-cases/roadmap-tax",
 		logo: { src: "/logos/roadmap-tax.jpg", w: 1800, h: 631, mono: false, ph: 30 },
-		hero: "~14 hrs",
-		heroLabel: "Reporting work saved every week",
+		hero: "85%",
+		heroLabel: "Less in unpaid invoices",
 		facts: ["650+ automated steps every month", "Search impressions 478 → 1,747 (3.7×)"],
 	},
 	{
@@ -204,7 +204,7 @@ export function LucyV2Custom({ locale }: { locale: string }) {
 
 			<p className="relative mx-auto mt-14 max-w-2xl text-center text-base text-white/75 sm:text-lg">
 				<Link href={localizedPath("/use-cases/roadmap-tax", locale)} className="underline decoration-sky-400/60 underline-offset-4 hover:decoration-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400">
-					<strong className="font-semibold text-white">Roadmap Tax:</strong> 650+ automated steps a month, ~14 hrs of reporting saved every week.
+					<strong className="font-semibold text-white">Roadmap Tax:</strong> 650+ automated steps a month, 85% less in unpaid invoices.
 				</Link>
 			</p>
 

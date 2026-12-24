@@ -78,6 +78,7 @@ describe('buildStaticEntries', () => {
 		expect(paths()).not.toContain('/contact')
 		expect(paths().some((p) => p.startsWith('/services') || p.startsWith('/industries'))).toBe(false)
 		expect(paths()).not.toContain('/blog')
+		expect(paths().some((p) => p.startsWith('/use-cases'))).toBe(false)
 		expect(paths()).toContain('/privacy')
 	})
 
@@ -101,6 +102,7 @@ describe('buildStaticEntries', () => {
 				'/industries/contractors',
 				'/industries/startups',
 				'/our-work',
+				'/use-cases/roadmap-tax',
 				'/use-cases/livecase',
 				'/use-cases/my-little-paris',
 				'/use-cases/mantle-tax',
