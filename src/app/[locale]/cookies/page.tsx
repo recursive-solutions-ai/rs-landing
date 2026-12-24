@@ -64,7 +64,7 @@ export default async function CookiesPage({ params }: { params: Promise<{ locale
 				</p>
 				<CookieTable
 					rows={[
-						[CONSENT_KEY, 'Remembers your cookie choice', 'Persistent (localStorage)'],
+						[CONSENT_KEY, 'Remembers your cookie choice', 'Persistent (localStorage), or a 1-year cookie if that is full'],
 					]}
 				/>
 

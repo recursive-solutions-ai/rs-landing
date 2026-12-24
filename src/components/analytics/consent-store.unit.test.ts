@@ -6,6 +6,7 @@ describe('the saved cookie choice', () => {
 	let full: boolean
 	let blocked: boolean
 	let page: EventTarget
+	let cookies: Map<string, string>
 	let store: typeof import('./consent-store')
 
 	beforeEach(async () => {
@@ -16,6 +17,18 @@ describe('the saved cookie choice', () => {
 			if (blocked) throw new Error('SecurityError')
 		}
 		vi.stubGlobal('window', page)
+		cookies = new Map()
+		vi.stubGlobal('document', {
+			get cookie() {
+				return [...cookies].map(([name, value]) => `${name}=${value}`).join('; ')
+			},
+			set cookie(write: string) {
+				const [pair, ...attributes] = write.split('; ')
+				const [name, value] = pair.split('=')
+				if (attributes.includes('max-age=0')) cookies.delete(name)
+				else cookies.set(name, value)
+			},
+		})
 		vi.stubGlobal('localStorage', {
 			getItem: (key: string) => (allowed(), saved.get(key) ?? null),
 			setItem: (key: string, value: string) => {
@@ -55,9 +68,30 @@ describe('the saved cookie choice', () => {
 		full = true
 		store.chooseConsent('essential')
 		expect(store.readChoice()).toBe('essential')
-		// The next page load reads this: nothing saved, so the visitor sees the notice again.
 		expect(saved.has(CONSENT_KEY)).toBe(false)
 		expect(console.warn).toHaveBeenCalledOnce()
+	})
+
+	it('keeps an opt-out on the next page when storage is full, until the visitor chooses again', async () => {
+		const nextPage = async () => {
+			vi.resetModules()
+			store = await import('./consent-store')
+		}
+		full = true
+		store.chooseConsent('essential')
+		await nextPage()
+		expect(store.readChoice()).toBe('essential')
+
+		store.chooseConsent('all')
+		await nextPage()
+		expect(store.readChoice()).toBeNull()
+
+		store.chooseConsent('essential')
+		full = false
+		store.chooseConsent('all')
+		await nextPage()
+		expect(store.readChoice()).toBe('all')
+		expect(cookies.size).toBe(0)
 	})
 
 	it('reads as opted out when storage is blocked, and holds a choice for this page view', () => {

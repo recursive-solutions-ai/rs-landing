@@ -26,11 +26,14 @@ export function subscribe(listener: () => void) {
 	}
 }
 
+/** Holds an opt-out that localStorage had no room for, so that it lasts past this page. */
+const OPT_OUT_COOKIE = `${CONSENT_KEY}=${'essential' satisfies ConsentChoice}`
+
 /** With storage blocked an opt-out could not be remembered, so it reads as one and analytics stays off. */
 export function readChoice(): string | null {
 	if (unsaved) return unsaved
 	try {
-		return localStorage.getItem(CONSENT_KEY)
+		return localStorage.getItem(CONSENT_KEY) ?? (document.cookie.split('; ').includes(OPT_OUT_COOKIE) ? 'essential' : null)
 	} catch {
 		return 'essential' satisfies ConsentChoice
 	}
@@ -38,12 +41,15 @@ export function readChoice(): string | null {
 
 export function chooseConsent(choice: ConsentChoice) {
 	try {
+		document.cookie = `${CONSENT_KEY}=; path=/; max-age=0`
 		localStorage.setItem(CONSENT_KEY, choice)
 		unsaved = null
 	} catch (error) {
-		console.warn('[consent] The browser did not store the cookie choice; it holds for this page view only.', error)
+		console.warn('[consent] The browser did not store the cookie choice. An opt-out is kept in a cookie; anything else holds for this page view only.', error)
 		unsaved = choice
-		// The older choice must not come back on the next page: a full store still allows a removal, and the visitor sees the notice again.
+		// Before the removal below, which makes other tabs read the choice again.
+		if (choice === 'essential') document.cookie = `${OPT_OUT_COOKIE}; path=/; max-age=31536000; samesite=lax`
+		// The older choice must not come back on the next page: a full store still allows a removal.
 		try {
 			localStorage.removeItem(CONSENT_KEY)
 		} catch {

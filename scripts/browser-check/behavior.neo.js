@@ -376,7 +376,7 @@ const checks = {
 			// The browser tool hands back a null as undefined.
 			const t = { page, read: async (fn, arg) => (await page.evaluateInPage(fn, arg)).value ?? null }
 			t.go = async (to) => {
-				if ((await t.read(() => localStorage.getItem('cookie-consent'))) !== 'essential') throw new Error('analytics is on by default, so the next page would contact Google')
+				if (!(await t.read(() => localStorage.getItem('cookie-consent') === 'essential' || (localStorage.getItem('cookie-consent') === null && document.cookie.split('; ').includes('cookie-consent=essential'))))) throw new Error('analytics is on by default, so the next page would contact Google')
 				await page.goto(base + to)
 				if (!(await t.read(prepare))) throw new Error('the page does not refuse outside addresses')
 			}
@@ -473,8 +473,12 @@ const checks = {
 			})
 			now = await t.choose('Essential only')
 			check('withdrawing while storage is full: off, and the old "all" is not kept', now.off && !now.session && (await t.read(() => localStorage.getItem('cookie-consent'))) === null, now)
+			await t.go('/contact')
+			now = await t.email()
+			check('then the next page is still opted out and records nothing', !now.bar && now.off && !now.script && !now.clicks && !now.session, now)
 		} finally {
 			await t.read((saved) => {
+				document.cookie = 'cookie-consent=; path=/; max-age=0'
 				if (saved === null) localStorage.removeItem('cookie-consent')
 				else localStorage.setItem('cookie-consent', saved)
 			}, saved)
