@@ -21,7 +21,6 @@ type MetaModule = {
 }
 
 const pages: Array<[string, () => Promise<MetaModule>]> = [
-	['blog index', () => import('./[locale]/blog/page')],
 	['free-seo-geo-review', () => import('./[locale]/free-seo-geo-review/page')],
 	['privacy', () => import('./[locale]/privacy/layout')],
 	['legal', () => import('./[locale]/legal/layout')],
@@ -38,6 +37,7 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/services/launch', () => import('./[locale]/services/launch/page')],
 	['/services/grow', () => import('./[locale]/services/grow/page')],
 	['/services/operate', () => import('./[locale]/services/operate/page')],
+	['/blog', () => import('./[locale]/blog/page')],
 	['/contact', () => import('./[locale]/contact/layout')],
 	['/industries', () => import('./[locale]/industries/page')],
 	['/industries/professional-services', () => import('./[locale]/industries/professional-services/page')],

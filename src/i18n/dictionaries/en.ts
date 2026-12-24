@@ -3,7 +3,7 @@ const en = {
 	'nav.home': 'Home',
 	'nav.blog': 'Blog',
 	'nav.contact': 'Contact',
-	'nav.cta': 'Book a Consult',
+	'nav.cta': 'Talk to our team',
 
 	// Hero
 	'hero.title': 'Welcome to Recursive Solutions',
@@ -28,13 +28,13 @@ const en = {
 	// Blog
 	'blog.heading': 'Blog',
 	'blog.subtitle': 'Latest articles and insights',
-	'blog.search.placeholder': 'Search posts...',
+	'blog.search.label': 'Search posts',
 	'blog.no.posts': 'No posts found',
 	'blog.clear.search': 'Clear search',
-	'blog.back': 'Back to Blog',
+	'blog.back': 'Back to blog',
 	'blog.post.not.found': 'Post Not Found',
 	'blog.post.not.found.description': "The post you're looking for doesn't exist.",
-	'blog.related.posts': 'Related Posts',
+	'blog.related.posts': 'Related posts',
 	'blog.topics.label': 'Browse by topic',
 	'blog.filed.under': 'Filed under',
 	'blog.topic.title': '{topic}: articles and guides',
@@ -42,9 +42,6 @@ const en = {
 	'blog.topic.title.short': '{topic}: articles',
 	'blog.topic.description.short': 'Browse {count} articles about {topic}: practical guides for professional services firms, from Recursive Solutions.',
 	'blog.topic.description': 'Browse {count} articles about {topic}: practical guides on AI, automation and growth for professional services firms, from Recursive Solutions.',
-	'blog.cta.book.call': 'Book a Consult',
-	'blog.cta.firm.heading': 'Where does your firm still run on you?',
-	'blog.cta.firm.body': 'Tell us about your firm and we\'ll set up a short discovery call to find the biggest wins.',
 	'blog.load.error': 'Failed to load posts: {error}',
 
 	// Home

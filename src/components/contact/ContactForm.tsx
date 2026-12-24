@@ -2,15 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { submitForm } from "@growth-engine/sdk-client"
-import { BUTTON } from "@/components/site/blocks"
+import { BUTTON, CONTROL } from "@/components/site/blocks"
 import { TEAM_EMAIL } from "@/data/company"
 import { choicesOf, HONEYPOT_FIELD, inputPropsOf, submitContactForm, type PublicContactForm } from "@/lib/contact-form"
 import type { ContactFormMode } from "@/lib/contact-form-mode"
 import type { FormField } from "@/lib/forms-server"
 
 const PANEL = "min-w-0 border-t-4 border-primary bg-white p-[clamp(1.125rem,3vw,3.125rem)]"
-const CONTROL =
-	"mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content placeholder:text-base-content/70 aria-invalid:border-2 aria-invalid:border-error focus-ring-light"
 const EMAIL_LINK =
 	"rounded-sm text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:text-base-content focus-ring-light"
 

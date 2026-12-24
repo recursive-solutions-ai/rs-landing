@@ -10,10 +10,13 @@ import {
 	getBusinessConfig,
 	getRelatedPosts,
 } from '@growth-engine/sdk-server'
-import { BlogContent, TopicChips } from '@growth-engine/sdk-client/components'
+import { BlogContent } from '@growth-engine/sdk-client/components'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
+import { TopicLinks } from '@/components/blog/TopicLinks'
+import { ClosingSection } from '@/components/site/ClosingSection'
+import { PageFrame, SECTION, SHELL, TEXT_LINK } from '@/components/site/blocks'
 import { ContentImage } from '@/components/ui/ContentImage'
-import { optimizeContentImages } from '@/lib/optimize-content-images'
+import { CONTENT_IMAGE_SIZES, optimizeContentImages } from '@/lib/optimize-content-images'
 import { getDictionary, t } from '@/i18n'
 import { supportedLocales } from '@/i18n/config'
 import { getDbOrNull } from '@/lib/db'
@@ -25,6 +28,9 @@ import { normalizeBlogKeywords } from '@/lib/blog-keywords'
 import { normalizeContentLocaleLinks } from '@/lib/content-locale-links'
 
 export const revalidate = 120
+
+/** One reading column for the title, picture and text: about 75 characters a line. */
+const COLUMN = 'mx-auto max-w-[42.5rem]'
 
 // Render slugs that generateStaticParams didn't prebuild (posts added after the
 // last build, or ALL posts when the build ran without Turso env) on demand
@@ -114,77 +120,71 @@ export default async function BlogPostPage({
 	])
 
 	return (
-		<main className="container mx-auto px-4 py-12">
+		<PageFrame>
 			<JsonLd data={breadcrumb} />
-			<nav className="mb-8">
-				<Link href={localizedPath('/blog', locale)} className="text-sm text-primary hover:underline">
-					← {t(dict, 'blog.back')}
-				</Link>
-			</nav>
+			<article>
+				<header className="bg-neutral text-neutral-content">
+					<div className={`${SHELL} py-[clamp(3rem,5vw,5rem)]`}>
+						<div className={COLUMN}>
+							<h1 className="text-[clamp(2rem,3.6vw,2.875rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-balance">
+								{post.title}
+							</h1>
+							<time className="mt-5 block text-neutral-content/90">{date}</time>
+							<Link href={localizedPath('/blog', locale)} className={`${TEXT_LINK.dark} mt-5`}>
+								{t(dict, 'blog.back')}
+							</Link>
+						</div>
+					</div>
+				</header>
 
-			<article className="max-w-3xl mx-auto">
-				{post.heroImageUrl && (
-					<figure className="relative aspect-video overflow-hidden rounded-xl mb-8">
-						{/* LCP image: article is max-w-3xl (768px) inside container px-4 */}
-						<ContentImage
-							src={post.heroImageUrl}
-							alt=""
-							fill
-							sizes="(max-width: 800px) 100vw, 768px"
-							loading="eager"
-							fetchPriority="high"
-							className="object-cover"
+				<div className={SECTION}>
+					<div className={`${COLUMN} article-body`}>
+						{post.heroImageUrl && (
+							<figure className="relative mb-10 aspect-video overflow-hidden rounded-[3px] bg-base-200">
+								{/* LCP image: fills the reading column */}
+								<ContentImage
+									src={post.heroImageUrl}
+									alt=""
+									fill
+									sizes={CONTENT_IMAGE_SIZES}
+									loading="eager"
+									fetchPriority="high"
+									className="object-cover"
+								/>
+							</figure>
+						)}
+
+						{/* html carries the next/image-optimized body; post.content stays
+						    untouched so JSON-LD (FAQ, word count, images) is unchanged. */}
+						<BlogContent
+							html={optimizeContentImages(content)}
+							post={{
+								...post,
+								content,
+								keywords: normalizeBlogKeywords(post.keywords),
+							}}
+							author={author ?? undefined}
+							business={business ?? undefined}
 						/>
-					</figure>
-				)}
-
-				<time className="text-sm text-base-content/65">{date}</time>
-				<h1 className="text-4xl font-bold mt-2 mb-8">{post.title}</h1>
-
-				{/* html carries the next/image-optimized body; post.content stays
-				    untouched so JSON-LD (FAQ, word count, images) is unchanged. */}
-				<BlogContent
-					html={optimizeContentImages(content)}
-					post={{
-						...post,
-						content,
-						keywords: normalizeBlogKeywords(post.keywords),
-					}}
-					author={author ?? undefined}
-					business={business ?? undefined}
-				/>
-				<section className="mt-12 rounded-2xl border border-base-300 bg-base-100 p-8 text-center md:p-10">
-					<h2 className="font-display text-2xl font-bold text-base-content md:text-3xl">
-						{t(dict, 'blog.cta.firm.heading')}
-					</h2>
-					<p className="mx-auto mt-3 max-w-xl leading-relaxed text-base-content/70">
-						{t(dict, 'blog.cta.firm.body')}
-					</p>
-					<Link href={localizedPath('/contact', locale)} className="btn btn-primary mt-6 px-8 font-bold">
-						{t(dict, 'blog.cta.book.call')}
-					</Link>
-				</section>
-				<TopicChips
-					topics={topics}
-					locale={locale}
-					localePrefix={localePrefix(locale)}
-					label={t(dict, 'blog.filed.under')}
-					showCounts={false}
-					className="mt-10"
-				/>
+						<TopicLinks
+							topics={topics}
+							locale={locale}
+							label={t(dict, 'blog.filed.under')}
+							showCounts={false}
+							className="mt-12"
+						/>
+					</div>
+				</div>
 			</article>
 
-			<div className="max-w-5xl mx-auto">
-				{/* One row only: 3 cards stay on a single md:grid-cols-3 row, where 4+
-				    would wrap to 2x2 below lg. No cta prop: the firm CTA above the
-				    topic chips is the post's one booking prompt. */}
-				<RelatedArticles
-					posts={relatedPosts.slice(0, 3)}
-					locale={locale}
-					localePrefix={localePrefix(locale)}
-					heading={t(dict, 'blog.related.posts')}
-				/>
-			</div>
-		</main>
+			{/* One row only: three cards fill the grid's three columns. */}
+			<RelatedArticles
+				posts={relatedPosts.slice(0, 3)}
+				locale={locale}
+				localePrefix={localePrefix(locale)}
+				heading={t(dict, 'blog.related.posts')}
+			/>
+			<ClosingSection locale={locale} />
+		</PageFrame>
 	)
 }

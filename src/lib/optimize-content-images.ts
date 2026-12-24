@@ -12,7 +12,7 @@ import { isOptimizableImage, warnUnoptimizedImage } from '@/lib/remote-images'
  * Dimensions are unknown, so no width/height attributes are emitted. With a
  * w-descriptor srcset the browser treats an image's intrinsic width as the
  * `sizes` value, so an image narrower than that would be upscaled; every live
- * body image is >= 1024px wide (measured) against the 768px sizes below.
+ * body image is >= 1024px wide (measured) against the 680px sizes below.
  *
  * Not transformed: images in fenced code, inline code, <pre>/<code>,
  * <script>/<style> and HTML comments; reference-style markdown images
@@ -21,8 +21,8 @@ import { isOptimizableImage, warnUnoptimizedImage } from '@/lib/remote-images'
  * `[image] unoptimized_remote_host`.
  */
 
-/** Article is max-w-3xl (768px) inside container px-4. */
-export const CONTENT_IMAGE_SIZES = '(max-width: 800px) 100vw, 768px'
+/** The article column is 42.5rem (680px) inside `SHELL`, whose sides are 6vw. */
+export const CONTENT_IMAGE_SIZES = '(min-width: 780px) 680px, 88vw'
 
 // Required by getImageProps but discarded: the real dimensions are unknown.
 const PLACEHOLDER_WIDTH = 1600

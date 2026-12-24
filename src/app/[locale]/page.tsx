@@ -1,8 +1,13 @@
 import type { Metadata } from "next"
 import { socialImageMetadata } from "@/lib/social-image"
+import { getLatestPosts } from "@/lib/latest-posts"
 import { robotsFor } from "@/lib/page-metadata"
 import { buildUrl } from "@/lib/sitemap-shared"
 import { HomeSections } from "@/components/home/HomeSections"
+
+// The page shows the newest blog posts. Without this it would be frozen at build
+// time until the next deploy; same window as the blog list.
+export const revalidate = 60
 
 export async function generateMetadata({
 	params,
@@ -36,5 +41,5 @@ export default async function HomePage({
 	params: Promise<{ locale: string }>
 }) {
 	const { locale } = await params
-	return <HomeSections locale={locale} />
+	return <HomeSections posts={await getLatestPosts(locale)} locale={locale} />
 }

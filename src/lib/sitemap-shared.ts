@@ -26,8 +26,12 @@ export const PAGES_2027: readonly string[] = [
 	'/industries/consultants',
 	'/industries/contractors',
 	'/industries/startups',
+	'/blog',
 	'/contact',
 ]
+
+/** Topic pages (`/blog/topic/<slug>`) are not a fixed list, so the switch covers them by address. Posts are never behind it. */
+export const TOPIC_PATH_2027 = '/blog/topic/'
 
 /** Pages still in the old design: always indexable and listed. */
 export const STATIC_PAGES = [
@@ -35,7 +39,6 @@ export const STATIC_PAGES = [
 	'/use-cases/roadmap-tax',
 	'/use-cases/mantle-tax',
 	'/use-cases/livecase',
-	'/blog',
 	'/free-seo-geo-review',
 	'/how-lucy-works',
 	'/privacy',
@@ -139,8 +142,9 @@ async function fetchTopics(locale: string): Promise<TopicSitemapEntry[]> {
 	}
 }
 
-/** Topic hub pages (`/blog/topic/<slug>`), one per keyword shared by 2+ posts. */
+/** Topic hub pages (`/blog/topic/<slug>`), one per keyword shared by 2+ posts. None while they are noindex. */
 export async function buildTopicEntries(): Promise<SitemapEntry[]> {
+	if (!INDEX_2027_PAGES) return []
 	const perLocale = await Promise.all(
 		supportedLocales.map(async (locale) => ({ locale, topics: await fetchTopics(locale) })),
 	)
@@ -149,7 +153,7 @@ export async function buildTopicEntries(): Promise<SitemapEntry[]> {
 		for (const topic of topics) {
 			if (typeof topic.slug !== 'string' || topic.slug.length === 0) continue
 			entries.push({
-				url: buildUrl(`/blog/topic/${encodeURIComponent(topic.slug)}`, locale),
+				url: buildUrl(`${TOPIC_PATH_2027}${encodeURIComponent(topic.slug)}`, locale),
 				changeFrequency: 'weekly',
 				priority: 0.7,
 			})

@@ -1,10 +1,13 @@
 import { socialImageMetadata } from '@/lib/social-image'
 import type { Metadata } from 'next'
 import { getBlogPosts, getBlogTopics } from '@growth-engine/sdk-server'
-import { TopicChips } from '@growth-engine/sdk-client/components'
 import { BlogList } from '@/components/blog/BlogList'
+import { TopicLinks } from '@/components/blog/TopicLinks'
+import { PageIntro } from '@/components/site/PageIntro'
+import { PageFrame, SECTION } from '@/components/site/blocks'
 import { getDictionary, t } from '@/i18n'
 import { getDbOrNull } from '@/lib/db'
+import { robotsFor } from '@/lib/page-metadata'
 import { buildUrl } from '@/lib/sitemap-shared'
 import { localePrefix } from '@/lib/i18n-utils'
 
@@ -16,9 +19,9 @@ export async function generateMetadata({
 	params: Promise<{ locale: string }>
 }): Promise<Metadata> {
 	const { locale } = await params
-	const title = 'AI for Professional Services Firms | Recursive Solutions'
+	const title = 'Blog: Practical Guides for Small Businesses'
 	const description =
-		'Practical guides on AI consulting, automation, and operational intelligence for service businesses, from the team at Recursive Solutions.'
+		'Practical guides on getting found, using AI and automation, and keeping work moving, from the team at Recursive Solutions.'
 	const social = socialImageMetadata(title)
 	return {
 		...social,
@@ -34,6 +37,7 @@ export async function generateMetadata({
 			type: 'website',
 			...social.openGraph,
 		},
+		robots: robotsFor('/blog'),
 	}
 }
 
@@ -53,32 +57,24 @@ export default async function BlogPage({
 		: [[], []]
 
 	return (
-		<main className="container mx-auto px-4 py-12">
-			<h1 className="text-4xl font-bold text-center mb-2">{t(dict, 'blog.heading')}</h1>
-			<p className="text-center text-base-content/65 mb-10">
-				{t(dict, 'blog.subtitle')}
-			</p>
+		<PageFrame>
+			<PageIntro heading={t(dict, 'blog.heading')} body={t(dict, 'blog.subtitle')} />
+			<div className={SECTION}>
+				<BlogList
+					posts={posts}
+					locale={locale}
+					localePrefix={localePrefix(locale)}
+					translations={{
+						noPostsMessage: t(dict, 'blog.no.posts'),
+						clearSearchLabel: t(dict, 'blog.clear.search'),
+						searchLabel: t(dict, 'blog.search.label'),
+					}}
+				/>
 
-			<BlogList
-				posts={posts}
-				locale={locale}
-				localePrefix={localePrefix(locale)}
-				translations={{
-					noPostsMessage: t(dict, 'blog.no.posts'),
-					clearSearchLabel: t(dict, 'blog.clear.search'),
-					searchPlaceholder: t(dict, 'blog.search.placeholder'),
-				}}
-			/>
-
-			{/* Every hub, as crawlable links. Below the list: with ~80 hubs, the
-			    chips above it would push the posts off the first screen. */}
-			<TopicChips
-				topics={topics}
-				locale={locale}
-				localePrefix={localePrefix(locale)}
-				label={t(dict, 'blog.topics.label')}
-				className="mt-16"
-			/>
-		</main>
+				{/* Every hub, as crawlable links. Below the list: with ~80 hubs, the
+				    chips above it would push the posts off the first screen. */}
+				<TopicLinks topics={topics} locale={locale} label={t(dict, 'blog.topics.label')} className="mt-16" />
+			</div>
+		</PageFrame>
 	)
 }

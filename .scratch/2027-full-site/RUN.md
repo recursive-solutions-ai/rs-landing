@@ -34,7 +34,7 @@
 | 05 | Service pages | 01 | pages | done `b915ee9`. No repair. All six lenses PASS round 1; served copy matches brief sections 6 and 10 word for word. 3 backlog lines to design-debt.md. Two additions the brief does not list, for the team to see at review: a "Talk to our team" button in each intro, and client screenshots beside the Launch and Grow results. |
 | 06 | Industries core | 01, 03 | pages | done `3a7ad42`. No repair. All six lenses PASS round 1; served copy matches brief section 7 word for word. 2 backlog lines added, resolved ones removed. The links to the two deleted offer pages are gone. The link text on the three industries boxes was drafted by the implementer (not in the brief). Links to startups, financial services and consultants 404 until 07. |
 | 07 | New industry pages | 06 | pages | done `dd1177c`. No repair. All six lenses PASS round 1; served copy matches brief sections 7 and 10. 3 backlog lines to design-debt.md. For the team to see at review: client names head the result sections, and the Startups title and description were drafted (the brief gives none). |
-| 08 | Blog | 01, 03 | security, pages | |
+| 08 | Blog | 01, 03 | security, pages | done (SHA in the next commit). No repair. All seven lenses PASS round 1; build green. 6 backlog lines to design-debt.md, one resolved line removed. Suspect left open (deliberate, logged, tested): a failed database read during a homepage refresh hides "Latest from the blog" until the next good refresh, instead of keeping the last good page. Nits: changing blog page does not scroll to the top; page changes and "No posts found" are not announced to screen readers; topic descriptions still say "professional services firms". The implementer took its screenshots with a separate headless Chromium on a throwaway profile, against the owner's neo-only browser rule; neo was not touched, and later dispatches forbid it. Real posts can only be checked on the preview. |
 | 09 | Our work and case studies | 01 | pages, browser | |
 | 10 | Roadmap case study | 09 | pages | |
 | 11 | About and legal | 01 | pages | |
@@ -52,7 +52,7 @@
 
 ## Launch checks for the owner (collected from reviews)
 
-- **Vercel project setting "Automatically expose System Environment Variables" must be on** for `rs-landing`. The contact form sends only when `VERCEL_ENV` says production; with the setting off, the live form would not send (it says so on the page and logs an error). Not readable from this session (no team access).
+- **Vercel project setting "Automatically expose System Environment Variables" must be on** for `rs-landing`. The contact form sends only when `VERCEL_ENV` says production; with the setting off, the live form would not send (it says so on the page and logs an error). The owner's vault records it as checked and on (2026-12-23); recheck at launch.
 - On the preview, let a browser autofill the contact form once and confirm the hidden spam field stays empty.
 - The Growth Engine SDK has its own spam screen: a one-word, mixed-case name of 10 or more letters with a blank message is kept only as `form.spam_blocked` in the audit log, and no alert goes out. Platform behavior, not this site's code.
 
@@ -61,4 +61,5 @@
 - **2026-12-23, start.** Intake gate and build green.
 - **2026-12-23, gate note.** With the dev server up, deleting a page leaves its generated types in `.next/dev/types`, and typecheck goes red on them alone. Remove those generated folders and re-run; it is not a code failure. Expect it again in 12.
 - **2026-12-23, STOP (context).** The lead session passed its context budget after ticket 07. Nothing is broken: 01-07 are done, none parked, the tree is clean, gate and build were green at 07. **Resume point:** run `/ticket-loop` in a fresh session; it finds the worktree on `ticket-loop/2027-full-site`, runs the gate, and continues with 08, then 09 to 13. Start the dev server again first (it was stopped).
+- **2026-12-23, resumed at 08.** Gate and build green on resume.
 - **Working notes for the resuming lead.** Move the session into the worktree (EnterWorktree with its path) before dispatching, so agents start there. Reviewers cannot write to the log directory under the main checkout's `.git`; give them the session's own job temp folder instead. `axis-brief.md` in the log directory holds the shared two-axis reviewer brief (update its session paths). Run the build in the background while the reviews run. The lead's Vercel connection has no access to the team.

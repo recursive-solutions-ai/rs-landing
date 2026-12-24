@@ -2,7 +2,7 @@ import Link from "next/link"
 import { localizedPath } from "@/lib/i18n-utils"
 
 // The 2027 design's shared building blocks: layout shell, section spacing,
-// buttons, text links, headings and cards. Every 2027 page and form uses these
+// buttons, text links, headings, cards and form fields. Every 2027 page and form uses these
 // instead of its own class strings. No motion: hover and focus states only.
 
 /** Background a control sits on; it picks the hover color and focus ring that show there. */
@@ -37,6 +37,10 @@ export const TEXT_LINK: Record<Surface, string> = {
 	light: `${TEXT_LINK_BASE} hover:border-accent hover:text-primary focus-ring-light`,
 	dark: `${TEXT_LINK_BASE} hover:text-secondary focus-ring-dark`,
 }
+
+/** A text field, select or text area under its visible label. */
+export const CONTROL =
+	"mt-2 block min-h-11 w-full rounded-[3px] border border-base-content/60 bg-white px-3 py-3 text-base font-normal text-base-content placeholder:text-base-content/70 aria-invalid:border-2 aria-invalid:border-error focus-ring-light"
 
 /** The site's one call to action. */
 export const CTA = { label: "Talk to our team", href: "/contact" } as const

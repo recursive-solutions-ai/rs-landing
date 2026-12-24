@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildStaticEntries, buildTopicEntries, SITE_URL } from './sitemap-shared'
 
 // The launch switch, flipped per test to cover both positions.
@@ -21,6 +21,17 @@ function stubFetch(response: () => Promise<Response>) {
 }
 
 describe('buildTopicEntries', () => {
+	beforeEach(() => {
+		indexing.on = true
+	})
+
+	it('lists no hubs, and asks for none, while the indexing switch is off (they are noindex)', async () => {
+		indexing.on = false
+		const fetchMock = stubFetch(async () => Response.json([{ slug: 'workflow-automation' }]))
+		expect(await buildTopicEntries()).toEqual([])
+		expect(fetchMock).not.toHaveBeenCalled()
+	})
+
 	it('lists one bare-URL entry per topic hub', async () => {
 		const fetchMock = stubFetch(async () =>
 			Response.json([
@@ -66,7 +77,8 @@ describe('buildStaticEntries', () => {
 		expect(paths()).not.toContain('/')
 		expect(paths()).not.toContain('/contact')
 		expect(paths().some((p) => p.startsWith('/services') || p.startsWith('/industries'))).toBe(false)
-		expect(paths()).toContain('/blog')
+		expect(paths()).not.toContain('/blog')
+		expect(paths()).toContain('/privacy')
 	})
 
 	it('lists the 2027 pages, homepage first, when the switch is on', () => {
@@ -76,6 +88,7 @@ describe('buildStaticEntries', () => {
 		expect(entries[0]).toMatchObject({ url: `${SITE_URL}/`, priority: 1 })
 		expect(paths()).toEqual(
 			expect.arrayContaining([
+				'/blog',
 				'/contact',
 				'/services/launch',
 				'/services/grow',

@@ -1,11 +1,11 @@
 import { socialImageMetadata } from '@/lib/social-image'
 import type { Metadata } from 'next'
 import { INDEX_2027_PAGES } from '@/lib/indexing-switch'
-import { PAGES_2027, buildUrl } from '@/lib/sitemap-shared'
+import { PAGES_2027, TOPIC_PATH_2027, buildUrl } from '@/lib/sitemap-shared'
 
-/** The robots rule for a page in `PAGES_2027`, set by the indexing switch; undefined for every other page. */
+/** The robots rule for a page in `PAGES_2027` or a blog topic page, set by the indexing switch; undefined for every other page. */
 export function robotsFor(path: string): Metadata['robots'] {
-	return PAGES_2027.includes(path) ? { index: INDEX_2027_PAGES, follow: true } : undefined
+	return PAGES_2027.includes(path) || path.startsWith(TOPIC_PATH_2027) ? { index: INDEX_2027_PAGES, follow: true } : undefined
 }
 
 /**

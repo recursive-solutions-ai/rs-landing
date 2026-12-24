@@ -30,7 +30,7 @@ const fr: Dictionary = {
 	// Blog
 	'blog.heading': 'Blog',
 	'blog.subtitle': 'Derniers articles et analyses',
-	'blog.search.placeholder': 'Rechercher des articles...',
+	'blog.search.label': 'Rechercher des articles',
 	'blog.no.posts': 'Aucun article trouv\u00E9',
 	'blog.clear.search': 'Effacer la recherche',
 	'blog.back': 'Retour au blog',
@@ -44,9 +44,6 @@ const fr: Dictionary = {
 	'blog.topic.title.short': '{topic} : articles',
 	'blog.topic.description.short': 'Parcourez {count} articles sur {topic} : des guides pratiques pour les cabinets de services, par Recursive Solutions.',
 	'blog.topic.description': 'Parcourez {count} articles sur {topic} : des guides pratiques sur l\'IA, l\'automatisation et la croissance pour les cabinets de services, par Recursive Solutions.',
-	'blog.cta.book.call': 'R\u00E9server une consultation',
-	'blog.cta.firm.heading': 'O\u00F9 votre cabinet repose-t-il encore sur vous ?',
-	'blog.cta.firm.body': 'Parlez-nous de votre cabinet et nous organiserons un court appel de d\u00E9couverte pour trouver les plus grands gains.',
 	'blog.load.error': '\u00C9chec du chargement des articles : {error}',
 
 	// Home

@@ -1,18 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { BlogSearch } from '@growth-engine/sdk-client/components'
+import { BUTTON, CARD_GRID, CONTROL } from '@/components/site/blocks'
 import { BlogCard, type BlogCardPost } from './BlogCard'
 import { paginationItems } from '@/lib/pagination'
 
 const BLOG_POSTS_PER_PAGE = 9
-
-/**
- * Grid is 1 col < md, 2 cols md, 3 cols lg inside `container mx-auto px-4`
- * (container caps at 1536px, so cards top out near 485px wide).
- */
-export const BLOG_LIST_IMAGE_SIZES =
-	'(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1535px) 33vw, 485px'
 
 /** Cards in the first desktop row are above the fold on the blog index. */
 const EAGER_CARDS = 3
@@ -25,69 +18,66 @@ interface BlogListProps {
 	translations: {
 		noPostsMessage: string
 		clearSearchLabel: string
-		searchPlaceholder: string
+		/** Visible label of the search field. */
+		searchLabel: string
 	}
 	/** Posts per page (default 9). */
 	postsPerPage?: number
 }
 
-interface PaginationRenderOptions {
-	current: number
-	total: number
-	siblings: number
-	/** Size classes for every join item (button height / width). */
-	size: string
-	onChange: (page: number) => void
-}
+const PAGE_BUTTON =
+	'inline-flex min-h-11 min-w-11 items-center justify-center rounded-[5px] border border-base-content/60 px-3 font-bold not-aria-[current]:hover:border-primary not-aria-[current]:hover:text-primary aria-[current]:border-primary aria-[current]:bg-primary aria-[current]:text-primary-content disabled:pointer-events-none disabled:opacity-50 focus-ring-light'
 
-function renderPagination({ current, total, siblings, size, onChange }: PaginationRenderOptions) {
+/** Previous and Next around the page numbers; phones get "Page 2 of 5" instead of the numbers. */
+function Pagination({ current, total, onChange }: { current: number; total: number; onChange: (page: number) => void }) {
 	return (
-		<>
+		<nav aria-label="Blog pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
 			<button
-				className={`join-item btn ${size}`}
+				className={PAGE_BUTTON}
 				disabled={current <= 1}
 				onClick={() => onChange(current - 1)}
 				aria-label="Previous page"
 			>
-				«
+				Previous
 			</button>
-			{paginationItems(current, total, siblings).map((item, i) =>
-				item === 'ellipsis' ? (
-					<span
-						key={`ellipsis-${i}`}
-						aria-hidden="true"
-						className={`join-item btn ${size} pointer-events-none cursor-default`}
-					>
-						…
-					</span>
-				) : (
-					<button
-						key={item}
-						className={`join-item btn ${size} ${item === current ? 'btn-active' : ''}`}
-						onClick={() => onChange(item)}
-						aria-label={`Page ${item}`}
-						aria-current={item === current ? 'page' : undefined}
-					>
-						{item}
-					</button>
-				),
-			)}
+			<span className="px-2 sm:hidden">
+				Page {current} of {total}
+			</span>
+			<div className="hidden gap-2 sm:flex">
+				{paginationItems(current, total, 1).map((item, i) =>
+					item === 'ellipsis' ? (
+						<span key={`ellipsis-${i}`} aria-hidden="true" className="inline-flex min-w-6 items-center justify-center">
+							…
+						</span>
+					) : (
+						<button
+							key={item}
+							className={PAGE_BUTTON}
+							onClick={() => onChange(item)}
+							aria-label={`Page ${item}`}
+							aria-current={item === current ? 'page' : undefined}
+						>
+							{item}
+						</button>
+					),
+				)}
+			</div>
 			<button
-				className={`join-item btn ${size}`}
+				className={PAGE_BUTTON}
 				disabled={current >= total}
 				onClick={() => onChange(current + 1)}
 				aria-label="Next page"
 			>
-				»
+				Next
 			</button>
-		</>
+		</nav>
 	)
 }
 
 /**
  * Local replacement for the SDK BlogList (client-side search + pagination),
- * ported 1:1 minus the authors / URL-driven pagination props this site never
- * passes. Cards use the local next/image-backed BlogCard.
+ * minus the authors / URL-driven pagination props this site never passes, in the
+ * 2027 design. Cards use the local next/image-backed BlogCard.
  */
 export function BlogList({ posts, locale, localePrefix, translations, postsPerPage }: BlogListProps) {
 	const perPage = postsPerPage ?? BLOG_POSTS_PER_PAGE
@@ -107,26 +97,32 @@ export function BlogList({ posts, locale, localePrefix, translations, postsPerPa
 
 	return (
 		<section aria-label="Blog posts">
-			<BlogSearch
-				value={search}
-				onChange={(v) => {
-					setSearch(v)
-					setClientPage(1)
-				}}
-				placeholder={translations.searchPlaceholder}
-			/>
+			<search className="mb-10 block max-w-md">
+				<label className="font-bold">
+					{translations.searchLabel}
+					<input
+						type="search"
+						value={search}
+						onChange={(e) => {
+							setSearch(e.target.value)
+							setClientPage(1)
+						}}
+						className={CONTROL}
+					/>
+				</label>
+			</search>
 
 			{paginated.length === 0 ? (
-				<div className="text-center py-16 text-base-content/50">
+				<div className="py-8">
 					<p className="text-lg">{translations.noPostsMessage}</p>
 					{search && (
-						<button onClick={() => setSearch('')} className="btn btn-ghost btn-sm mt-2">
+						<button onClick={() => setSearch('')} className={`${BUTTON.light} mt-4`}>
 							{translations.clearSearchLabel}
 						</button>
 					)}
 				</div>
 			) : (
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				<div className={`${CARD_GRID} min-[850px]:gap-y-12`}>
 					{paginated.map((post, i) => (
 						<BlogCard
 							key={post.slug}
@@ -138,26 +134,13 @@ export function BlogList({ posts, locale, localePrefix, translations, postsPerPa
 							createdAt={post.createdAt}
 							locale={locale}
 							localePrefix={localePrefix}
-							imageSizes={BLOG_LIST_IMAGE_SIZES}
 							eager={clientPage === 1 && i < EAGER_CARDS}
 						/>
 					))}
 				</div>
 			)}
 
-			{totalPages > 1 && (
-				<div className="flex justify-center mt-8">
-					<nav aria-label="Blog pagination">
-						{/* Below sm: no siblings and larger tap targets so it fits 320px viewports. */}
-						<div className="join sm:hidden">
-							{renderPagination({ current: clientPage, total: totalPages, siblings: 0, size: 'btn-md min-w-10 px-0', onChange: setClientPage })}
-						</div>
-						<div className="join hidden sm:inline-flex">
-							{renderPagination({ current: clientPage, total: totalPages, siblings: 1, size: 'btn-sm', onChange: setClientPage })}
-						</div>
-					</nav>
-				</div>
-			)}
+			{totalPages > 1 && <Pagination current={clientPage} total={totalPages} onChange={setClientPage} />}
 		</section>
 	)
 }

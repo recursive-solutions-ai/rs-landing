@@ -1,12 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
+import { BlogCard, type BlogCardPost } from "@/components/blog/BlogCard"
 import { ClosingSection } from "@/components/site/ClosingSection"
 import { LinkBoxes, type LinkBox } from "@/components/site/LinkBoxes"
 import { ResultFigure } from "@/components/site/ResultFigure"
 import { TeamGrid } from "@/components/site/TeamGrid"
 import { CARD, CARD_GRID, CtaButton, EM, H2, H3, H3_SMALL, LEAD, PageFrame, SECTION, SHELL, SPLIT, TEXT_LINK } from "@/components/site/blocks"
 import { CASE_STUDIES } from "@/data/case-studies"
-import { localizedPath } from "@/lib/i18n-utils"
+import { localePrefix, localizedPath } from "@/lib/i18n-utils"
 import { DayExampleSwitcher } from "./DayExampleSwitcher"
 import craftsman from "./images/craftsman-workbench.jpg"
 import meeting from "./images/office-meeting.jpg"
@@ -267,7 +268,38 @@ function Team({ locale }: { locale: string }) {
 	)
 }
 
-export function HomeSections({ locale }: { locale: string }) {
+/** Left out when there are no posts to show. */
+function LatestPosts({ posts, locale }: { posts: ReadonlyArray<BlogCardPost>; locale: string }) {
+	if (posts.length === 0) return null
+	return (
+		<section id="latest-posts" aria-labelledby="home-posts-h" className="bg-base-200">
+			<div className={SECTION}>
+				<h2 id="home-posts-h" className={`${H2} mb-9`}>
+					Latest <em className={EM}>from the blog</em>
+				</h2>
+				<div className={CARD_GRID}>
+					{posts.map((post) => (
+						<BlogCard
+							key={post.slug}
+							slug={post.slug}
+							title={post.title}
+							content={post.content}
+							heroImageUrl={post.heroImageUrl}
+							seoDesc={post.seoDesc}
+							createdAt={post.createdAt}
+							locale={locale}
+							localePrefix={localePrefix(locale)}
+							as="h3"
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+/** `posts`: the newest blog posts, newest first. */
+export function HomeSections({ posts, locale }: { posts: ReadonlyArray<BlogCardPost>; locale: string }) {
 	return (
 		<PageFrame>
 			<Hero locale={locale} />
@@ -276,6 +308,7 @@ export function HomeSections({ locale }: { locale: string }) {
 			<DayWithOurTeam />
 			<HowWeWork />
 			<Team locale={locale} />
+			<LatestPosts posts={posts} locale={locale} />
 			<ClosingSection id="contact" locale={locale} />
 		</PageFrame>
 	)

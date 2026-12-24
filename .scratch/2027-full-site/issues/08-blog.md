@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01, 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] List, topic and post pages use the 2027 design; article text stays comfortable to read, and tables, images, code and quotes in post bodies are styled
 - [ ] The old end-of-post prompt is replaced by the closing section; "Book a Consult" is gone from the dictionaries

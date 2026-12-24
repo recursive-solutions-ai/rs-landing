@@ -3,10 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getBlogTopic, getBlogTopics } from '@growth-engine/sdk-server'
-import { TopicChips } from '@growth-engine/sdk-client/components'
 import { BlogList } from '@/components/blog/BlogList'
+import { TopicLinks } from '@/components/blog/TopicLinks'
+import { PageIntro } from '@/components/site/PageIntro'
+import { PageFrame, SECTION, TEXT_LINK } from '@/components/site/blocks'
 import { getDictionary, t } from '@/i18n'
 import { getDbOrNull } from '@/lib/db'
+import { robotsFor } from '@/lib/page-metadata'
 import { buildUrl } from '@/lib/sitemap-shared'
 import { breadcrumbLd } from '@/lib/seo-config'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -39,7 +42,8 @@ export async function generateMetadata({
 	const dict = await getDictionary(locale)
 	const title = topicMetaTitle(dict, page.topic.label)
 	const description = topicMetaDescription(dict, page.topic.label, page.topic.postCount)
-	const url = buildUrl(`/blog/topic/${page.topic.slug}`, locale)
+	const path = `/blog/topic/${page.topic.slug}`
+	const url = buildUrl(path, locale)
 	const social = socialImageMetadata(title)
 	return {
 		...social,
@@ -47,6 +51,7 @@ export async function generateMetadata({
 		description,
 		alternates: { canonical: url },
 		openGraph: { title, description, url, type: 'website', ...social.openGraph },
+		robots: robotsFor(path),
 	}
 }
 
@@ -71,42 +76,41 @@ export default async function BlogTopicPage({
 	])
 
 	return (
-		<main className="container mx-auto px-4 py-12">
+		<PageFrame>
 			<JsonLd data={breadcrumb} />
-			<nav className="mb-8">
-				<Link href={localizedPath('/blog', locale)} className="text-sm text-primary hover:underline">
-					← {t(dict, 'blog.back')}
-				</Link>
-			</nav>
-
-			<h1 className="text-4xl font-bold text-center mb-2">{title}</h1>
-			<p className="text-center text-base-content/65 mb-10">
-				{t(dict, 'blog.topic.subtitle', {
+			<PageIntro
+				heading={title}
+				body={t(dict, 'blog.topic.subtitle', {
 					topic: page.topic.label,
 					count: String(page.topic.postCount),
 				})}
-			</p>
-
-			<BlogList
-				posts={page.posts}
-				locale={locale}
-				localePrefix={localePrefix(locale)}
-				postsPerPage={Math.max(page.posts.length, 1)}
-				translations={{
-					noPostsMessage: t(dict, 'blog.no.posts'),
-					clearSearchLabel: t(dict, 'blog.clear.search'),
-					searchPlaceholder: t(dict, 'blog.search.placeholder'),
-				}}
+				action={
+					<Link href={localizedPath('/blog', locale)} className={TEXT_LINK.dark}>
+						{t(dict, 'blog.back')}
+					</Link>
+				}
 			/>
+			<div className={SECTION}>
+				<BlogList
+					posts={page.posts}
+					locale={locale}
+					localePrefix={localePrefix(locale)}
+					postsPerPage={Math.max(page.posts.length, 1)}
+					translations={{
+						noPostsMessage: t(dict, 'blog.no.posts'),
+						clearSearchLabel: t(dict, 'blog.clear.search'),
+						searchLabel: t(dict, 'blog.search.label'),
+					}}
+				/>
 
-			<TopicChips
-				topics={topics}
-				locale={locale}
-				localePrefix={localePrefix(locale)}
-				label={t(dict, 'blog.topics.label')}
-				currentSlug={page.topic.slug}
-				className="mt-16"
-			/>
-		</main>
+				<TopicLinks
+					topics={topics}
+					locale={locale}
+					label={t(dict, 'blog.topics.label')}
+					currentSlug={page.topic.slug}
+					className="mt-16"
+				/>
+			</div>
+		</PageFrame>
 	)
 }
