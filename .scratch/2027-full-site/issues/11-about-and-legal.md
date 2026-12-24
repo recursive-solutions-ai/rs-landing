@@ -6,7 +6,7 @@ Spec: `.scratch/2027-full-site/spec.md`. Copy: `Incoming/2026-12-23 Jake/recursi
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/about` matches brief section 9, 2 by 2 at every width, ending with the closing section
 - [ ] Kyle shows initials, name and role with no bio and no visible placeholder text; adding a photo and bio later is one edit in the team source

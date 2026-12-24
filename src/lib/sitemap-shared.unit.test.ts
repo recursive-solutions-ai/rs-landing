@@ -79,7 +79,8 @@ describe('buildStaticEntries', () => {
 		expect(paths().some((p) => p.startsWith('/services') || p.startsWith('/industries'))).toBe(false)
 		expect(paths()).not.toContain('/blog')
 		expect(paths().some((p) => p.startsWith('/use-cases'))).toBe(false)
-		expect(paths()).toContain('/privacy')
+		for (const path of ['/about', '/privacy', '/legal', '/cookies']) expect(paths()).not.toContain(path)
+		expect(paths()).toContain('/free-seo-geo-review')
 	})
 
 	it('lists the 2027 pages, homepage first, when the switch is on', () => {
@@ -106,6 +107,10 @@ describe('buildStaticEntries', () => {
 				'/use-cases/livecase',
 				'/use-cases/my-little-paris',
 				'/use-cases/mantle-tax',
+				'/about',
+				'/privacy',
+				'/legal',
+				'/cookies',
 				...before,
 			]),
 		)

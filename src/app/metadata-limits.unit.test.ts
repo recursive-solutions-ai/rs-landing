@@ -22,9 +22,6 @@ type MetaModule = {
 
 const pages: Array<[string, () => Promise<MetaModule>]> = [
 	['free-seo-geo-review', () => import('./[locale]/free-seo-geo-review/page')],
-	['privacy', () => import('./[locale]/privacy/layout')],
-	['legal', () => import('./[locale]/legal/layout')],
-	['cookies', () => import('./[locale]/cookies/layout')],
 ]
 
 // Finished 2027 pages by path: the indexing switch decides whether they are indexable.
@@ -47,6 +44,10 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/use-cases/livecase', () => import('./[locale]/use-cases/livecase/page')],
 	['/use-cases/my-little-paris', () => import('./[locale]/use-cases/my-little-paris/page')],
 	['/use-cases/mantle-tax', () => import('./[locale]/use-cases/mantle-tax/page')],
+	['/about', () => import('./[locale]/about/page')],
+	['/privacy', () => import('./[locale]/privacy/layout')],
+	['/legal', () => import('./[locale]/legal/layout')],
+	['/cookies', () => import('./[locale]/cookies/layout')],
 ]
 
 // Preview-only pages that are deleted before launch: noindex whatever the switch says.

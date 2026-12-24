@@ -32,7 +32,11 @@ export const PAGES_2027: readonly string[] = [
 	'/use-cases/my-little-paris',
 	'/use-cases/mantle-tax',
 	'/blog',
+	'/about',
 	'/contact',
+	'/legal',
+	'/privacy',
+	'/cookies',
 ]
 
 /** Topic pages (`/blog/topic/<slug>`) are not a fixed list, so the switch covers them by address. Posts are never behind it. */
@@ -42,9 +46,6 @@ export const TOPIC_PATH_2027 = '/blog/topic/'
 export const STATIC_PAGES = [
 	'/free-seo-geo-review',
 	'/how-lucy-works',
-	'/privacy',
-	'/legal',
-	'/cookies',
 ]
 
 export interface SitemapEntry {

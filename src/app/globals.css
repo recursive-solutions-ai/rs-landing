@@ -272,7 +272,7 @@ body {
   background-size: 40px 40px;
 }
 
-/* Blog post bodies (the SDK's `prose` markup) in the 2027 design. Plugin
+/* Blog post bodies (the SDK's `prose` markup) and legal pages in the 2027 design. Plugin
    defaults that already fit (spacing, list markers, code blocks) are left alone. */
 .article-body .prose {
   --tw-prose-body: var(--color-base-content);

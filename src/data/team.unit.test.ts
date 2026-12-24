@@ -19,10 +19,14 @@ describe('TEAM', () => {
 		}
 	})
 
-	it('gives Kyle initials and no bio until his arrive', () => {
-		const kyle = TEAM.find((p) => p.name === 'Kyle')
-		expect(kyle).toMatchObject({ initials: 'KS' })
-		expect(kyle?.photo).toBeUndefined()
-		expect(kyle?.bio).toBeUndefined()
+	// Holds for a person still waiting on a photo or bio, and after both arrive.
+	it('shows a photo or initials for everyone, and never a blank or stand-in bio', () => {
+		for (const person of TEAM) {
+			expect(person.photo ?? person.initials).toBeTruthy()
+			if (person.bio !== undefined) {
+				expect(person.bio.trim()).not.toBe('')
+				expect(person.bio).not.toMatch(/needed|tbd|placeholder|coming soon|lorem/i)
+			}
+		}
 	})
 })

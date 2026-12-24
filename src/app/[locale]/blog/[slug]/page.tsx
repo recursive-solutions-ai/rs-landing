@@ -13,8 +13,9 @@ import {
 import { BlogContent } from '@growth-engine/sdk-client/components'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { TopicLinks } from '@/components/blog/TopicLinks'
+import { ArticleHeader, COLUMN } from '@/components/site/ArticleHeader'
 import { ClosingSection } from '@/components/site/ClosingSection'
-import { PageFrame, SECTION, SHELL, TEXT_LINK } from '@/components/site/blocks'
+import { PageFrame, SECTION, TEXT_LINK } from '@/components/site/blocks'
 import { ContentImage } from '@/components/ui/ContentImage'
 import { CONTENT_IMAGE_SIZES, optimizeContentImages } from '@/lib/optimize-content-images'
 import { getDictionary, t } from '@/i18n'
@@ -28,9 +29,6 @@ import { normalizeBlogKeywords } from '@/lib/blog-keywords'
 import { normalizeContentLocaleLinks } from '@/lib/content-locale-links'
 
 export const revalidate = 120
-
-/** One reading column for the title, picture and text: about 75 characters a line. */
-const COLUMN = 'mx-auto max-w-[42.5rem]'
 
 // Render slugs that generateStaticParams didn't prebuild (posts added after the
 // last build, or ALL posts when the build ran without Turso env) on demand
@@ -123,19 +121,12 @@ export default async function BlogPostPage({
 		<PageFrame>
 			<JsonLd data={breadcrumb} />
 			<article>
-				<header className="bg-neutral text-neutral-content">
-					<div className={`${SHELL} py-[clamp(3rem,5vw,5rem)]`}>
-						<div className={COLUMN}>
-							<h1 className="text-[clamp(2rem,3.6vw,2.875rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-balance">
-								{post.title}
-							</h1>
-							<time className="mt-5 block text-neutral-content/90">{date}</time>
-							<Link href={localizedPath('/blog', locale)} className={`${TEXT_LINK.dark} mt-5`}>
-								{t(dict, 'blog.back')}
-							</Link>
-						</div>
-					</div>
-				</header>
+				<ArticleHeader title={post.title}>
+					<time className="mt-5 block text-neutral-content/90">{date}</time>
+					<Link href={localizedPath('/blog', locale)} className={`${TEXT_LINK.dark} mt-5`}>
+						{t(dict, 'blog.back')}
+					</Link>
+				</ArticleHeader>
 
 				<div className={SECTION}>
 					<div className={`${COLUMN} article-body`}>
