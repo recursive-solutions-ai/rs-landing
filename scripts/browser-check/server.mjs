@@ -31,11 +31,21 @@ function unused(name) {
 	return path
 }
 
+/** Only a site served from this machine may save results: any other open web page could reach this port too. */
+const LOCAL_SITE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/
+const RESULT_FILE = /^\w[\w.-]*\.(json|jpe?g|png)$/
+
 createServer((request, response) => {
-	response.setHeader('Access-Control-Allow-Origin', '*')
+	const origin = request.headers.origin ?? ''
+	if (LOCAL_SITE.test(origin)) response.setHeader('Access-Control-Allow-Origin', origin)
 	response.setHeader('Cache-Control', 'no-store')
 	const name = basename(new URL(request.url, 'http://localhost').pathname)
 	if (request.method === 'POST') {
+		if (!LOCAL_SITE.test(origin) || !RESULT_FILE.test(name)) {
+			response.statusCode = 403
+			response.end('refused')
+			return
+		}
 		const chunks = []
 		request.on('data', (chunk) => chunks.push(chunk))
 		request.on('end', () => {
