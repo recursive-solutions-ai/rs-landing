@@ -40,6 +40,7 @@ const switchedPages: Array<[string, () => Promise<MetaModule>]> = [
 	['/use-cases/livecase', () => import('./[locale]/use-cases/livecase/page')],
 	['/use-cases/my-little-paris', () => import('./[locale]/use-cases/my-little-paris/page')],
 	['/use-cases/mantle-tax', () => import('./[locale]/use-cases/mantle-tax/page')],
+	['/use-cases/valxcore', () => import('./[locale]/use-cases/valxcore/page')],
 	['/about', () => import('./[locale]/about/page')],
 	['/privacy', () => import('./[locale]/privacy/layout')],
 	['/legal', () => import('./[locale]/legal/layout')],

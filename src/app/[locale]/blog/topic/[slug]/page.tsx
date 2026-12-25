@@ -1,19 +1,18 @@
 import { socialImageMetadata } from '@/lib/social-image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getBlogTopic, getBlogTopics } from '@growth-engine/sdk-server'
-import { BlogList } from '@/components/blog/BlogList'
-import { TopicLinks } from '@/components/blog/TopicLinks'
-import { PageIntro } from '@/components/site/PageIntro'
-import { PageFrame, SECTION, TEXT_LINK } from '@/components/site/blocks'
+import { BlogIndex } from '@/components/rs/BlogIndex'
+import { S } from '@/components/rs/styles'
+import { TopicPills, asLabel } from '@/components/rs/TopicPills'
+import { ClosingSection } from '@/components/site/ClosingSection'
 import { getDictionary, t } from '@/i18n'
 import { getDbOrNull } from '@/lib/db'
 import { robotsFor } from '@/lib/page-metadata'
 import { buildUrl } from '@/lib/sitemap-shared'
 import { breadcrumbLd } from '@/lib/seo-config'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { localePrefix, localizedPath } from '@/lib/i18n-utils'
+import { localizedPath } from '@/lib/i18n-utils'
 import { topicMetaDescription, topicMetaTitle } from '@/lib/topic-meta'
 
 export const revalidate = 120
@@ -67,7 +66,6 @@ export default async function BlogTopicPage({
 	const dict = await getDictionary(locale)
 	const db = getDbOrNull()
 	const topics = db ? await getBlogTopics(db, locale).catch(() => []) : []
-	const title = t(dict, 'blog.topic.title', { topic: page.topic.label })
 
 	const breadcrumb = breadcrumbLd([
 		{ name: t(dict, 'nav.home'), url: buildUrl('', locale) },
@@ -76,41 +74,28 @@ export default async function BlogTopicPage({
 	])
 
 	return (
-		<PageFrame>
+		<div className="rs-site">
 			<JsonLd data={breadcrumb} />
-			<PageIntro
-				heading={title}
-				body={t(dict, 'blog.topic.subtitle', {
-					topic: page.topic.label,
-					count: String(page.topic.postCount),
-				})}
-				action={
-					<Link href={localizedPath('/blog', locale)} className={TEXT_LINK.dark}>
-						{t(dict, 'blog.back')}
-					</Link>
-				}
+			<section style={S.sectionNavy}>
+				<div className="rs-top rs-top-scene" style={{ minHeight: '380px' }}>
+					<div className="rs-top-inner">
+						<div style={S.topText}>
+							<h1 style={S.h1}>{asLabel(page.topic.label)}</h1>
+							<p style={S.lead}>
+								{t(dict, 'blog.topic.subtitle', { topic: page.topic.label, count: String(page.topic.postCount) })}
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			<BlogIndex
+				posts={page.posts.map(({ slug, title, heroImageUrl, seoDesc }) => ({ slug, title, heroImageUrl, seoDesc }))}
+				perPage={Math.max(page.posts.length, 1)}
+				topics={<TopicPills topics={topics} current={page.topic.slug} label={t(dict, 'blog.topics.label')} locale={locale} />}
+				href={localizedPath('/blog', locale)}
+				words={{ search: t(dict, 'blog.search.label'), none: t(dict, 'blog.no.posts'), clear: t(dict, 'blog.clear.search') }}
 			/>
-			<div className={SECTION}>
-				<BlogList
-					posts={page.posts}
-					locale={locale}
-					localePrefix={localePrefix(locale)}
-					postsPerPage={Math.max(page.posts.length, 1)}
-					translations={{
-						noPostsMessage: t(dict, 'blog.no.posts'),
-						clearSearchLabel: t(dict, 'blog.clear.search'),
-						searchLabel: t(dict, 'blog.search.label'),
-					}}
-				/>
-
-				<TopicLinks
-					topics={topics}
-					locale={locale}
-					label={t(dict, 'blog.topics.label')}
-					currentSlug={page.topic.slug}
-					className="mt-16"
-				/>
-			</div>
-		</PageFrame>
+			<ClosingSection line="Reading about it is free. So is telling us what’s stuck." locale={locale} />
+		</div>
 	)
 }

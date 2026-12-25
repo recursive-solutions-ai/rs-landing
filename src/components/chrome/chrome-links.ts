@@ -1,26 +1,42 @@
 import { CTA } from '@/components/site/blocks'
-import { LINKEDIN_URL, TEAM_EMAIL } from '@/data/company'
 
-export type NavLink = { label: string; href: string; links?: readonly NavLink[] }
+export type NavIcon = 'launch' | 'grow' | 'operate' | 'professional' | 'contractors' | 'startups'
+
+export type NavLink = { label: string; href: string }
+
+/** A link in a drop-down menu: an icon, a name and one line. */
+export type MenuLink = NavLink & {
+	text: string
+	icon: NavIcon
+	/** Other pages that belong to this one, so it stays marked while a visitor is on them. */
+	covers?: readonly string[]
+}
 
 /**
  * A header item: a plain link, or a group of links behind a drop-down button.
  * `sections` are the path prefixes that make it the current section.
  */
 export type NavItem = { key: string; label: string; sections: readonly string[] } & (
-	| { href: string }
-	| { links: readonly NavLink[] }
+	{ href: string } | { links: readonly MenuLink[]; all?: NavLink }
 )
 
-const SERVICES: readonly NavLink[] = [
-	{ label: 'Launch', href: '/services/launch' },
-	{ label: 'Grow', href: '/services/grow' },
-	{ label: 'Operate', href: '/services/operate' },
+const SERVICES: readonly MenuLink[] = [
+	{ label: 'Launch', href: '/services/launch', text: 'Open a new business or add a service.', icon: 'launch' },
+	{ label: 'Grow', href: '/services/grow', text: 'Get found by more of the right people.', icon: 'grow' },
+	{ label: 'Operate', href: '/services/operate', text: 'Set up the work behind the scenes.', icon: 'operate' },
 ]
 
-const PROFESSIONAL: NavLink = { label: 'Professional services', href: '/industries/professional-services' }
-const CONTRACTORS: NavLink = { label: 'Contractors and trades', href: '/industries/contractors' }
-const STARTUPS: NavLink = { label: 'Entrepreneurs and startups', href: '/industries/startups' }
+const INDUSTRIES: readonly MenuLink[] = [
+	{
+		label: 'Professional services',
+		href: '/industries/professional-services',
+		text: 'Tax, financial and consulting firms.',
+		icon: 'professional',
+		covers: ['/industries/tax', '/industries/financial-services', '/industries/consultants'],
+	},
+	{ label: 'Contractors and trades', href: '/industries/contractors', text: 'Keep every estimate moving.', icon: 'contractors' },
+	{ label: 'Entrepreneurs and startups', href: '/industries/startups', text: 'Get ready for your first client.', icon: 'startups' },
+]
 
 export const NAV_ITEMS: readonly NavItem[] = [
 	{ key: 'services', label: 'Services', sections: ['/services'], links: SERVICES },
@@ -28,19 +44,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		key: 'industries',
 		label: 'Industries',
 		sections: ['/industries'],
-		links: [
-			{ label: 'All industries', href: '/industries' },
-			{
-				...PROFESSIONAL,
-				links: [
-					{ label: 'Tax and accounting', href: '/industries/tax' },
-					{ label: 'Financial services', href: '/industries/financial-services' },
-					{ label: 'Consultants', href: '/industries/consultants' },
-				],
-			},
-			CONTRACTORS,
-			STARTUPS,
-		],
+		links: INDUSTRIES,
+		all: { label: 'Industries overview', href: '/industries' },
 	},
 	{ key: 'work', label: 'Our work', sections: ['/our-work', '/use-cases'], href: '/our-work' },
 	{ key: 'blog', label: 'Blog', sections: ['/blog'], href: '/blog' },
@@ -49,27 +54,20 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 export const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: readonly NavLink[] }> = [
 	{ heading: 'Services', links: SERVICES },
-	{ heading: 'Industries', links: [PROFESSIONAL, CONTRACTORS, STARTUPS] },
+	{ heading: 'Industries', links: INDUSTRIES },
 	{
 		heading: 'Company',
 		links: [
 			{ label: 'Our work', href: '/our-work' },
 			{ label: 'Blog', href: '/blog' },
 			{ label: 'About', href: '/about' },
-		],
-	},
-	{
-		heading: 'Contact',
-		links: [
-			{ label: TEAM_EMAIL, href: `mailto:${TEAM_EMAIL}` },
-			CTA,
-			{ label: 'LinkedIn', href: LINKEDIN_URL },
+			{ label: 'Contact', href: CTA.href },
 		],
 	},
 ]
 
 export const LEGAL_LINKS: readonly NavLink[] = [
-	{ label: 'Legal notice', href: '/legal' },
+	{ label: 'Terms of Service', href: '/legal' },
 	{ label: 'Privacy policy', href: '/privacy' },
 	{ label: 'Cookie policy', href: '/cookies' },
 ]

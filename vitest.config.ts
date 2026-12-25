@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
 	resolve: {
@@ -10,6 +10,8 @@ export default defineConfig({
 		},
 	},
 	test: {
+		// Files clients and teammates send us can hold whole copies of `src/`. They are not our tests.
+		exclude: [...configDefaults.exclude, 'Incoming/**'],
 		server: {
 			// Bundle the SDK so its Next.js extensionless imports resolve in tests.
 			deps: { inline: ['@growth-engine/sdk-client'] },

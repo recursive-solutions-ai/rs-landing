@@ -30,6 +30,7 @@ export const PAGES_2027: readonly string[] = [
 	'/use-cases/livecase',
 	'/use-cases/my-little-paris',
 	'/use-cases/mantle-tax',
+	'/use-cases/valxcore',
 	'/blog',
 	'/about',
 	'/contact',

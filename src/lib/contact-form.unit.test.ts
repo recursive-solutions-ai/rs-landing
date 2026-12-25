@@ -46,6 +46,14 @@ describe('validateContactEntries', () => {
 		expect(result.ok ? [] : Object.keys(result.errors).sort()).toEqual(['company', 'email', 'name', 'need', 'source'])
 	})
 
+	it('says what is missing by the name of the question', () => {
+		expect(errorOf(field('text', { label: 'Name' }))).toBe('Enter your name.')
+		expect(errorOf(field('text', { label: 'Business name' }))).toBe('Enter your business name.')
+		expect(errorOf(field('email', { label: 'Email' }))).toBe('Enter your email address.')
+		expect(errorOf(field('textarea', { label: 'What\u2019s on your plate?' }))).toBe('Fill in this answer.')
+		expect(errorOf(field('text', { label: 'What kind of firm?' }))).toBe('Fill in this answer.')
+	})
+
 	it('follows a changed definition with no code change', () => {
 		const changed: FormField[] = [
 			field('text', { name: 'firm_type', label: 'What kind of firm?' }),
@@ -109,6 +117,11 @@ describe('validateContactEntries', () => {
 })
 
 describe('inputPropsOf', () => {
+	it('lets a browser fill in the name and the business name', () => {
+		expect(inputPropsOf(field('text', { name: 'full_name' }))).toEqual({ type: 'text', autoComplete: 'name' })
+		expect(inputPropsOf(field('text', { name: 'company_name' }))).toEqual({ type: 'text', autoComplete: 'organization' })
+	})
+
 	// A browser hands over "" for text it cannot read in a number input, so "10-15" would pass as unanswered.
 	it('shows a number question as a text input, so an unreadable number reaches the check', () => {
 		expect(inputPropsOf(field('number'))).toMatchObject({ type: 'text', inputMode: 'decimal' })

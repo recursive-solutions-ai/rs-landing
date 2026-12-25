@@ -7,7 +7,7 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
 	const dict = await getDictionary(locale)
 
 	return (
-		<LegalDocument title={t(dict, 'page.terms.of.service')} updated="March 2026">
+		<LegalDocument title={t(dict, 'page.terms.of.service')} updated="December 2026">
 			<p>
 				Please read these Terms of Service carefully before using our website.
 				By accessing or using the site, you agree to be bound by these terms.
@@ -58,9 +58,9 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
 			<section>
 				<h2>4. Services and Consulting</h2>
 				<p>
-					Information about our services, including AI consulting, advisory, and
-					custom builds, is provided for general informational purposes. Formal
-					engagements are governed by separate agreements. Nothing on this site
+					Information about our services, including launch, growth and
+					operations services and custom applications, is provided for general
+					informational purposes. Formal engagements are governed by separate agreements. Nothing on this site
 					constitutes a binding offer or contract unless explicitly stated in a
 					signed agreement.
 				</p>

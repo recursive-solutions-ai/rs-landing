@@ -28,6 +28,7 @@
 - [LiveCase](https://www.recursive-solutions.com/use-cases/livecase), an education platform: 2.3× daily blog clicks from Google after moving its blog to us.
 - [My Little Paris](https://www.recursive-solutions.com/use-cases/my-little-paris), a family café: 2.7× Google search appearances after we rebuilt its website.
 - [Mantle Tax Solutions](https://www.recursive-solutions.com/use-cases/mantle-tax): A rebuilt site with a page for every service.
+- [Valxcore](https://www.recursive-solutions.com/use-cases/valxcore), a new fractional executive firm: A homepage and a page for each area it covers, built in one week.
 
 ## Team
 

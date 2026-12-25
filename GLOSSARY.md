@@ -18,8 +18,8 @@ The three services always appear in this order.
 - **Launch**: the service that gets a new business ready to open: what it sells, website, software and first-client steps.
 - **Grow**: the service that helps more customers find a business: blog, social content, search and analytics.
 - **Operate**: the service that sets up and connects how the work runs: onboarding, scheduling, billing and reporting. We set up and support; we do not run the company. Never *fractional operations*.
-- **Service page**: the page for one service (`/services/...`): heading, line, what is included, one result, closing section.
-- **Industry page**: the page for one kind of business (`/industries/...`): heading, line, a three-step example, what we set up, common questions, closing section.
+- **Service page**: the page for one service (`/services/...`): heading, line, who it is for, what we can help with, how it works, what you end up with, one result, common questions, closing section.
+- **Industry page**: the page for one kind of business (`/industries/...`): heading, line, where that kind of business gets stuck (on Professional services, links to its three kinds of firm), a three-step example, what we can set up, common questions, blog posts, closing section. Some also show one result.
 - **Demo mode**: how the contact form runs everywhere but the live site: it checks the entries and shows the result, but sends nothing. The opposite is **live mode** (`src/lib/contact-form-mode.ts`).
 - **Site rules**: the wording the site must not carry (Lucy, arrows on links, "book a call" and others), held by a test with a short list of exceptions (`src/lib/site-rules.unit.test.ts`).
 - **Consent bar**: the bar at the bottom of the page about analytics and email-link click recording. On a first visit it is the **cookie notice**: analytics is on, and an X closes it. **Cookie settings** in the footer opens it with two choices, "Approve all" and "Essential only" (`src/lib/analytics-consent.ts`).

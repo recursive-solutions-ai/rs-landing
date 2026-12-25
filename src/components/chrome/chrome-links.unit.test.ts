@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { FOOTER_COLUMNS, LEGAL_LINKS, NAV_ITEMS, currentNavKey, sitePath, type NavLink } from './chrome-links'
 
-/** Label and address of each link, nested links indented by one step. */
-function outline(links: readonly NavLink[], depth = 0): string[] {
-	return links.flatMap((l) => [`${'  '.repeat(depth)}${l.label} ${l.href}`, ...outline(l.links ?? [], depth + 1)])
-}
+/** Label and address of each link. */
+const outline = (links: readonly NavLink[]) => links.map((l) => `${l.label} ${l.href}`)
 
 const group = (key: string) => {
 	const item = NAV_ITEMS.find((i) => i.key === key)
-	return item && 'links' in item ? outline(item.links) : null
+	return item && 'links' in item ? outline([...item.links, ...(item.all ? [item.all] : [])]) : null
 }
 
 describe('2027 chrome links', () => {
@@ -20,23 +18,26 @@ describe('2027 chrome links', () => {
 		expect(group('services')).toEqual(['Launch /services/launch', 'Grow /services/grow', 'Operate /services/operate'])
 	})
 
-	it('Industries opens the hub and the three industries, with three kinds of firm under Professional services', () => {
+	it('Industries opens the three industries, then the overview', () => {
 		expect(group('industries')).toEqual([
-			'All industries /industries',
 			'Professional services /industries/professional-services',
-			'  Tax and accounting /industries/tax',
-			'  Financial services /industries/financial-services',
-			'  Consultants /industries/consultants',
 			'Contractors and trades /industries/contractors',
 			'Entrepreneurs and startups /industries/startups',
+			'Industries overview /industries',
 		])
+	})
+
+	it('the three kinds of firm count as Professional services in the menu', () => {
+		const item = NAV_ITEMS.find((i) => i.key === 'industries')
+		const covers = item && 'links' in item ? item.links.flatMap((l) => (l.covers ? [[l.label, ...l.covers]] : [])) : []
+		expect(covers).toEqual([['Professional services', '/industries/tax', '/industries/financial-services', '/industries/consultants']])
 	})
 
 	it('Our work, Blog and About are plain links', () => {
 		expect(NAV_ITEMS.flatMap((i) => ('href' in i ? [i.href] : []))).toEqual(['/our-work', '/blog', '/about'])
 	})
 
-	it('footer columns and legal row follow the brief', () => {
+	it('footer columns and legal row follow the approved design', () => {
 		expect(FOOTER_COLUMNS.map((c) => [c.heading, ...outline(c.links)])).toEqual([
 			['Services', 'Launch /services/launch', 'Grow /services/grow', 'Operate /services/operate'],
 			[
@@ -45,15 +46,9 @@ describe('2027 chrome links', () => {
 				'Contractors and trades /industries/contractors',
 				'Entrepreneurs and startups /industries/startups',
 			],
-			['Company', 'Our work /our-work', 'Blog /blog', 'About /about'],
-			[
-				'Contact',
-				'team@recursive-solutions.com mailto:team@recursive-solutions.com',
-				'Talk to our team /contact',
-				'LinkedIn https://www.linkedin.com/company/recursive-solutions-ai/',
-			],
+			['Company', 'Our work /our-work', 'Blog /blog', 'About /about', 'Contact /contact'],
 		])
-		expect(outline(LEGAL_LINKS)).toEqual(['Legal notice /legal', 'Privacy policy /privacy', 'Cookie policy /cookies'])
+		expect(outline(LEGAL_LINKS)).toEqual(['Terms of Service /legal', 'Privacy policy /privacy', 'Cookie policy /cookies'])
 	})
 })
 
@@ -89,15 +84,7 @@ describe('currentNavKey (which nav item is the current section)', () => {
 		expect(currentNavKey(pathname, 'en')).toBe(key)
 	})
 
-	it.each([
-		'/',
-		'/contact',
-		'/privacy',
-		'/industriesx',
-		'/blogger',
-		'/about-us',
-		'',
-	])('%s -> no current section', (pathname) => {
+	it.each(['/', '/contact', '/privacy', '/industriesx', '/blogger', '/about-us', ''])('%s -> no current section', (pathname) => {
 		expect(currentNavKey(pathname, 'en')).toBeNull()
 	})
 

@@ -23,6 +23,7 @@ import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 import { COMPANY_LINE } from '@/data/company'
 import { SITE_URL } from '@/lib/sitemap-shared'
 import './globals.css'
+import './rs-2027.css'
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
@@ -45,11 +46,11 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode
 }) {
-	// scroll-pt-[65px]: clears the sticky header (64px + 1px border) for anchors, the
+	// scroll-pt-[76px]: clears the sticky header (75px + 1px border) for anchors, the
 	// skip link and keyboard focus, with or without JS. SiteHeader overrides it with the
 	// measured height when larger text makes it taller (WCAG 2.4.11).
 	return (
-		<html lang="en" data-theme="rs-2027" className={`${display.variable} ${sans2027.variable} scroll-pt-[65px]`} suppressHydrationWarning>
+		<html lang="en" data-theme="rs-2027" className={`${display.variable} ${sans2027.variable} scroll-pt-[76px]`} suppressHydrationWarning>
 			<body className="min-h-screen flex flex-col">
 				<GoogleAnalytics />
 				<ConsentedGrowthEngineProvider>

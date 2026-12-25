@@ -67,24 +67,33 @@ export function ConsentBar({ locale }: { locale: string }) {
 		>
 			{shown === 'notice' ? (
 				<div className={`${SHELL} flex items-center justify-between gap-4 py-2`}>
-					<p className="text-sm">
-						We use cookies to run this site and analytics cookies to see how it&apos;s used. {policy}
-					</p>
+					<p className="text-sm">We use cookies to run this site and analytics cookies to see how it&apos;s used. {policy}</p>
 					<button
 						type="button"
 						aria-label="Close cookie notice"
 						onClick={choose('dismissed')}
 						className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[5px] hover:bg-base-200 focus-ring-light"
 					>
-						<svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 16 16"
+							className="size-4"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2"
+							strokeLinecap="round"
+						>
 							<path d="M3 3l10 10M13 3L3 13" />
 						</svg>
 					</button>
 				</div>
 			) : (
-				<div className={`${SHELL} flex flex-col gap-3 py-4 min-[850px]:flex-row min-[850px]:items-center min-[850px]:justify-between min-[850px]:gap-8`}>
+				<div
+					className={`${SHELL} flex flex-col gap-3 py-4 min-[850px]:flex-row min-[850px]:items-center min-[850px]:justify-between min-[850px]:gap-8`}
+				>
 					<p className="max-w-[75ch] text-sm">
-						We use essential cookies to run this site. Unless you choose &quot;Essential only&quot;, we also use analytics cookies to see how it&apos;s used. {policy}
+						We use essential cookies to run this site. Unless you choose &quot;Essential only&quot;, we also use analytics cookies to see
+						how it&apos;s used. {policy}
 					</p>
 					<div className="grid shrink-0 grid-cols-2 gap-2 min-[480px]:max-[849.98px]:max-w-sm">
 						<button type="button" onClick={choose('all')} className={CHOICE}>
@@ -100,20 +109,23 @@ export function ConsentBar({ locale }: { locale: string }) {
 	)
 }
 
-/** Reopens the bar and moves focus to it. Not rendered when there is no analytics to choose about. */
-export function CookieSettingsButton({ className }: { className: string }) {
+/** Reopens the bar and moves focus to it. Not rendered, nor what goes `before` it, when there is no analytics to choose about. */
+export function CookieSettingsButton({ className, before }: { className: string; before?: React.ReactNode }) {
 	if (!GA_ID) return null
 	return (
-		<button
-			type="button"
-			id={SETTINGS_ID}
-			onClick={() => {
-				flushSync(reopenConsent)
-				document.getElementById(BAR_ID)?.focus()
-			}}
-			className={`cursor-pointer ${className}`}
-		>
-			Cookie settings
-		</button>
+		<>
+			{before}
+			<button
+				type="button"
+				id={SETTINGS_ID}
+				onClick={() => {
+					flushSync(reopenConsent)
+					document.getElementById(BAR_ID)?.focus()
+				}}
+				className={`cursor-pointer ${className}`}
+			>
+				Cookie settings
+			</button>
+		</>
 	)
 }

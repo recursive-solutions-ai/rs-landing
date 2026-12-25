@@ -1,71 +1,55 @@
-import Image from "next/image"
-import Link from "next/link"
-import { CookieSettingsButton } from "@/components/analytics/ConsentBar"
-import { SHELL } from "@/components/site/blocks"
-import { COMPANY_LINE } from "@/data/company"
-import { localizedPath } from "@/lib/i18n-utils"
-import { FOOTER_COLUMNS, LEGAL_LINKS, type NavLink } from "./chrome-links"
+import Link from 'next/link'
+import { Fragment } from 'react'
+import { CookieSettingsButton } from '@/components/analytics/ConsentBar'
+import { COMPANY_LINE, LINKEDIN_URL, TEAM_EMAIL } from '@/data/company'
+import { localizedPath } from '@/lib/i18n-utils'
+import { FOOTER_COLUMNS, LEGAL_LINKS } from './chrome-links'
 
-const LINK = "inline-flex min-h-11 items-center rounded-sm hover:text-secondary focus-ring-dark"
+const LINK = { color: '#C6D0DA', textDecoration: 'none' }
+/** The space before the dot does not break, so a line never starts with a dot. */
+const DOT = <>&nbsp;· </>
 
-function FooterLink({ link, locale }: { link: NavLink; locale: string }) {
-	// Email and LinkedIn leave the site, so they take no locale and no client routing.
-	if (!link.href.startsWith("/")) {
-		return (
-			<a href={link.href} className={LINK}>
-				{link.label}
-			</a>
-		)
-	}
-	return (
-		<Link href={localizedPath(link.href, locale)} className={LINK}>
-			{link.label}
-		</Link>
-	)
-}
-
-/** 2027 site footer: logo and one line, four link columns, then the legal row. */
+/** 2027 site footer: logo and one line, three link columns, then the contact and legal line. */
 export function SiteFooter({ locale }: { locale: string }) {
 	return (
-		<footer className="border-t border-neutral-content/15 bg-neutral text-neutral-content">
-			<div className={`${SHELL} pt-14 pb-6 text-sm`}>
-				<div className="grid gap-10 min-[1050px]:grid-cols-[minmax(0,1fr)_auto] min-[1050px]:gap-[5vw]">
-					<div>
-						<Image
-							src="/logo-horizontal-no-bg-with-text-light.png"
-							alt="Recursive Solutions"
-							width={190}
-							height={36}
-						/>
-						<p className="mt-5 max-w-[34ch] text-base">
-							{COMPANY_LINE}
-						</p>
+		<footer className="rs-site" style={{ background: '#081624', color: '#C6D0DA', fontSize: '16px', borderTop: '1px solid #23364A' }}>
+			<div
+				style={{ maxWidth: '1136px', margin: '0 auto', padding: '48px 24px 32px', display: 'flex', flexDirection: 'column', gap: '36px' }}
+			>
+				<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '32px' }}>
+					<div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+						<img src="/2027/logo.png" alt="" loading="lazy" style={{ display: 'block', width: '186px', height: '36px' }} />
+						<span>{COMPANY_LINE}</span>
 					</div>
-					<nav
-						aria-label="Footer"
-						className="grid grid-cols-2 gap-x-5 gap-y-8 min-[700px]:grid-cols-[repeat(4,auto)] min-[700px]:justify-between min-[1050px]:gap-x-[3vw]"
-					>
-						{FOOTER_COLUMNS.map((column) => (
-							// Contact is last and holds the long email address: full width on narrow phones.
-							<div key={column.heading} className="last:max-[479.98px]:col-span-2">
-								<h2 className="mb-1 text-base font-bold">{column.heading}</h2>
-								<ul>
-									{column.links.map((link) => (
-										<li key={link.href}>
-											<FooterLink link={link} locale={locale} />
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</nav>
-				</div>
-				<div className="mt-10 flex flex-wrap items-center gap-x-6 border-t border-neutral-content/15 pt-4">
-					{LEGAL_LINKS.map((link) => (
-						<FooterLink key={link.href} link={link} locale={locale} />
+					{FOOTER_COLUMNS.map((column) => (
+						<div key={column.heading} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+							<span style={{ fontWeight: 700, color: '#F9F8F4' }}>{column.heading}</span>
+							{column.links.map((link) => (
+								<Link key={link.href} href={localizedPath(link.href, locale)} style={LINK}>
+									{link.label}
+								</Link>
+							))}
+						</div>
 					))}
-					<CookieSettingsButton className={LINK} />
-					<p className="py-3">&copy; Recursive Solutions</p>
+				</div>
+				<div style={{ borderTop: '1px solid #23364A', paddingTop: '20px', fontSize: '15px' }}>
+					<a href={`mailto:${TEAM_EMAIL}`} className="rs-foot-link">
+						{TEAM_EMAIL}
+					</a>
+					{DOT}
+					<a href={LINKEDIN_URL} className="rs-foot-link">
+						LinkedIn
+					</a>
+					{LEGAL_LINKS.map((link) => (
+						<Fragment key={link.href}>
+							{DOT}
+							<Link href={localizedPath(link.href, locale)} className="rs-foot-link">
+								{link.label}
+							</Link>
+						</Fragment>
+					))}
+					<CookieSettingsButton className="rs-foot-link" before={DOT} />
+					{DOT}© Recursive Solutions
 				</div>
 			</div>
 		</footer>

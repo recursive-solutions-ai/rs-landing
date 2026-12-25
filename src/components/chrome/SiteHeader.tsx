@@ -1,137 +1,87 @@
-"use client"
+'use client'
 
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useEffect, useRef, useState, type MouseEvent } from "react"
-import { CtaButton, SHELL } from "@/components/site/blocks"
-import { localizedPath } from "@/lib/i18n-utils"
-import { NAV_ITEMS, currentNavKey, sitePath, type NavLink } from "./chrome-links"
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { Icon } from '@/components/rs/Icon'
+import { S } from '@/components/rs/styles'
+import { CTA } from '@/components/site/blocks'
+import { localizedPath } from '@/lib/i18n-utils'
+import { NAV_ITEMS, currentNavKey, sitePath, type MenuLink } from './chrome-links'
+import { NAV_ICONS } from './nav-icons'
 
-const NAV_ID = "site-nav"
-const MENU_ID = "site-menu-button"
-const HEADER_ID = "site-header"
-/** The value of `open` while the small-screen Menu panel shows; otherwise it is a drop-down's key. */
-const PANEL = "panel"
-
-const FOCUS = "rounded-sm focus-ring-dark"
-/** Text of a top-level item, underlined when it is the current section. */
-const ITEM = "min-h-11 items-center text-[15px] font-bold underline-offset-[7px] aria-[current]:underline"
-/** An open menu never grows past the screen; it scrolls inside. */
-const FIT = "max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain"
+const HEADER_ID = 'site-header'
+const PHONE_MENU_ID = 'site-phone-menu'
+const menuId = (key: string) => `site-menu-${key}`
 
 /**
- * Without JS no button can open a menu, so the whole nav shows, at every width,
- * as a block under the bar. That is taller than the 65px scroll padding, so the
- * header stops being sticky and the padding is dropped: nothing can sit under it.
+ * Without JS no button can open a menu. The phone menu is made of `<details>`, which work on their
+ * own, so it shows at every width, and the header scrolls away because it is taller than usual.
  */
 const NO_JS_CSS = `
-#${HEADER_ID}{position:static}
-#${HEADER_ID} div{flex-wrap:wrap;justify-content:space-between;padding-top:.625rem}
-#${NAV_ID}{display:block;position:static;order:9;flex-basis:100%;grid-column:1/-1;max-height:none;margin:0;padding:0 0 1.25rem;border:0}
-#${NAV_ID} ul ul{display:block;position:static;max-height:none;border:0}
-#${NAV_ID} button,#${MENU_ID}{display:none}
-#${NAV_ID} p{display:flex}
+#${HEADER_ID}{position:static!important}
+#${HEADER_ID} .rs-nav,#${HEADER_ID} .rs-menu-button{display:none}
+#${PHONE_MENU_ID}{display:flex!important}
 html{scroll-padding-top:0}`
 
-/**
- * Marks a button that opens a drop-down. The one approved exception to the no-arrows rule
- * (Kyle, 2026-12-23): Services and Industries only, never a link or another button.
- */
-function MenuChevron() {
-	return (
-		<svg aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.75" className="ml-1.5 h-1.5 w-2.5 shrink-0">
-			<path d="m1 1 4 4 4-4" />
-		</svg>
-	)
-}
-
-function SubLinks({ links, path, locale }: { links: readonly NavLink[]; path: string; locale: string }) {
-	return links.map((l) => (
-		<li key={l.href}>
-			<Link
-				href={localizedPath(l.href, locale)}
-				aria-current={path === l.href ? "page" : undefined}
-				className={`flex min-h-11 items-center text-[15px] underline-offset-[5px] hover:text-secondary aria-[current]:underline ${FOCUS}`}
-			>
-				{l.label}
-			</Link>
-			{l.links && (
-				<ul aria-label={l.label} className="pl-5">
-					<SubLinks links={l.links} path={path} locale={locale} />
-				</ul>
-			)}
-		</li>
-	))
-}
+const isCurrent = (link: MenuLink, path: string) => path === link.href || Boolean(link.covers?.includes(path))
 
 /**
- * 2027 site header. Sticky, 65px tall (64px plus its border). From 1050px the nav
- * is in the bar and Services and Industries open as drop-downs; below that the
- * same nav is a panel behind the Menu button. Both hang below the bar without
- * changing its height, and one is open at a time.
- *
- * The bar is one row at every width: the buttons keep their size and the logo
- * takes what is left, up to 140px on phones and 190px from 640px. Below 390px the
- * side padding tightens so the logo keeps about 105px at 320px.
+ * 2027 site header. It stays at the top of the screen. Services and Industries open on hover, click,
+ * tap or keyboard, one at a time. On phones the same links are in a panel behind the Menu button.
  */
 export function SiteHeader({ locale }: { locale: string }) {
+	/** The open drop-down's key. */
 	const [open, setOpen] = useState<string | null>(null)
-	const opener = useRef<HTMLButtonElement>(null)
-	const nav = useRef<HTMLElement>(null)
+	const [phoneMenu, setPhoneMenu] = useState(false)
+	/** A menu the mouse opened stays open on the first click, so the click does not seem to close it. */
+	const byHover = useRef(false)
 	const header = useRef<HTMLElement>(null)
-	const pathname = usePathname() ?? "/"
+	/** The row with the logo and the menus, without the phone menu under it. */
+	const bar = useRef<HTMLDivElement>(null)
+	const pathname = usePathname() ?? '/'
 	const path = sitePath(pathname, locale)
 	const current = currentNavKey(pathname, locale)
+	const to = (href: string) => localizedPath(href, locale)
 
-	const toggle = (key: string) => (e: MouseEvent<HTMLButtonElement>) => {
-		opener.current = e.currentTarget
-		setOpen((was) => (was === key ? null : key))
+	function show(key: string | null, hover = false) {
+		byHover.current = key !== null && hover
+		setOpen(key)
+	}
+	function close() {
+		show(null)
+		setPhoneMenu(false)
 	}
 
-	// Back and forward buttons; link clicks close the menu themselves.
-	useEffect(() => setOpen(null), [pathname])
+	// Back and forward buttons; link clicks close the menus themselves.
+	useEffect(close, [pathname])
 
+	// A tap elsewhere closes an open menu.
 	useEffect(() => {
 		if (!open) return
-		// The panel comes before the Menu button in the page, so Tab alone would skip it.
-		if (open === PANEL) nav.current?.querySelector<HTMLAnchorElement>("a")?.focus()
-		// A drop-down's button and list share an <li>; the panel belongs to the whole header.
-		const inside = opener.current?.closest("li") ?? header.current
-		const onKey = (e: KeyboardEvent) => {
-			if (e.key !== "Escape") return
-			setOpen(null)
-			opener.current?.focus()
+		const onDown = (e: PointerEvent) => {
+			const inside = header.current?.querySelector(`[data-menu="${open}"]`)
+			if (!inside?.contains(e.target as Node)) show(null)
 		}
-		// Focus leaving counts too: an open menu would cover what Tab reaches next.
-		const onLeave = (e: Event) => {
-			if (!inside?.contains(e.target as Node)) setOpen(null)
-		}
-		document.addEventListener("keydown", onKey)
-		document.addEventListener("pointerdown", onLeave)
-		document.addEventListener("focusin", onLeave)
-		return () => {
-			document.removeEventListener("keydown", onKey)
-			document.removeEventListener("pointerdown", onLeave)
-			document.removeEventListener("focusin", onLeave)
-		}
+		document.addEventListener('pointerdown', onDown)
+		return () => document.removeEventListener('pointerdown', onDown)
 	}, [open])
 
 	// The header is sticky, so keyboard focus scrolled to the top edge (Shift+Tab)
-	// would land underneath it (WCAG 2.4.11). The root layout sets a static 65px
+	// would land underneath it (WCAG 2.4.11). The root layout sets a static
 	// scroll padding; this keeps it equal to the real height when larger text makes
 	// the bar taller. Clearing the inline value on unmount falls back to the baseline.
 	useEffect(() => {
-		const el = header.current
-		if (!el) return
+		const row = bar.current
+		if (!row) return
 		const root = document.documentElement
 		const observer = new ResizeObserver(() => {
-			root.style.scrollPaddingTop = `${el.offsetHeight}px`
+			root.style.scrollPaddingTop = `${row.offsetHeight + 1}px`
 		})
-		observer.observe(el)
+		observer.observe(row)
 		return () => {
 			observer.disconnect()
-			root.style.scrollPaddingTop = ""
+			root.style.scrollPaddingTop = ''
 		}
 	}, [])
 
@@ -140,103 +90,212 @@ export function SiteHeader({ locale }: { locale: string }) {
 			id={HEADER_ID}
 			ref={header}
 			onClick={(e) => {
-				if ((e.target as HTMLElement).closest("a")) setOpen(null)
+				if ((e.target as HTMLElement).closest('a')) close()
 			}}
-			className="sticky top-0 z-50 border-b border-neutral-content/15 bg-neutral text-neutral-content"
+			className="rs-site"
+			style={{ background: '#081624', borderBottom: '1px solid #23364A', position: 'sticky', top: 0, zIndex: 50 }}
 		>
 			<noscript>
 				<style>{NO_JS_CSS}</style>
 			</noscript>
 			<div
-				className={`${SHELL} grid min-h-16 max-[389.98px]:px-3 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-1.5 min-[480px]:gap-x-3 min-[1050px]:flex min-[1050px]:gap-x-8`}
+				ref={bar}
+				style={{
+					maxWidth: '1136px',
+					margin: '0 auto',
+					padding: '14px 24px',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'space-between',
+					gap: '10px 28px',
+				}}
 			>
 				<Link
-					href={localizedPath("/", locale)}
-					aria-label="Recursive Solutions home"
+					href={to('/')}
 					onClick={(e) => {
 						// Already home: a link to the same page would leave the scroll where it is.
 						const newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
-						if (path === "/" && !newTab) window.scrollTo(0, 0)
+						if (path === '/' && !newTab) window.scrollTo(0, 0)
 					}}
-					className={`flex min-h-11 w-full max-w-[140px] shrink-0 items-center min-[640px]:max-w-[190px] ${FOCUS}`}
 				>
-					<Image
-						src="/logo-horizontal-no-bg-with-text-light.png"
-						alt=""
-						width={190}
-						height={36}
-						priority
-						className="h-auto w-full"
+					<img
+						src="/2027/logo.png"
+						alt="Recursive Solutions, home"
+						className="rs-logo"
+						style={{ display: 'block', width: '196px', height: 'auto', aspectRatio: '723 / 140' }}
 					/>
 				</Link>
-				<nav
-					id={NAV_ID}
-					ref={nav}
-					aria-label="Main"
-					className={`${open === PANEL ? "block" : "hidden"} ${FIT} absolute inset-x-0 top-full border-b border-neutral-content/15 bg-neutral px-[max(1rem,6vw)] pb-5 min-[1050px]:static min-[1050px]:ml-auto min-[1050px]:block min-[1050px]:max-h-none min-[1050px]:overflow-visible min-[1050px]:border-0 min-[1050px]:p-0`}
-				>
-					<ul className="min-[1050px]:flex min-[1050px]:gap-x-[2vw]">
-						{NAV_ITEMS.map((item) => {
-							const isCurrent = current === item.key
-							if ("href" in item) {
-								return (
-									<li key={item.key}>
-										<Link
-											href={localizedPath(item.href, locale)}
-											aria-current={path === item.href ? "page" : isCurrent ? "true" : undefined}
-											className={`flex ${ITEM} hover:text-secondary ${FOCUS}`}
-										>
-											{item.label}
-										</Link>
-									</li>
-								)
-							}
-							const listId = `site-nav-${item.key}`
+				<nav aria-label="Main" className="rs-nav" style={{ alignItems: 'center', gap: '6px 26px' }}>
+					{NAV_ITEMS.map((item) => {
+						const here = current === item.key
+						if ('href' in item) {
 							return (
-								<li key={item.key} className="relative">
-									<button
-										type="button"
-										aria-expanded={open === item.key}
-										aria-controls={listId}
-										aria-current={isCurrent ? "true" : undefined}
-										onClick={toggle(item.key)}
-										className={`hidden cursor-pointer ${ITEM} hover:text-secondary aria-expanded:text-secondary min-[1050px]:flex ${FOCUS}`}
-									>
-										{item.label}
-										<MenuChevron />
-									</button>
-									{/* In the Menu panel the group is always open, so its name is plain text. */}
-									<p aria-current={isCurrent ? "true" : undefined} className={`flex ${ITEM} min-[1050px]:hidden`}>
-										{item.label}
-									</p>
-									<ul
-										id={listId}
-										aria-label={item.label}
-										className={`${open === item.key ? "" : "min-[1050px]:hidden"} pl-5 min-[1050px]:absolute min-[1050px]:-left-5 min-[1050px]:top-[calc(100%+10px)] min-[1050px]:max-h-[calc(100dvh-65px)] min-[1050px]:w-max min-[1050px]:min-w-44 min-[1050px]:overflow-y-auto min-[1050px]:rounded-b-[5px] min-[1050px]:border min-[1050px]:border-neutral-content/15 min-[1050px]:bg-neutral min-[1050px]:px-5 min-[1050px]:py-2`}
-									>
-										<SubLinks links={item.links} path={path} locale={locale} />
-									</ul>
-								</li>
+								<Link
+									key={item.key}
+									href={to(item.href)}
+									aria-current={path === item.href ? 'page' : here ? 'true' : undefined}
+									className={`rs-nav-link${here ? ' rs-here' : ''}`}
+								>
+									{item.label}
+								</Link>
 							)
-						})}
-					</ul>
+						}
+						return (
+							<div
+								key={item.key}
+								data-menu={item.key}
+								className="rs-drop"
+								onMouseEnter={() => {
+									if (open !== item.key) show(item.key, true)
+								}}
+								onMouseLeave={() => show(null)}
+								onBlur={(e) => {
+									if (!e.currentTarget.contains(e.relatedTarget)) show(null)
+								}}
+								onKeyDown={(e) => {
+									if (e.key !== 'Escape' || open !== item.key) return
+									show(null)
+									e.currentTarget.querySelector('button')?.focus()
+								}}
+							>
+								<button
+									type="button"
+									aria-expanded={open === item.key}
+									aria-controls={menuId(item.key)}
+									aria-current={here ? 'true' : undefined}
+									onClick={() => show(open === item.key && !byHover.current ? null : item.key)}
+									className={`rs-nav-link${here ? ' rs-here' : ''}`}
+								>
+									{item.label}
+									<span className="rs-chevron">
+										<Icon size={16} width={2.6}>
+											<path d="m6 9 6 6 6-6" />
+										</Icon>
+									</span>
+								</button>
+								<div id={menuId(item.key)} className="rs-drop-panel" hidden={open !== item.key}>
+									<div className="rs-drop-box">
+										<div className="rs-drop-list">
+											{item.links.map((link) => (
+												<Link
+													key={link.href}
+													href={to(link.href)}
+													aria-current={path === link.href ? 'page' : undefined}
+													className={`rs-drop-item${isCurrent(link, path) ? ' rs-current' : ''}`}
+												>
+													<span className="rs-drop-icon">
+														<Icon size={23}>{NAV_ICONS[link.icon]}</Icon>
+													</span>
+													<span style={S.shrink}>
+														<strong>{link.label}</strong>
+														<span className="rs-drop-text">{link.text}</span>
+													</span>
+												</Link>
+											))}
+										</div>
+										{item.all ? (
+											<Link href={to(item.all.href)} aria-current={path === item.all.href ? 'page' : undefined} className="rs-drop-all">
+												{item.all.label}
+											</Link>
+										) : null}
+									</div>
+								</div>
+							</div>
+						)
+					})}
+					<Link href={to(CTA.href)} style={S.button}>
+						{CTA.label}
+					</Link>
 				</nav>
-				<CtaButton
-					locale={locale}
-					surface="dark"
-					className="shrink-0 whitespace-nowrap max-[479.98px]:px-2 max-[389.98px]:px-1.5 max-[479.98px]:text-[13px]"
-				/>
 				<button
 					type="button"
-					id={MENU_ID}
-					aria-expanded={open === PANEL}
-					aria-controls={NAV_ID}
-					onClick={toggle(PANEL)}
-					className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-neutral-content/40 px-3 text-sm font-bold hover:border-secondary hover:text-secondary max-[479.98px]:px-2 max-[389.98px]:px-1.5 max-[479.98px]:text-[13px] min-[1050px]:hidden focus-ring-dark"
+					aria-expanded={phoneMenu}
+					aria-controls={PHONE_MENU_ID}
+					onClick={() => setPhoneMenu(!phoneMenu)}
+					className="rs-menu-button"
+					style={{
+						font: 'inherit',
+						fontSize: '17px',
+						fontWeight: 700,
+						color: '#F9F8F4',
+						background: 'transparent',
+						border: '1.5px solid #4A6784',
+						borderRadius: '6px',
+						padding: '10px 16px',
+						alignItems: 'center',
+						gap: '10px',
+						cursor: 'pointer',
+					}}
 				>
-					Menu
+					<Icon size={20} width={2.6} color="#65DADD">
+						<path d="M4 5h16" />
+						<path d="M4 12h16" />
+						<path d="M4 19h16" />
+					</Icon>
+					{phoneMenu ? 'Close' : 'Menu'}
 				</button>
 			</div>
+			<nav
+				id={PHONE_MENU_ID}
+				aria-label="Main, phone"
+				className="rs-phone-menu"
+				style={{
+					// Not `hidden`, which the no-JS style could not undo.
+					...(phoneMenu ? {} : { display: 'none' }),
+					flexDirection: 'column',
+					padding: '4px 24px 26px',
+					// A long menu scrolls inside the screen, because the header does not scroll away.
+					maxHeight: 'calc(100dvh - 80px)',
+					overflowY: 'auto',
+				}}
+			>
+				{NAV_ITEMS.map((item) => {
+					if ('href' in item) {
+						return (
+							<Link key={item.key} href={to(item.href)} aria-current={path === item.href ? 'page' : undefined} className="rs-phone-link">
+								{item.label}
+							</Link>
+						)
+					}
+					return (
+						<details key={item.key} className="rs-phone-group">
+							<summary>
+								{item.label}
+								<span className="rs-chevron">
+									<Icon size={22} width={2.6} color="#65DADD">
+										<path d="m6 9 6 6 6-6" />
+									</Icon>
+								</span>
+							</summary>
+							<div className="rs-phone-links">
+								{item.links.map((link) => (
+									<Link
+										key={link.href}
+										href={to(link.href)}
+										aria-current={path === link.href ? 'page' : undefined}
+										className={isCurrent(link, path) ? 'rs-current' : undefined}
+									>
+										<span className="rs-drop-icon">
+											<Icon size={20}>{NAV_ICONS[link.icon]}</Icon>
+										</span>
+										{link.label}
+									</Link>
+								))}
+								{item.all ? (
+									<Link href={to(item.all.href)} aria-current={path === item.all.href ? 'page' : undefined} className="rs-phone-all">
+										{item.all.label}
+									</Link>
+								) : null}
+							</div>
+						</details>
+					)
+				})}
+				<div style={{ borderTop: '1px solid #23364A', paddingTop: '22px' }}>
+					<Link href={to(CTA.href)} className="rs-lift" style={S.buttonBig}>
+						{CTA.label}
+					</Link>
+				</div>
+			</nav>
 		</header>
 	)
 }

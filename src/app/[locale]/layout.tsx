@@ -5,6 +5,7 @@ import { supportedLocales, isSupportedLocale } from '@/i18n/config'
 import { SiteHeader } from '@/components/chrome/SiteHeader'
 import { SiteFooter } from '@/components/chrome/SiteFooter'
 import { ConsentBar } from '@/components/analytics/ConsentBar'
+import { SiteBehavior } from '@/components/rs/SiteBehavior'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { organizationLd, websiteLd } from '@/lib/seo-config'
 
@@ -49,6 +50,7 @@ export default async function LocaleLayout({
 				{children}
 			</main>
 			<SiteFooter locale={locale} />
+			<SiteBehavior />
 		</DictionaryProvider>
 	)
 }

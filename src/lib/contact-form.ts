@@ -39,12 +39,16 @@ export function choicesOf(field: FormField): string[] | null {
 	return field.type === 'select' && field.options?.length ? field.options : null
 }
 
+/** What a browser may fill in by itself, by Lucy's field name. */
+const AUTOFILL: Readonly<Record<string, string>> = { full_name: 'name', company_name: 'organization' }
+
 /**
  * Input attributes for a question answered in a one-line box. A number is a text
  * input: a number input turns text it cannot read into "", which would pass as
  * unanswered instead of getting an error.
  */
-export function inputPropsOf({ type }: FormField): { type: string; inputMode?: 'decimal'; autoComplete?: string } {
+export function inputPropsOf({ type, name }: FormField): { type: string; inputMode?: 'decimal'; autoComplete?: string } {
+	if (type === 'text' && name in AUTOFILL) return { type, autoComplete: AUTOFILL[name] }
 	switch (type) {
 		case 'number':
 			return { type: 'text', inputMode: 'decimal' }
@@ -70,6 +74,13 @@ function isWebAddress(value: string): boolean {
 	}
 }
 
+/** "Name" asks for "Enter your name." A question, or a longer answer, gets a plain reminder. */
+function unanswered({ type, label }: FormField): string {
+	if (type === 'email') return 'Enter your email address.'
+	if (type === 'textarea' || label.trim().endsWith('?')) return 'Fill in this answer.'
+	return `Enter your ${label.trim().toLowerCase()}.`
+}
+
 function checkField(field: FormField, raw: unknown): FieldResult {
 	if (field.type === 'checkbox') {
 		const checked = raw === 'on'
@@ -81,7 +92,7 @@ function checkField(field: FormField, raw: unknown): FieldResult {
 	if (text.trim() === '') {
 		if (!field.required) return {}
 		if (choices) return { error: 'Choose an option from the list.' }
-		return { error: field.type === 'email' ? 'Enter your email address.' : 'Fill in this answer.' }
+		return { error: unanswered(field) }
 	}
 	// Choices are compared as Lucy wrote them, stray spaces included.
 	if (choices) return choices.includes(text) ? { value: text } : { error: 'Choose an option from the list.' }

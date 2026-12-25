@@ -76,7 +76,7 @@ const isAllowed = (finding: { file: string; rule: Rule }) =>
 describe('site rules', () => {
 	it('no page, dictionary or llms.txt carries retired wording', () => {
 		expect(sources).toContain('src/i18n/dictionaries/en.ts')
-		expect(sources).toContain('src/components/home/HomeSections.tsx')
+		expect(sources).toContain('src/app/[locale]/page.tsx')
 		expect(findings.filter((finding) => !isAllowed(finding))).toEqual([])
 	})
 

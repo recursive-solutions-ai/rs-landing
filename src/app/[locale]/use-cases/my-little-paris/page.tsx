@@ -1,334 +1,495 @@
 import type { Metadata } from 'next'
-import { CaseStudyPage } from '@/components/case-study/CaseStudyPage'
-import {
-	BeforeAfterTable,
-	ComparedDates,
-	ExternalLink,
-	MoreDetail,
-	NOTE,
-	Panel,
-	SIDE_BY_SIDE,
-	STORY_H3,
-	STORY_H4,
-	Screenshot,
-	SideFigure,
-	StatRow,
-	StoryList,
-	StorySection,
-	TEXT,
-	Testimonial,
-} from '@/components/case-study/story'
-import { INLINE_LINK, LEAD, TEXT_LINK } from '@/components/site/blocks'
-import { CASE_STUDIES } from '@/data/case-studies'
+import type { CSSProperties } from 'react'
+import { Icon } from '@/components/rs/Icon'
+import { S } from '@/components/rs/styles'
+import { ClosingSection } from '@/components/site/ClosingSection'
 import { canonicalMetadata } from '@/lib/page-metadata'
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale } = await params
 	return canonicalMetadata('/use-cases/my-little-paris', locale, {
 		title: 'My Little Paris: a website built for growth',
-		description:
-			'A website rebuild, content tools and ongoing SEO for My Little Paris: about 2.7× Google search impressions and 14% more search clicks.',
+		description: 'A website rebuild, content tools and ongoing SEO for My Little Paris: about 2.7× Google search impressions and 14% more search clicks.',
 		type: 'article',
 	})
 }
 
-const rebuild = [
-	['Clarify the experience', 'Rebuilt the site from the ground up, with messaging and information organized around the café, play space, and birthday parties.'],
-	['Make the next step easy to find', 'Gave reservations and party inquiries clear calls to action, alongside the information families need to make a decision.'],
-	['Connect content and SEO', 'Connected the website to our content tools so content and SEO could be managed beyond the initial launch.'],
-] as const
-const homepages = [
-	{
-		label: 'Before',
-		platform: 'The Squarespace website',
-		image: 'website-before.webp',
-		url: 'https://my-little-paris.squarespace.com/',
-		alt: 'Old My Little Paris homepage with a long introduction over a superhero photo, a reservation button, and an upcoming event below',
-		caption: 'A broad introduction, followed by events and promotions. The café and play experience takes more scrolling to explore.',
-	},
-	{
-		label: 'After',
-		platform: 'The rebuilt website',
-		image: 'website-after.webp',
-		url: 'https://www.my-little-paris.com/',
-		alt: 'Rebuilt My Little Paris homepage with the headline Kids play freely. Parents dine peacefully., café and playground photos, and separate reservation and birthday party buttons',
-		caption: 'A focused promise, photos of the actual experience, and distinct paths to reserve a session or plan a birthday party.',
-	},
-]
-const improvements = [
-	['Understand it faster', 'A short headline explains the benefit for both children and parents.'],
-	['Picture the visit', 'Café and playground photography shows what families can expect.'],
-	['Choose the next step', 'Reservations and birthday parties each have a clear call to action.'],
-]
-const seoLoop = [
-	['Monitor searches', 'Track keyword opportunities relevant to the business and the families it serves.'],
-	['Create targeted content', 'Publish articles around practical needs, from rainy-day activities to first-birthday party planning.'],
-	['Review the response', 'Use search performance to see which topics are earning visibility and bringing people to the website.'],
-] as const
-const articles = [
-	{ title: 'Indoor play spots for toddlers in San Gabriel & Alhambra', clicks: 12 },
-	{ title: 'Rainy-day toddler activities in the San Gabriel Valley', clicks: 7 },
-	{ title: 'A guide to My Little Paris in San Gabriel', clicks: 6 },
-	{ title: 'First-birthday party venues in the San Gabriel Valley', clicks: 4 },
-]
-const searchResults = [
-	['Search clicks', '518', '592'],
-	['Search impressions', '~7,980', '~21,700'],
-	['Average position', '9.5', '7.5'],
-	['Click-through rate', '6.5%', '2.7%'],
-] as const
-const pageResults = [
-	['Birthday parties', '12 → 24', '+100% search clicks'],
-	['Reservations', '15 → 19', '+27% search clicks'],
-	['Café menu', '25 → 31', '+24% search clicks'],
-	['Play space', '8 → 12', '+50% search clicks'],
-] as const
-const snapshots = [
-	{
-		src: 'squarespace-visits-july.png',
-		width: 1547,
-		height: 587,
-		title: 'Website traffic in Squarespace',
-		caption: '4,134 visits · July 2–31, 2026. Visits were already up 34% against the previous period.',
-		alt: 'Original Squarespace daily visits chart showing 4,134 visits for July 2 through July 31, 2026',
-	},
-	{
-		src: 'squarespace-keywords-july.png',
-		width: 1540,
-		height: 653,
-		title: 'Google keywords in Squarespace',
-		caption: '467 keyword clicks in the supplied view. Its reporting scope differs from the Search Console domain totals.',
-		alt: 'Original Squarespace keyword clicks chart showing 467 clicks for July 2 through July 31, 2026',
-	},
-]
-
-export default async function MyLittleParisPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function MyLittleParisPage({ params }: Props) {
 	const { locale } = await params
 	return (
-		<CaseStudyPage
-			locale={locale}
-			heading="A local favorite. More ways to be found."
-			body="We rebuilt My Little Paris’s Squarespace website around the needs of local families, connected it to our content and search tools, and put an ongoing search and content strategy to work."
-			facts={[
-				['Customer', 'My Little Paris'],
-				['Location', 'San Gabriel, California'],
-				['Business', 'Family café & indoor play'],
-				['Scope', 'Website · SEO & content'],
-			]}
-			action={<ExternalLink href="https://www.my-little-paris.com/" className={TEXT_LINK.dark}>Visit My Little Paris</ExternalLink>}
-			image={{
-				src: '/use-cases/my-little-paris/cafe-play.webp',
-				alt: 'Parents dining beside the indoor play area at My Little Paris',
-				width: 1200,
-				height: 1600,
-				caption: 'A place for children to play and parents to enjoy the café.',
-			}}
-			results={[
-				{
-					figure: CASE_STUDIES.myLittleParis.figure,
-					label: 'Google search impressions',
-					note: '~7,980 → ~21,700 appearances in search',
-				},
-				{ figure: '+14%', label: 'Google search clicks', note: '518 → 592 clicks to the website' },
-				{
-					figure: '+692%',
-					label: 'Reported active users',
-					note: (
-						<>
-							2.6K active users in the September 1 email{' '}
-							<a href="#email-report" className={`${INLINE_LINK.light} mt-2 block w-fit`}>Email comparison dates unverified</a>
-						</>
-					),
-				},
-			]}
-			resultsNote={
-				<>
-					Search metrics: July 1–19 vs. August 19–September 6, 2026, two 19-day periods. Active-user growth comes from a separate customer-supplied email.{' '}
-					<a href="#evidence" className={INLINE_LINK.light}>See the full comparison</a>
-				</>
-			}
-			sections={[
-				['The starting point', 'starting-point'],
-				['The rebuild', 'rebuild'],
-				['Before & after', 'before-after'],
-				['The SEO loop', 'seo-loop'],
-				['Results & evidence', 'evidence'],
-			]}
-		>
-			<Testimonial
-				quote="“Amazing working with the Recursive Solutions team. Above and beyond, really. They captured the essence of who we are and made it so much easier for the right families to find us online. Such a transformative experience.”"
-				name="My Little Paris"
-				image={{
-					src: '/use-cases/my-little-paris/customer-photo.webp',
-					alt: 'A family posing together in front of pastel balloons and Easter decorations',
-					width: 1080,
-					height: 1443,
-				}}
-			/>
-
-			<StorySection id="starting-point" heading="The experience was there. The website needed to catch up." side={null}>
-				<p className={LEAD}>My Little Paris combines a café, indoor play, and children’s parties. The website had to help families understand those different experiences and find the right next step.</p>
-				<p className={`${LEAD} mt-5`}>The brief was to move beyond the existing Squarespace site: make the offer clearer, design around conversion, and give the business a foundation for ongoing search visibility.</p>
-				<Panel className="mt-8">
-					<h3 className={STORY_H4}>Three questions the site needed to answer</h3>
-					<ul className="mt-3 space-y-2">
-						<li>What can my family do here?</li>
-						<li>What do I need to know before visiting?</li>
-						<li>How do I reserve a session or plan a party?</li>
-					</ul>
-				</Panel>
-			</StorySection>
-
-			<StorySection
-				id="rebuild"
-				slate
-				heading="A clearer path from “looks lovely” to “let’s go.”"
-				side={null}
-			>
-				<StoryList items={rebuild} />
-				<Panel onSlate className="mt-6">
-					<h3 className={STORY_H3}>One website. An ongoing operation.</h3>
-					<p className={`${TEXT} mt-4`}>The rebuild established the customer experience. Our team provided the content foundation. The SEO loop added a continuing process for finding topics and publishing useful answers.</p>
-				</Panel>
-			</StorySection>
-
-			<StorySection id="before-after" heading="Same personality. A clearer first impression.">
-				<p className={`${LEAD} mt-5`}>The new homepage brings the experience, the practical details, and the next step together, so families can quickly picture their visit.</p>
-				<div className={`${SIDE_BY_SIDE} mt-10`}>
-					{homepages.map((shot) => (
-						<div key={shot.label} className="min-w-0">
-							<div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4">
-								<h3 className={STORY_H3}>{shot.label}</h3>
-								<span>{shot.platform}</span>
+		<div className="rs-site">
+			{/* Top */}
+			<section style={S.sectionNavy}>
+				<div className="rs-top rs-top-scene" style={{ minHeight: '700px' }}>
+					<div className="rs-top-inner">
+						<div className="rs-top-grid">
+							<div style={S.topText}>
+								<h1 style={{ margin: '0', fontSize: 'clamp(42px, 5.4vw, 68px)', lineHeight: 1.04, letterSpacing: '-0.045em', fontWeight: 600, color: '#F9F8F4', textWrap: 'balance' }}>
+									A local favorite. <em style={S.serifTeal}>More ways to be found.</em>
+								</h1>
+								<p style={{ margin: '0', fontSize: '20px', lineHeight: 1.5, color: '#DDE3E8', maxWidth: '520px' }}>
+									We rebuilt My Little Paris’s Squarespace website around the needs of local families, connected it to our content and search tools, and put an ongoing search and content strategy to work.
+								</p>
+								<div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '18px 24px', borderTop: '1px solid #2C4157', paddingTop: '22px' }}>
+									<div>
+										<p style={S.caption}>Customer</p>
+										<p style={S.rowValue}>My Little Paris</p>
+									</div>
+									<div>
+										<p style={S.caption}>Location</p>
+										<p style={S.rowValue}>San Gabriel, California</p>
+									</div>
+									<div>
+										<p style={S.caption}>Business</p>
+										<p style={S.rowValue}>Family café &amp; indoor play</p>
+									</div>
+									<div>
+										<p style={S.caption}>Scope</p>
+										<p style={S.rowValue}>Website&nbsp;· SEO &amp; content</p>
+									</div>
+								</div>
+								<a href="https://www.my-little-paris.com" style={{ alignSelf: 'flex-start', color: '#65DADD', fontSize: '18px', fontWeight: 700, textDecoration: 'none', borderBottom: '2px solid #65DADD', paddingBottom: '4px' }}>
+									Visit my-little-paris.com
+								</a>
 							</div>
-							<Screenshot
-								src={`/use-cases/my-little-paris/${shot.image}`}
-								alt={shot.alt}
-								width={1400}
-								height={950}
-								subject={`${shot.label.toLowerCase()} homepage`}
-								sizes="(min-width: 850px) 43vw, 100vw"
-								hint="View full-size screenshot"
+							<div style={S.topSide}>
+								<div style={{ position: 'relative', paddingBottom: '120px' }}>
+									<img
+										src="/2027/clients/my-little-paris-family.jpg"
+										alt="Two parents talk over lunch while children play behind them."
+										style={{ display: 'block', width: '78%', marginLeft: '22%', aspectRatio: '1 / 1.02', objectFit: 'cover', objectPosition: '50% 70%', borderRadius: '8px' }}
+									/>
+									<div style={{ position: 'absolute', left: '-10px', bottom: '0', width: '58%' }}>
+										<div style={S.panel}>
+											<div style={S.browserBar}>
+												<span style={S.browserDot} />
+												<span style={S.browserDot} />
+												<span style={S.browserDotTeal} />
+											</div>
+											<img src="/2027/clients/my-little-paris.jpg" alt="The rebuilt My Little Paris homepage." style={S.screenshot} />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			{/* Two numbers */}
+			<section style={S.sectionWhite}>
+				<div style={S.wrap}>
+					<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '24px' }}>
+						<div className="rs-lift" style={S.resultCard}>
+							<div style={S.resultTop}>
+								<div style={{ display: 'flex', gap: '16px', alignItems: 'flex-end' }}>
+									<div style={S.barColumn}>
+										<span style={{ fontWeight: 700, fontSize: '18px' }}>~7,980</span>
+										<div style={{ height: '28px', background: '#6F8DAC', borderRadius: '4px 4px 0 0' }} />
+										<span style={S.rowLabel}>Before</span>
+									</div>
+									<div style={S.barColumn}>
+										<span style={{ fontWeight: 700, fontSize: '18px' }}>~21,700</span>
+										<div style={{ height: '76px', background: '#65DADD', borderRadius: '4px 4px 0 0', boxShadow: '0 0 34px rgba(101,218,221,.38)' }} />
+										<span style={S.rowLabel}>After</span>
+									</div>
+								</div>
+								<p className="rs-number" style={S.bigNumber}>
+									2.7×
+								</p>
+							</div>
+							<div style={S.resultBody}>
+								<p style={S.resultTitle}>Google search impressions</p>
+								<p style={S.text17Loose}>~7,980 → ~21,700 appearances in search</p>
+							</div>
+						</div>
+						<div className="rs-lift" style={S.resultCard}>
+							<div style={S.resultTop}>
+								<div style={{ display: 'flex', gap: '16px', alignItems: 'flex-end' }}>
+									<div style={S.barColumn}>
+										<span style={{ fontWeight: 700, fontSize: '18px' }}>518</span>
+										<div style={{ height: '66px', background: '#6F8DAC', borderRadius: '4px 4px 0 0' }} />
+										<span style={S.rowLabel}>Before</span>
+									</div>
+									<div style={S.barColumn}>
+										<span style={{ fontWeight: 700, fontSize: '18px' }}>592</span>
+										<div style={{ height: '76px', background: '#65DADD', borderRadius: '4px 4px 0 0', boxShadow: '0 0 34px rgba(101,218,221,.38)' }} />
+										<span style={S.rowLabel}>After</span>
+									</div>
+								</div>
+								<p className="rs-number" style={S.bigNumber}>
+									+14%
+								</p>
+							</div>
+							<div style={S.resultBody}>
+								<p style={S.resultTitle}>Google search clicks</p>
+								<p style={S.text17Loose}>518 → 592 clicks to the website</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			{/* Quote */}
+			<section style={S.sectionTint}>
+				<div style={S.wrap}>
+					<div style={{ maxWidth: '960px', margin: '0 auto' }}>
+						<figure style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '28px' }}>
+							<blockquote style={{ margin: '0', fontFamily: 'var(--font-source-serif), Georgia, serif', fontStyle: 'italic', fontSize: 'clamp(28px, 4.4vw, 40px)', lineHeight: 1.2, letterSpacing: '-0.02em' }}>
+								<p style={{ margin: '0', paddingLeft: '0.5em', textIndent: '-0.5em' }}>
+									<span style={{ color: '#0A5C64' }}>“</span>Amazing working with the Recursive Solutions team. Above and beyond, really. They captured the essence of who we are and made it so much easier for the right families to find us
+									online. Such a transformative experience.<span style={{ color: '#0A5C64' }}>”</span>
+								</p>
+							</blockquote>
+							<figcaption style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '18px', lineHeight: 1.4 }}>
+								<span aria-hidden="true" style={{ width: '48px', height: '4px', borderRadius: '2px', flex: 'none', background: 'linear-gradient(90deg, #2E6BD6, #12A3A8)' }} />
+								<span>
+									<strong>My Little Paris</strong>
+								</span>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+			{/* The starting point */}
+			<section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(#D5F2F2 14px, #081624 14px)', color: '#F9F8F4' }}>
+				<div aria-hidden="true" style={S.blueGlow} />
+				<svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" style={S.waveShade}>
+					<path d="M0 -6 H1440 V22 C 1080 100 420 -30 0 58 Z" fill="#D5F2F2" />
+				</svg>
+				<div aria-hidden="true" className="rs-lights" style={S.wave}>
+					<img src="/2027/ribbons/wave-top.webp" alt="" style={S.waveImage} loading="lazy" decoding="async" />
+					<img src="/2027/ribbons/wave-top-light.webp" alt="" className="rs-light rs-light-across" style={S.fill} loading="lazy" decoding="async" />
+				</div>
+				<div style={S.wrapUnderWave}>
+					<div style={S.twoColumns}>
+						<div style={S.stack22}>
+							<h2 style={S.h2Light}>The experience was there. The website needed to catch up.</h2>
+							<p style={{ margin: '0', fontSize: '18px', lineHeight: 1.55, color: '#C6D0DA' }}>
+								My Little Paris combines a café, indoor play, and children’s parties. The website had to help families understand those different experiences and find the right next step.
+							</p>
+							<p style={{ margin: '0', fontSize: '18px', lineHeight: 1.55, color: '#C6D0DA' }}>
+								The brief was to move beyond the existing Squarespace site: make the offer clearer, design around conversion, and give the business a foundation for ongoing search visibility.
+							</p>
+						</div>
+						<div>
+							<div style={S.stack14}>
+								<div
+									style={{
+										alignSelf: 'flex-start',
+										background: '#FFFFFF',
+										color: '#081624',
+										borderRadius: '22px',
+										padding: '18px 24px',
+										fontSize: '21px',
+										fontWeight: 600,
+										lineHeight: 1.3,
+										display: 'flex',
+										gap: '14px',
+										alignItems: 'center',
+										maxWidth: '90%',
+									}}
+								>
+									<Icon size={26} color="#0A5C64">
+										<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+										<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+										<path d="M12 17h.01" />
+									</Icon>
+									What can my family do here?
+								</div>
+								<div
+									style={{
+										alignSelf: 'flex-end',
+										background: '#65DADD',
+										color: '#081624',
+										borderRadius: '22px',
+										padding: '18px 24px',
+										fontSize: '21px',
+										fontWeight: 600,
+										lineHeight: 1.3,
+										display: 'flex',
+										gap: '14px',
+										alignItems: 'center',
+										maxWidth: '90%',
+									}}
+								>
+									<Icon size={26} color="#081624">
+										<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+										<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+										<path d="M12 17h.01" />
+									</Icon>
+									What do I need to know before visiting?
+								</div>
+								<div
+									style={{
+										alignSelf: 'flex-start',
+										background: '#FFFFFF',
+										color: '#081624',
+										borderRadius: '22px',
+										padding: '18px 24px',
+										fontSize: '21px',
+										fontWeight: 600,
+										lineHeight: 1.3,
+										display: 'flex',
+										gap: '14px',
+										alignItems: 'center',
+										maxWidth: '90%',
+									}}
+								>
+									<Icon size={26} color="#0A5C64">
+										<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+										<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+										<path d="M12 17h.01" />
+									</Icon>
+									How do I reserve a session or plan a party?
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			{/* The rebuild */}
+			<section style={S.sectionGray}>
+				<div style={S.wrap}>
+					<div style={{ display: 'flex', flexDirection: 'column', gap: '34px' }}>
+						<h2 style={S.h2}>A clearer path from “looks lovely” to “let’s go.”</h2>
+						<div style={S.twoColumns}>
+							<div style={S.stack22}>
+								<div>
+									<div style={S.listRow}>
+										<h3 style={S.listTitle}>Clarify the experience</h3>
+										<p style={S.text17}>Rebuilt the site from the ground up, with messaging and information organized around the café, play space, and birthday parties.</p>
+									</div>
+									<div style={S.listRow}>
+										<h3 style={S.listTitle}>Make the next step easy to find</h3>
+										<p style={S.text17}>Gave reservations and party inquiries clear calls to action, alongside the information families need to make a decision.</p>
+									</div>
+									<div style={S.listRow}>
+										<h3 style={S.listTitle}>Connect content and SEO</h3>
+										<p style={S.text17}>Connected the website to our content tools so content and SEO could be managed beyond the initial launch.</p>
+									</div>
+								</div>
+							</div>
+							<div>
+								<div style={S.panel}>
+									<div style={S.browserBar}>
+										<span style={S.browserDot} />
+										<span style={S.browserDot} />
+										<span style={S.browserDotTeal} />
+									</div>
+									<img src="/2027/clients/my-little-paris-play-space.jpg" alt="The page about the play space on the new My Little Paris website." style={S.screenshot} loading="lazy" decoding="async" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			{/* Before and after (click to switch) */}
+			<section data-tabs="" style={S.sectionTint}>
+				<div style={S.wrap}>
+					<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '30px' }}>
+						<div style={{ textAlign: 'center' }}>
+							<h2 style={S.h2}>Same personality. A clearer first impression.</h2>
+						</div>
+						<div style={{ display: 'flex', gap: '12px' }}>
+							<button type="button" data-tab="before" aria-pressed="false" className="rs-tab" style={{ font: 'inherit', fontSize: '19px', fontWeight: 700, border: '0', padding: '15px 30px', borderRadius: '40px', cursor: 'pointer' }}>
+								Before
+							</button>
+							<button type="button" data-tab="after" aria-pressed="true" className="rs-tab" style={{ font: 'inherit', fontSize: '19px', fontWeight: 700, border: '0', padding: '15px 30px', borderRadius: '40px', cursor: 'pointer' }}>
+								After
+							</button>
+						</div>
+						<div style={{ width: '100%', maxWidth: '960px' }}>
+							<div data-panel="before" hidden style={S.panel}>
+								<div style={S.browserBar}>
+									<span style={S.browserDot} />
+									<span style={S.browserDot} />
+									<span style={S.browserDotTeal} />
+								</div>
+								<img
+									src="/2027/clients/my-little-paris-before.jpg"
+									alt="The old My Little Paris homepage, with text running across a photo."
+									style={{ display: 'block', width: '100%', aspectRatio: '1499 / 725', objectFit: 'cover', objectPosition: '50% 0' }}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div data-panel="after" style={S.panel}>
+								<div style={S.browserBar}>
+									<span style={S.browserDot} />
+									<span style={S.browserDot} />
+									<span style={S.browserDotTeal} />
+								</div>
+								<img
+									src="/2027/clients/my-little-paris-after.jpg"
+									alt="The new My Little Paris homepage. Kids play freely, parents dine peacefully."
+									style={{ display: 'block', width: '100%', aspectRatio: '1499 / 725', objectFit: 'cover', objectPosition: '50% 0' }}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			{/* The search work */}
+			<section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(#D5F2F2 14px, #081624 14px)', color: '#F9F8F4' }}>
+				<div aria-hidden="true" style={S.blueGlow} />
+				<svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" style={S.waveShade}>
+					<path d="M0 -6 H1440 V22 C 1080 100 420 -30 0 58 Z" fill="#D5F2F2" />
+				</svg>
+				<div aria-hidden="true" className="rs-lights" style={S.wave}>
+					<img src="/2027/ribbons/wave-top.webp" alt="" style={S.waveImage} loading="lazy" decoding="async" />
+					<img src="/2027/ribbons/wave-top-light.webp" alt="" className="rs-light rs-light-across" style={S.fill} loading="lazy" decoding="async" />
+				</div>
+				<div style={S.wrapUnderWave}>
+					<div style={S.stack40}>
+						<div style={S.stack12}>
+							<h2 style={S.h2Light}>Show up for what families are searching.</h2>
+							<p style={{ margin: '0', fontSize: '21px', color: '#DDE3E8' }}>
+								<strong style={{ color: '#65DADD', fontSize: '44px', letterSpacing: '-0.04em' }}>~300</strong> keywords monitored for the business
+							</p>
+						</div>
+						<div className="rs-lights" style={{ position: 'relative' }}>
+							<svg
+								aria-hidden="true"
+								className="rs-desktop-only"
+								viewBox="0 0 1136 80"
+								preserveAspectRatio="none"
+								fill="none"
+								style={{ position: 'absolute', pointerEvents: 'none', left: '0', top: '0', width: '100%', height: '80px', overflow: 'visible' }}
 							>
-								{shot.caption}{' '}
-								<ExternalLink href={shot.url} className={`${INLINE_LINK.light} mt-2 block w-fit`}>
-									Visit the {shot.label.toLowerCase()} website
-								</ExternalLink>
-							</Screenshot>
+								<defs>
+									<linearGradient id="rs-g4" x1="0" y1="0" x2="1" y2="1">
+										<stop offset="0" stopColor="#2E6BD6" />
+										<stop offset="0.55" stopColor="#65DADD" />
+										<stop offset="1" stopColor="#2FD3B0" />
+									</linearGradient>
+								</defs>
+								<path d="M31 38 C 171 -8 279 -8 419 38 C 559 84 667 84 807 38 C 925 -8 1018 -8 1136 38" stroke="url(#rs-g4)" strokeWidth="7" />
+								<path
+									d="M31 38 C 171 -8 279 -8 419 38 C 559 84 667 84 807 38 C 925 -8 1018 -8 1136 38"
+									stroke="#FFFFFF"
+									strokeOpacity="0.28"
+									strokeWidth="6"
+									strokeLinecap="round"
+									pathLength="100"
+									className="rs-spark"
+									style={{ '--o': '16', strokeDasharray: '15 300' } as CSSProperties}
+								/>
+								<path
+									d="M31 38 C 171 -8 279 -8 419 38 C 559 84 667 84 807 38 C 925 -8 1018 -8 1136 38"
+									stroke="#FFFFFF"
+									strokeOpacity="0.5"
+									strokeWidth="6"
+									strokeLinecap="round"
+									pathLength="100"
+									className="rs-spark"
+									style={{ '--o': '10', strokeDasharray: '9 300' } as CSSProperties}
+								/>
+								<path
+									d="M31 38 C 171 -8 279 -8 419 38 C 559 84 667 84 807 38 C 925 -8 1018 -8 1136 38"
+									stroke="#FFFFFF"
+									strokeOpacity="1"
+									strokeWidth="6"
+									strokeLinecap="round"
+									pathLength="100"
+									className="rs-spark"
+									style={{ '--o': '5', strokeDasharray: '4 300' } as CSSProperties}
+								/>
+							</svg>
+							<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '28px' }}>
+								<div style={S.step}>
+									<span style={S.stepNumber}>1</span>
+									<h3 style={S.stepTitle}>Monitor searches</h3>
+									<p style={S.text17Light}>Track keyword opportunities relevant to the business and the families it serves.</p>
+								</div>
+								<div style={S.step}>
+									<span style={S.stepNumber}>2</span>
+									<h3 style={S.stepTitle}>Create targeted content</h3>
+									<p style={S.text17Light}>Publish articles around practical needs, from rainy-day activities to first-birthday party planning.</p>
+								</div>
+								<div style={S.step}>
+									<span style={S.stepNumber}>3</span>
+									<h3 style={S.stepTitle}>Review the response</h3>
+									<p style={S.text17Light}>Use search performance to see which topics are earning visibility and bringing people to the website.</p>
+								</div>
+							</div>
 						</div>
-					))}
+					</div>
 				</div>
-				<div className="mt-12 grid gap-6 border-t border-base-content/40 pt-6 min-[850px]:grid-cols-3">
-					{improvements.map(([title, body]) => (
-						<div key={title}>
-							<h3 className={STORY_H4}>{title}</h3>
-							<p className="mt-2">{body}</p>
+			</section>
+			{/* Results */}
+			<section style={S.sectionWhite}>
+				<div style={S.wrap}>
+					<div className="rs-questions">
+						<div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+							<h2 style={S.h2}>More visibility. A measurable lift in clicks.</h2>
+							<p style={S.text18}>Two matching 19-day periods: July 1 to 19, 2026, before launch, and August 19 to September 6, 2026, after.</p>
 						</div>
-					))}
+						<div style={S.stack20}>
+							<div
+								tabIndex={0}
+								role="region"
+								aria-label="Google Web search, whole website"
+								className="rs-table"
+								style={{ background: '#FFFFFF', borderRadius: '8px', padding: '30px 32px 18px', boxShadow: '0 12px 32px rgba(8,22,36,.10)', overflowX: 'auto' }}
+							>
+								<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+									<caption style={{ textAlign: 'left', fontSize: '17px', color: '#46566A', paddingBottom: '20px' }}>Google Web search, whole website</caption>
+									<thead>
+										<tr>
+											<th scope="col" style={S.tableHead}>
+												Metric
+											</th>
+											<th scope="col" style={S.tableHead}>
+												Before
+											</th>
+											<th scope="col" style={S.tableHead}>
+												After
+											</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<th scope="row" style={S.tableName}>
+												Search clicks
+											</th>
+											<td style={S.tableBefore}>518</td>
+											<td style={S.tableAfter}>592</td>
+										</tr>
+										<tr>
+											<th scope="row" style={S.tableName}>
+												Search impressions
+											</th>
+											<td style={S.tableBefore}>~7,980</td>
+											<td style={S.tableAfter}>~21,700</td>
+										</tr>
+										<tr>
+											<th scope="row" style={S.tableName}>
+												Average position
+											</th>
+											<td style={S.tableBefore}>9.5</td>
+											<td style={S.tableAfter}>7.5</td>
+										</tr>
+										<tr>
+											<th scope="row" style={S.tableName}>
+												Click-through rate
+											</th>
+											<td style={S.tableBefore}>6.5%</td>
+											<td style={S.tableAfter}>2.7%</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<p style={S.text17Loose}>
+								<strong>The full picture:</strong> the site appeared in search much more often, but clicks grew more slowly, so the click-through rate fell.
+							</p>
+						</div>
+					</div>
 				</div>
-				<p className={`${NOTE} mt-8`}>Homepage captures from the old Squarespace site and current website, September 9, 2026. The old site is shown as it remains available today.</p>
-			</StorySection>
-
-			<StorySection
-				id="seo-loop"
-				heading="Show up for what families are searching."
-				side={
-					<>
-						<p className={`${LEAD} mt-5`}>Alongside the rebuild, we put an ongoing keyword-monitoring and content process in place.</p>
-						<SideFigure figure="~300" label="keywords monitored for the business" note="Campaign scope; separate from Search Console’s query count." />
-					</>
-				}
-			>
-				<StoryList numbered items={seoLoop} />
-				<h3 className={`${STORY_H3} mt-6`}>New routes into the website</h3>
-				<p className={`${TEXT} mt-3`}>Four observed blog pages brought 29 search clicks in the recent period, compared with zero in the baseline. That is a subtotal of those pages, not the entire blog.</p>
-				<MoreDetail summary="See the four article topics">
-					<ul className="space-y-4">
-						{articles.map((item) => (
-							<li key={item.title} className="flex justify-between gap-6">
-								<span>{item.title}</span>
-								<span className="shrink-0 font-bold">{item.clicks} clicks</span>
-							</li>
-						))}
-					</ul>
-				</MoreDetail>
-			</StorySection>
-
-			<StorySection
-				id="email-report"
-				heading="A much bigger online audience."
-				side={
-					<>
-						<p className={`${LEAD} mt-5`}>The September 1 email shared by My Little Paris reported around 2,600 active users, up 692.17%, and around 2,600 new users, up 675%. These are the figures shown in the original snapshot alongside.</p>
-						<h3 className={`${STORY_H3} mt-10`}>Search visibility grew, too.</h3>
-						<p className={`${TEXT} mt-3`}>
-							Separately, our verified Search Console comparison shows <strong>2.7× the search impressions</strong> and <strong>14% more search clicks</strong> across two matching 19-day periods.
-						</p>
-						<a href="#evidence" className={`${TEXT_LINK.light} mt-3`}>Explore the search results</a>
-						<MoreDetail summary="About the email figures">
-							<p>The screenshot shows +692.17% active users, +675% new users, and +700.23% events. Headline percentages are rounded. It also shows average engagement time of 51 seconds, down 5.77%.</p>
-							<p>The email’s date ranges, property, channel filters, and tracking continuity are not visible or independently verified. These reported increases should not be read as a confirmed before-and-after effect of the rebuild. Users, events, and Google search clicks are different measures.</p>
-						</MoreDetail>
-					</>
-				}
-			>
-				<div className="mx-auto max-w-80">
-					<Screenshot
-						src="/use-cases/my-little-paris/september-email-report.jpg"
-						alt="Customer-supplied September 1 email showing 2.6K active users up 692.17%, 2.6K new users up 675%, and 17.7K events up 700.23%"
-						width={945}
-						height={2048}
-						subject="the original September 1 email report"
-						sizes="320px"
-					>
-						Original customer-supplied email screenshot. Select to view full size.
-					</Screenshot>
-				</div>
-			</StorySection>
-
-			<StorySection id="evidence" slate heading="More visibility. A measurable lift in clicks.">
-				<p className={`${LEAD} mt-5`}>The largest change was how often the site appeared in Google. Search clicks also rose, including clicks to pages where families plan a visit or party.</p>
-				<ComparedDates
-					before={['Before launch · 19 days', 'July 1–19, 2026']}
-					after={['After launch · 19 days', 'August 19–September 6, 2026']}
-				/>
-				<BeforeAfterTable caption="Google Web search · whole domain" rows={searchResults} />
-				<p className={`${NOTE} mt-5`}>
-					<strong>The full picture:</strong> click-through rate fell from 6.5% to 2.7%. The site appeared in search much more often, but clicks grew more slowly. The reason for that change needs further analysis.
-				</p>
-				<h3 className={`${STORY_H3} mt-14`}>Early traction. Built to grow over time.</h3>
-				<p className={`${TEXT} mt-3`}>These figures capture Google search clicks to four specific pages over just 19 days. They are one part of the customer journey, rather than the website’s total audience or the number of families booking a visit.</p>
-				<StatRow stats={pageResults} />
-				<Panel onSlate className="mt-10">
-					<h4 className={STORY_H3}>The opportunity builds beyond this snapshot.</h4>
-					<p className={`${TEXT} mt-4`}>Each useful article adds another way for a family to discover My Little Paris. As the content library grows and existing pages keep attracting searches, those opportunities can build on one another over the following months.</p>
-					<p className={`${TEXT} mt-4`}>The goal is to turn that growing reach into more party inquiries, reservations, and returning families. That is why the work continues after launch: useful content to bring people in, clearer information to help them decide, and an easy next step when they are ready.</p>
-					<p className={`${NOTE} mt-4`}>This describes the growth opportunity, not a forecast. Booking and customer growth need to be measured separately.</p>
-				</Panel>
-				<MoreDetail summary="How we measured this">
-					<p>Source: Google Search Console, my-little-paris.com domain property, Web search, read September 9, 2026. Headline totals have no page, query, country, or device filters. Impressions and average metrics use the rounded values shown in the report.</p>
-					<p>The website launched around July 20, 2026. Both comparison windows contain 19 days and the same weekday mix. Search position is an average across searches, rather than a ranking for one specific keyword.</p>
-					<p>These results measure search visibility and clicks. They do not establish booking or revenue growth, or isolate the effects of the rebuild from content, seasonality, and other changes. The approximately 300 monitored keywords describe the campaign scope.</p>
-				</MoreDetail>
-				<h3 className={`${STORY_H3} mt-14`}>The original analytics snapshots</h3>
-				<p className={`${TEXT} mt-3`}>The supplied Squarespace screenshots document July 2–31, 2026. That period overlaps launch, so these provide historical context; the before-and-after figures above come from Search Console.</p>
-				<div className={`${SIDE_BY_SIDE} mt-8`}>
-					{snapshots.map((shot) => (
-						<Screenshot
-							key={shot.src}
-							src={`/use-cases/my-little-paris/${shot.src}`}
-							alt={shot.alt}
-							width={shot.width}
-							height={shot.height}
-							subject={shot.title}
-							sizes="(min-width: 850px) 43vw, 100vw"
-							hint="Select image to view full size"
-						>
-							<strong className="block text-base text-base-content">{shot.title}</strong> {shot.caption}
-						</Screenshot>
-					))}
-				</div>
-			</StorySection>
-		</CaseStudyPage>
+			</section>
+			<ClosingSection locale={locale} />
+		</div>
 	)
 }
