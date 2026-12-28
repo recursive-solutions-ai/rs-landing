@@ -27,7 +27,7 @@ export default async function MyLittleParisPage({ params }: Props) {
 						<div className="rs-top-grid">
 							<div style={S.topText}>
 								<h1 style={{ margin: '0', fontSize: 'clamp(42px, 5.4vw, 68px)', lineHeight: 1.04, letterSpacing: '-0.045em', fontWeight: 600, color: '#F9F8F4', textWrap: 'balance' }}>
-									A local favorite. <em style={S.serifTeal}>More ways to be found.</em>
+									A local favorite. <em style={S.serifTeal}>More ways to be&nbsp;found.</em>
 								</h1>
 								<p style={{ margin: '0', fontSize: '20px', lineHeight: 1.5, color: '#DDE3E8', maxWidth: '520px' }}>
 									We rebuilt My Little Paris’s Squarespace website around the needs of local families, connected it to our content and search tools, and put an ongoing search and content strategy to work.

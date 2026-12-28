@@ -26,7 +26,7 @@ export default async function ValxcorePage({ params }: Props) {
 						<div className="rs-top-grid">
 							<div style={S.topText}>
 								<h1 style={{ margin: '0', fontSize: 'clamp(42px, 5.4vw, 68px)', lineHeight: 1.04, letterSpacing: '-0.045em', fontWeight: 600, color: '#F9F8F4', textWrap: 'balance' }}>
-									Years of experience. <em style={S.serifTeal}>A new&nbsp;business.</em>
+									Years of experience. <em style={S.serifTeal}>A&nbsp;new&nbsp;business.</em>
 								</h1>
 								<p style={{ margin: '0', fontSize: '20px', lineHeight: 1.5, color: '#DDE3E8', maxWidth: '520px' }}>
 									Valxcore puts experienced executives to work on sales, operations and hiring problems, for as long as a company needs one. We helped them explain it and get it online.

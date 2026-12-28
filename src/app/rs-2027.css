@@ -28,6 +28,13 @@
 :where(.rs-site) :is(p, li, span, h3) {
   text-wrap: pretty;
 }
+/* Firefox only (the test is one only Firefox passes). It gives up balancing a heading when its height
+   would change, and the serif words make their line a pixel or two taller. So here they add no height. */
+@supports (-moz-appearance: none) {
+  :where(.rs-site) :is(h1, h2) em {
+    line-height: 0;
+  }
+}
 :where(.rs-site) a {
   color: #081624;
 }

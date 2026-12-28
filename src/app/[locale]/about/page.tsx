@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: Props) {
 					<div className="rs-top-inner">
 						<div className="rs-top-text">
 							<h1 style={S.h1}>
-								A small team that <em style={S.serifTeal}>builds it with you.</em>
+								A small team that <em style={S.serifTeal}>builds it&nbsp;with&nbsp;you.</em>
 							</h1>
 							<p style={S.lead}>Recursive Solutions helps small businesses launch, grow and set up how the work gets done. We’re a remote team, and we work with owners across the US.</p>
 						</div>
