@@ -43,8 +43,7 @@ export const TEAM: readonly TeamMember[] = [
 		name: 'Kyle',
 		fullName: 'Kyle Storm',
 		role: 'Engineering',
-		// Stands in until Kyle writes his own. His photo goes here too: `photo: '/2027/team/kyle.jpg'` in place of `initials`.
-		bio: 'Kyle builds and launches the websites and applications our clients use every day.',
-		initials: 'KS',
+		bio: 'Kyle brings 19 years of military service to the websites and applications he builds for our clients. Discipline, efficiency and a strong work ethic go into everything he does.',
+		photo: '/2027/team/kyle.jpg',
 	},
 ]
