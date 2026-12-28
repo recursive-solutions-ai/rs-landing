@@ -14,7 +14,7 @@ Vercel project `recursive-solutions/rs-landing`). Vercel deploys every push to `
 ## Stack
 
 From `package.json`: Next.js 16 (App Router, `--webpack` builds), React 19, TypeScript, Tailwind 4 +
-DaisyUI 5, GSAP, Zod, FontAwesome, Growth Engine SDKs (`@growth-engine/sdk-client` /
+DaisyUI 5, Zod, Growth Engine SDKs (`@growth-engine/sdk-client` /
 `sdk-server`), Vitest.
 
 **npm, not Bun:** the lockfile is `package-lock.json`. Use `npm` / `npx`; never `bun install` here.
