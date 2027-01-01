@@ -4,7 +4,7 @@ Canonical term → one-line definition. Aliases to avoid in *(italics)*.
 
 - **Lucy**: the growth platform behind Recursive Solutions, where the contact form, blog and landing pages are kept. Used in code and docs only: nothing on the site names her except published blog posts and the privacy policy's "Google connected accounts and Lucy" section. *Old site only:* customer-facing labels said "Lucy", never *(the) System*.
 - **Expert**: a named Lucy sub-agent: Nancy (Marketing), Sam (Support), Fran (Finance), Otto (Onboarding). Never *bots*. Not named on the 2027 site.
-- **Retired page**: a page of the old site or the preview that is gone. `/lucy`, `/lucy-v2`, `/how-lucy-works` and `/free-seo-geo-review` redirect (`src/proxy.ts`); the ones that were never public answer 404.
+- **Retired page**: a page of the old site or the preview that is gone. `/lucy`, `/lucy-v2`, `/how-lucy-works` and `/free-seo-geo-review` redirect, as do nine old blog topic addresses (`src/proxy.ts`) and, temporarily, any other unused topic address (to `/blog`); the ones that were never public answer 404.
 - **Landing page**: a page written and published in Lucy at a single-segment address (such as `/ai-automation-services-san-diego`), shown through the site's catch-all route.
 - **Growth Engine** — Recursive Solutions' in-house technical platform (SDKs + Brain) that client sites, including this one, are built on.
 - **Brain** — the Growth Engine backend service; this site reaches it via `/api/rs/[...route]` (forms, CRM, blog).

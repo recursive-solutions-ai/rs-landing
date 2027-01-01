@@ -83,6 +83,33 @@ describe('retired pages', () => {
 	)
 })
 
+describe('old blog topic pages', () => {
+	it.each([
+		['service-business-automation', 'daily-operations'],
+		['workflow-audit', 'daily-operations'],
+		['ai-integration', 'using-ai'],
+		['ai-integration-consulting', 'using-ai'],
+		['operational-efficiency-ai', 'using-ai'],
+		['content-marketing-for-accounting-firms', 'tax-and-accounting-firms'],
+		['how-to-get-more-tax-clients', 'tax-and-accounting-firms'],
+		['marketing-automation-for-small-business', 'websites-and-marketing'],
+		['service-business-quoting', 'new-clients-and-follow-up'],
+	])('301s %s to %s in one hop', (from, to) => {
+		const target = `https://www.recursive-solutions.com/blog/topic/${to}?ref=a`
+		for (const address of [
+			`https://www.recursive-solutions.com/blog/topic/${from}`,
+			`https://recursive-solutions.com/blog/topic/${from}`,
+			`https://www.recursive-solutions.com/en/blog/topic/${from}`,
+			`https://recursive-solutions.com/en/blog/topic/${from}`,
+		]) {
+			const response = proxy(new NextRequest(`${address}?ref=a`))
+			expect(response.status).toBe(301)
+			expect(response.headers.get('location')).toBe(target)
+		}
+		expect(proxy(new NextRequest(target)).headers.get('location')).toBeNull()
+	})
+})
+
 describe('host canonicalization', () => {
 	it('redirects the apex to www in one hop, keeping the path', () => {
 		const response = proxy(new NextRequest('https://recursive-solutions.com/blog?utm_source=test'))

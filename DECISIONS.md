@@ -59,5 +59,8 @@ The 2027 site names Lucy nowhere else except in published blog posts, as Jake's 
 ## 2026-12-23: The contact form sends only in production
 It sends in Vercel production and nowhere else, so that reviewing a preview creates no leads, alerts or automatic replies in Lucy, and so that launch needs no extra step someone could forget, which would drop leads. Elsewhere the form checks the entries, shows the result and says on the page that nothing is sent. `CONTACT_FORM_MODE=live` turns sending on for one deliberate test on a preview: that send is real, so remove the setting afterward. `live` is the only value accepted, so no setting can quietly stop production from sending. Production is recognized by `VERCEL_ENV`, so the Vercel setting "Automatically expose System Environment Variables" must stay on. Sources: stories 16 and 18 in the same spec, `src/lib/contact-form-mode.ts`, `.env.example`.
 
+## 2027-01-01: Old blog topic addresses redirect (Jake's request)
+Nine old topic addresses that still get search visits redirect permanently to the closest new topic (`MOVED_PAGES` in `src/proxy.ts`). Any other unused topic address redirects to `/blog`, temporarily, because topics are computed from post keywords and an unused address can become a real page. When the database cannot be read, a topic page fails with a 500 instead of redirecting or answering 404, so search engines retry rather than drop a live topic. If one of the nine keywords becomes a topic again, remove it from `MOVED_PAGES`.
+
 ## Not recorded
 TEAM_DECISIONS #5 (blog at launch), #7 (client logo approval), #8 (consult promise at volume), and #12 (/contact page shape) have no recorded outcome.

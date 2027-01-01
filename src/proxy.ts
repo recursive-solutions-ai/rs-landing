@@ -20,6 +20,17 @@ const MOVED_PAGES: Readonly<Record<string, string>> = {
 	'/lucy-v2': '/services/grow',
 	'/how-lucy-works': '/services/grow',
 	'/free-seo-geo-review': '/contact',
+	// Topics replaced on 2026-12-28 that still get search visits. Any other unused
+	// topic address goes to /blog from the topic page, which can ask the database.
+	'/blog/topic/service-business-automation': '/blog/topic/daily-operations',
+	'/blog/topic/workflow-audit': '/blog/topic/daily-operations',
+	'/blog/topic/ai-integration': '/blog/topic/using-ai',
+	'/blog/topic/ai-integration-consulting': '/blog/topic/using-ai',
+	'/blog/topic/operational-efficiency-ai': '/blog/topic/using-ai',
+	'/blog/topic/content-marketing-for-accounting-firms': '/blog/topic/tax-and-accounting-firms',
+	'/blog/topic/how-to-get-more-tax-clients': '/blog/topic/tax-and-accounting-firms',
+	'/blog/topic/marketing-automation-for-small-business': '/blog/topic/websites-and-marketing',
+	'/blog/topic/service-business-quoting': '/blog/topic/new-clients-and-follow-up',
 }
 
 function getLocaleFromHeaders(request: NextRequest): string {
